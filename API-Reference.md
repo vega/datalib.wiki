@@ -44,16 +44,16 @@ See one of:
 * [dl.mean](Statistics#dl_mean) - Compute the mean (average) of an array of numbers.
 * [dl.variance](Statistics#dl_variance) - Compute the sample variance of an array of numbers.
 * [dl.stdev](Statistics#dl_stdev) - Compute the sample standard deviation of an array of numbers.
-* [dl.modeskew](Statistics#dl_modeskew) - Compute the Pearson mode skewness ((median-mean)/stdev) of an array of numbers.
+* [dl.modeskew](Statistics#dl_modeskew) - Compute the Pearson mode skewness of an array of numbers.
 * [dl.minmax](Statistics#dl_minmax) - Find the minimum and maximum of an array of values.
 * [dl.dot](Statistics#dl_dot) - Compute the dot product of two arrays of numbers.
-* [dl.cor](Statistics#dl_cor) - Compute the sample Pearson product-moment correlation of two arrays of numbers.
+* [dl.cor](Statistics#dl_cor) - Compute the sample product-moment correlation of two arrays of numbers.
 * [dl.dcor](Statistics#dl_dcor) - Compute the distance correlation of two arrays of numbers.
 * [dl.dmat](Statistics#dl_dmat) - Construct a mean-centered distance matrix for an array of numbers.
 * [dl.minIndex](Statistics#dl_minIndex) - Find the integer index of the first-observed minimum value.
 * [dl.maxIndex](Statistics#dl_maxIndex) - Find the integer index of the first-observed maximum value.
-* [dl.entropy](Statistics#dl_entropy) - Compute the Shannon entropy (log base 2) of an array of counts.
-* [dl.entropy.normalized](Statistics#dl_entropy_normalized) - Compute the normalized Shannon entropy (log base 2) of an array of counts.
+* [dl.entropy](Statistics#dl_entropy) - Compute the Shannon entropy of an array of counts.
+* [dl.entropy.normalized](Statistics#dl_entropy_normalized) - Compute normalized Shannon entropy of an array of counts.
 * [dl.entropy.mutual](Statistics#dl_entropy_mutual) - Compute the mutual information between two discrete variables.
 * [dl.profile](Statistics#dl_profile) - Compute a profile of summary statistics for a variable.
 * [dl.summary](Statistics#dl_summary) - Compute profiles for all variables in a data set.
@@ -101,7 +101,7 @@ See one of:
 * [dl.keystr](Utilities#dl_keystr) - Map an array of values to a string to used as a hash key.
 * [dl.startsWith](Utilities#dl_startsWith) - Check if a string starts with a given prefix.
 * [dl.truncate](Utilities#dl_truncate) - Truncate a string value to limit its length.
-* [dl.template](Utilities#dl_template) - Generate a template function for generating string based on data objects.
+* [dl.template](Utilities#dl_template) - Generate a string template function for data objects.
 
 ### [Miscellaneous](Utilities#Misc)
 * [dl.isNode](Utilities#dl_isNode) - Boolean flag indicating if we are running server-side.
