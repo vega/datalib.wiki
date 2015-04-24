@@ -36,7 +36,8 @@ console.log(dl.summary(data).toString());
 var price = dl.accessor('price');
 var date = dl.accessor('date');
 console.log(
-  dl.cor(data, price, date), // Pearson product-moment correlation
-  dl.dcor(csv, price, date)  // Distance correlation
+  dl.cor(data, price, date),      // Pearson product-moment correlation
+  dl.cor.rank(data, price, date), // Spearman rank correlation
+  dl.cor.dist(data, price, date)  // Distance correlation
 );
 ```
