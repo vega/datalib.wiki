@@ -21,11 +21,11 @@ See one of:
 
 * [dl.load](Import#dl_load) - Load data from a URL or file.
 * [dl.read](Import#dl_read) - Parse loaded data according to format types.
-* [dl.json](Import#dl_json) - Convenience method to load and parse JSON data.
-* [dl.csv](Import#dl_csv) - Convenience method to load and parse csv data.
-* [dl.tsv](Import#dl_tsv) - Convenience method to load and parse tsv data.
-* [dl.topojson](Import#dl_topojson) - Convenience method to load and parse TopoJSON data.
-* [dl.treejson](Import#dl_treejson) - Convenience method to load and parse JSON files representing hierarchies.
+* [dl.json](Import#dl_json) - Load and parse JSON data.
+* [dl.csv](Import#dl_csv) - Load and parse csv (comma-separated values) data.
+* [dl.tsv](Import#dl_tsv) - Load and parse tsv (tab-separated values) data.
+* [dl.topojson](Import#dl_topojson) - Load and parse TopoJSON data.
+* [dl.treejson](Import#dl_treejson) - Load and parse JSON-format hierarchy data.
 
 ## [Data Generators](Generators)
 * [dl.zeros](Generators#dl_zeros) - Generate an array of zeros.
