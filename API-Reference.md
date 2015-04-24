@@ -46,12 +46,15 @@ See one of:
 * [dl.stdev](Statistics#dl_stdev) - Compute the sample standard deviation of an array of numbers.
 * [dl.modeskew](Statistics#dl_modeskew) - Compute the Pearson mode skewness of an array of numbers.
 * [dl.minmax](Statistics#dl_minmax) - Find the minimum and maximum of an array of values.
-* [dl.dot](Statistics#dl_dot) - Compute the dot product of two arrays of numbers.
-* [dl.cor](Statistics#dl_cor) - Compute the sample product-moment correlation of two arrays of numbers.
-* [dl.dcor](Statistics#dl_dcor) - Compute the distance correlation of two arrays of numbers.
-* [dl.dmat](Statistics#dl_dmat) - Construct a mean-centered distance matrix for an array of numbers.
 * [dl.minIndex](Statistics#dl_minIndex) - Find the integer index of the first-observed minimum value.
 * [dl.maxIndex](Statistics#dl_maxIndex) - Find the integer index of the first-observed maximum value.
+* [dl.dot](Statistics#dl_dot) - Compute the dot product of two arrays of numbers.
+* [dl.rank](Statistics#dl_rank) - Compute ascending rank scores for an array of values.
+* [dl.cor](Statistics#dl_cor) - Compute the sample product-moment correlation of two arrays of numbers.
+* [dl.cor.rank](Statistics#dl_cor_rank) - Compute the Spearman rank correlation of two arrays of values.
+* [dl.cor.dist](Statistics#dl_cor_dist) - Compute the distance correlation of two arrays of numbers.
+* [dl.dist](Statistics#dl_dist) - Compute the vector distance between two arrays of numbers.
+* [dl.dist.mat](Statistics#dl_dist_mat) - Construct a mean-centered distance matrix for an array of numbers.
 * [dl.entropy](Statistics#dl_entropy) - Compute the Shannon entropy of an array of counts.
 * [dl.entropy.normalized](Statistics#dl_entropy_normalized) - Compute normalized Shannon entropy of an array of counts.
 * [dl.entropy.mutual](Statistics#dl_entropy_mutual) - Compute the mutual information between two discrete variables.
