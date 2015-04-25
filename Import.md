@@ -39,7 +39,7 @@ Parse loaded data according to the given format. The _data_ argument should be e
 The _format_ hash contents may depend on the data format (see below). Common options include:
 * _type_: The data format type, for example `json`, `csv`, `tsv`, `topojson` or `treejson`.
 * _property_: For JSON types, specifies a property of the loaded JSON to reference. This is useful if a loaded JSON file contains multiple data sets and one would like to parse data under a specific property.
-* _parse_: When set to `'auto'` (the default), the method will perform type inference to guess the data types (`'number'`, `'boolean'`, `'date'`, or `'string'`) of each variable. Alternatively, users can provide specific parsing rules through an input hash of variable name, data type pairs (for example: `{'timestamp': 'date', 'price': 'number'}`).
+* _parse_: When set to `'auto'` (the default), the method will perform type inference to guess the data types of each variable. Alternatively, users can provide specific parsing rules through an input hash of variable name, data type pairs (for example: `{'timestamp': 'date', 'price': 'number'}`). The valid data type options are `'number'`, `'boolean'`, `'date'`, and `'string'`.
 
 <a name="dl_json" href="Import#dl_json">#</a>
 dl.<b>json</b>(<i>options</i>[, <i>format</i>, <i>callback</i>])
