@@ -38,18 +38,19 @@ See one of:
 
 ## [Statistics](Statistics)
 * [dl.bin](Statistics#dl_bin) - Determine quantitative bins (e.g., for a histogram).
+* [dl.bin.date](Statistics#dl_bin_date) - Determine bins over common date/time units.
 * [dl.count](Statistics#dl_count) - Count the number of non-null values.
 * [dl.count.distinct](Statistics#dl_count_distinct) - Count the number of distinct values.
 * [dl.count.nulls](Statistics#dl_count_nulls) - Count the number of null or undefined values.
 * [dl.unique](Statistics#dl_unique) - Collect unique values and associated counts.
 * [dl.median](Statistics#dl_median) - Compute the median of an array of values.
+* [dl.quantile](Statistics#dl_quantile) - Compute the quantile of a sorted array of numbers.
 * [dl.mean](Statistics#dl_mean) - Compute the mean (average) of an array of numbers.
 * [dl.variance](Statistics#dl_variance) - Compute the sample variance of an array of numbers.
 * [dl.stdev](Statistics#dl_stdev) - Compute the sample standard deviation of an array of numbers.
 * [dl.modeskew](Statistics#dl_modeskew) - Compute the Pearson mode skewness of an array of numbers.
-* [dl.minmax](Statistics#dl_minmax) - Find the minimum and maximum of an array of values.
-* [dl.minIndex](Statistics#dl_minIndex) - Find the integer index of the first-observed minimum value.
-* [dl.maxIndex](Statistics#dl_maxIndex) - Find the integer index of the first-observed maximum value.
+* [dl.extent](Statistics#dl_extent) - Find the minimum and maximum of an array of values.
+* [dl.extent.index](Statistics#dl_minIndex) - Find the integer indices of the minimum and maximum values.
 * [dl.dot](Statistics#dl_dot) - Compute the dot product of two arrays of numbers.
 * [dl.rank](Statistics#dl_rank) - Compute ascending rank scores for an array of values.
 * [dl.cor](Statistics#dl_cor) - Compute the sample product-moment correlation of two arrays of numbers.
@@ -60,6 +61,7 @@ See one of:
 * [dl.entropy](Statistics#dl_entropy) - Compute the Shannon entropy of an array of counts.
 * [dl.entropy.normalized](Statistics#dl_entropy_normalized) - Compute normalized Shannon entropy of an array of counts.
 * [dl.entropy.mutual](Statistics#dl_entropy_mutual) - Compute the mutual information between two discrete variables.
+* [dl.histogram](Statistics#dl_histogram) - Compute a histogram for an array of values.
 * [dl.profile](Statistics#dl_profile) - Compute a profile of summary statistics for a variable.
 * [dl.summary](Statistics#dl_summary) - Compute profiles for all variables in a data set.
 
@@ -74,7 +76,7 @@ See one of:
 * [dl.isBoolean](Utilities#dl_isBoolean) - Check if a value is a Boolean.
 * [dl.isDate](Utilities#dl_isDate) - Check if a value is a Date.
 * [dl.isNotNull](Utilities#dl_isNotNull) - Check if a value is not null or undefined.
-* [dl.isBuffer](Utilities#dl_isBuffer) - Check is a value is a Buffer.
+* [dl.isBuffer](Utilities#dl_isBuffer) - Check if a value is a Buffer.
 
 ### [Type Conversion](Utilities#TypeConversion)
 * [dl.number](Utilities#dl_number) - Coerce a value to a number, ignoring nulls.
@@ -112,7 +114,3 @@ See one of:
 * [dl.isNode](Utilities#dl_isNode) - Boolean flag indicating if we are running server-side.
 * [dl.identity](Utilities#dl_identity) - Identity function that simply returns an input value.
 * [dl.true](Utilities#dl_true) - Function that simply returns true.
-
-### [Logging](Utilities#Logging)
-* [dl.log](Utilities#dl_log) - Log an application event to console output.
-* [dl.error](Utilities#dl_error) - Log an error event to console output.
