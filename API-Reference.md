@@ -33,8 +33,9 @@ See one of:
 * [dl.zeros](Generators#dl_zeros) - Generate an array of zeros.
 * [dl.repeat](Generators#dl_repeat) - Generate an array of a repeated value.
 * [dl.range](Generators#dl_range) - Generate a range of numeric values.
-* [dl.random.uniform](Generators#dl_random_uniform) - Generate samples from a uniform distribution.
-* [dl.random.normal](Generators#dl_random_normal) - Generate samples from a normal distribution.
+* [dl.random.uniform](Generators#dl_random_uniform) - Sample numbers from a uniform distribution.
+* [dl.random.integer](Generators#dl_random_integer) - Sample integers from a uniform distribution.
+* [dl.random.normal](Generators#dl_random_normal) - Sample numbers from a normal distribution.
 
 ## [Statistics](Statistics)
 * [dl.bin](Statistics#dl_bin) - Determine quantitative bins (e.g., for a histogram).
