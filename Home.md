@@ -44,7 +44,7 @@ console.log(
 
 ## Dependencies
 
-When used in the browser, datalib has two (weak) dependencies to note. If dependent methods are invoked, the appropriate library is expected to reside in the global scope.
+When used in the browser, datalib has two (weak) dependencies to note. If dependent methods are invoked, the appropriate library (either [D3.js](http://d3js.org) or [TopoJSON](https://github.com/mbostock/topojson)) is expected to reside in the global scope.
 
 1. [D3.js](http://d3js.org) is used for CSV (`dl.csv`) and TSV (`dl.tsv`) import, and by the `format` filter of `dl.template` string templates.
 2. [TopoJSON](https://github.com/mbostock/topojson) is used for TopoJSON (`dl.topojson`) file parsing.
