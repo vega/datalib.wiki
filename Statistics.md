@@ -152,12 +152,74 @@ Compute the [mutual information](http://en.wikipedia.org/wiki/Mutual_information
 <a name="dl_bin" href="Statistics#dl_bin">#</a>
 dl.<b>bin</b>(<i>options</i>)
 
-Determine quantitative bins (e.g., for a histogram).
+Determine quantitative bins (e.g., for a histogram). Based on the parameters given, this method will search over a space of possible bins, aligning step sizes with a given number base and applying constraints such as the maximum number of allowable bins. Given a set of options (see below), returns an object describing the binning scheme, including `start`, `stop` and `step` properties.
+
+The supported options properties are:
+- _min_: (required) The minimum bin value to consider.
+- _max_: (required) The maximum bin value to consider.
+- _base_: The number base to use for automatic bin determination (default is base 10).
+- _maxbins_: The maximum number of allowable bins.
+- _step_: An exact step size to use between bins. If provided, options such as _maxbins_ will be ignored.
+- _steps_: An array of allowable step sizes to choose from.
+- _minstep_: A minimum allowable step size (particularly useful for integer values).
+- _div_: An array of scale factors indicating allowable subdivisions. The default value is [5, 2], which indicates that for base 10 numbers (the default base), the method may consider dividing bin sizes by 5 and/or 2. For example, for an initial step size of 10, the method can check if bin sizes of 2 (= 10/5), 5 (= 10/2), or 1 (= 10/(5*2)) might also satisfy the given constraints.
+
+In addition, the returned bin descriptor includes two bound methods:
+- _value_: given an input value, will return the corresponding bin value
+- _index_: given an input value, will return the integer bin index
+
+```javascript
+dl.bin({min:0, max:1, maxbins:10}); // {start:0, stop:1, step:0.1}
+dl.bin({min:0, max:10, maxbins:5}); // {start:0, stop:10, step:2}
+```
+
+```javascript
+var b = dl.bin({min:5, max:10, maxbins:5}); // {start:5, stop:10, step:1}
+
+b.index(5);   // 0
+b.index(6);   // 1
+b.index(7.2); // 2
+
+b.value(5);   // 5
+b.value(6.5); // 6
+b.value(8.7); // 8
+```
 
 <a name="dl_bin_date" href="Statistics#dl_bin_date">#</a>
 dl.bin.<b>date</b>(<i>options</i>)
 
-Determine bins over common date/time units.
+Determine bins over common date/time units, appropriate for both Date objects or UNIX timestamp values. Based on the span of the provided _min_ and _max_ options, this method first determines an appropriate time unit (years, months, days, etc) and then uses [dl.bin](#dl_bin) to produce a binning scheme. To ensure consistent processing, this method performs all date calculations using UTC time.
+
+Options in addition to those supported by [dl.bin](#dl_bin) are:
+- _minbins_: A minimum number of desired bins (defaults to 4).
+- _unit_: A string value indicating an explicit date/time unit to use for binning. If specified, no automatic search for an appropriate time unit will be performed. Valid values are the chronological units `year`, `month`, `day`, `hour`, `minute`, or `second` and the periodic units `monthOfYear`, `dayOfMonth`, `dayOfWeek`, `hourOfDay` or `minuteOfHour`.
+
+```javascript
+var b = dl.bin.date({
+  min: Date.parse('1/1/2000'),
+  max: Date.parse('1/1/2010')
+}); // {start: 2000, stop: 2010, step: 1} -> numerical year codes
+
+b.index(Date.parse('1/1/2000')); // 0
+b.index(Date.parse('1/1/2010')); // 10
+
+b.value(b.start).toUTCString();  // "Sat, 01 Jan 2000 00:00:00 GMT"
+b.value(b.stop).toUTCString();   // "Fri, 01 Jan 2010 00:00:00 GMT"
+```
+
+```javascript
+var b = dl.bin.date({
+  min:  Date.parse('1/1/2000'),
+  max:  Date.parse('1/1/2001'),
+  unit: 'month'
+}); // {start: 24000, stop: 24012, step: 1} -> numerical month codes
+
+b.index(Date.parse('1/1/2000')); // 0
+b.index(Date.parse('1/1/2001')); // 12
+
+b.value(b.start).toUTCString();  // "Sat, 01 Jan 2000 00:00:00 GMT"
+b.value(b.stop).toUTCString();   // "Mon, 01 Jan 2001 00:00:00 GMT"
+```
 
 <a name="dl_histogram" href="Statistics#dl_histogram">#</a>
 dl.<b>histogram</b>(<i>values</i>[, <i>options</i>])
