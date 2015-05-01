@@ -222,16 +222,50 @@ b.value(b.stop).toUTCString();   // "Mon, 01 Jan 2001 00:00:00 GMT"
 ```
 
 <a name="dl_histogram" href="Statistics#dl_histogram">#</a>
-dl.<b>histogram</b>(<i>values</i>[, <i>options</i>])
+dl.<b>histogram</b>(<i>values</i>[, <i>options</i>]) <br/>&nbsp;&nbsp;
+dl.<b>histogram</b>(<i>values</i>, <i>accessor<i>[, <i>options</i>])
 
-Compute a histogram for an array of values.
+Compute a histogram for an array of values. Given an input _values_ array, an optional _accessor_ function and optional _options_ hash, returns a histogram of per-value counts. Numerical and date values are binned (using [dl.bin](#dl_bin) or [dl.bin.date](#dl_bin_date)) prior to counting. The return value is an array of objects of the form `{value: v, count: c}`, where `v` is the (binned) value and `c` is the number of observed values in that bin.
+
+The options hash may include any of the parameters accepted by [dl.bin](#dl_bin) or [dl.bin.date](#dl_bin_date). If _min_ and _max_ options are not provided, they will be determined using [dl.extent](#dl_extent). The histogram method also accepts the following additional options:
+- _type_: The data type to use for binning. The valid values are `'string'`, `'number'`, `'integer'` or `'date'`. By default, the histogram method will attempt to automatically determine the type based on the first non-null value found in the _values_ array. For string-type data, the resulting histogram will consist of counts of all distinct values, as returned by [dl.unique](#dl_unique). For number-typed data, [dl.bin](#dl_bin) will be used to determine the binning scheme. Integer-typed data is treated identically, with the sole exception that a _minstep_ of 1 is imposed. Date-typed data is binned using [dl.bin.date](#dl_bin_date).
+- _sort_: For string-typed data only, the histogram will be sorted by count when true. Otherwise, the histogram will be use the natural order of the values.
 
 <a name="dl_profile" href="Statistics#dl_profile">#</a>
-dl.<b>profile</b>(<i>values</i>, <i>accessor</i>)
+dl.<b>profile</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute a profile of summary statistics for a variable.
+Compute a profile of summary statistics for a variable. An optional _accessor_ function may be specified, which is equivalent to calling _values.map(accessor)_ prior to profile calculation. The returned object contains a collection of computed statistics (see example below).
+
+```javascript
+var x = dl.random.normal().samples(1000);
+var p = dl.profile(x);
+/*
+{
+  "unique": {...},      // hash of all value:count pairs
+  "count": 1000,
+  "nulls": 0,
+  "distinct": 1000,
+  "min": -2.7983914656538427,
+  "max": 2.9931226872439436,
+  "mean": 0.024987537472992594,
+  "stdev": 0.965105294571081,
+  "median": 0.012544328964464974,
+  "modeskew": 0.01289310977623195,
+  "iqr": [               // inter-quartile range
+    -0.6686040453830552, // 25th percentile
+    0.7090708668163043   // 75th percentile
+  ]
+}
+*/
+```
 
 <a name="dl_summary" href="Statistics#dl_summary">#</a>
 dl.<b>summary</b>(<i>data</i>[, <i>fields</i>])
 
-Compute profiles for all variables in a data set.
+Compute profiles for all variables in a data set. An optional _fields_ array provides a list of variable names for which to compute summaries. If _fields_ is unspecified, than all keys found on the first object in the input _data_ array will be used as the variables. The summary method then invokes [dl.profile](#dl_profile) for each variable and returns an array of the computed profiles. The returned object also includes a custom `toString` method that prints a human-friendly summary of the data set.
+
+```javascript
+var data = [...];                // an array of data objects
+var summary = dl.summary(data);  // summarize all variables
+console.log(summary.toString()); // print summary statistics to the console
+```
