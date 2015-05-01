@@ -82,10 +82,10 @@ Find the integer indices of the minimum and maximum values, using natural order.
 <a name="dl_rank" href="Statistics#dl_rank">#</a>
 dl.<b>rank</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute ascending rank scores for an array of values. The minimum value is a given a rank score of 1. Other values receive higher scores. In the case of ties, the average rank is assigned to all identical values.
+Compute ascending rank scores for an array of values. The minimum value is a given a rank score of 1. Other values receive higher scores. In the case of ties, the average rank is assigned to all identical values. Note that inclusion of undefined or NaN values may lead to unexpected results.
 
 ```javascript
-dl.rank([3,5,4]); // [1, 3, 2]
+dl.rank([3, 5, 4]); // [1, 3, 2]
 dl.rank([3, 4, 4, 5]); // [1, 2.5, 2.5, 4]
 ```
 
@@ -119,7 +119,7 @@ Compute the [Pearson sample product-moment correlation](http://en.wikipedia.org/
 dl.cor.<b>rank</b>(<i>x</i>, <i>y</i>) <br/>&nbsp;&nbsp;
 dl.cor.<b>rank</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>)
 
-Compute the [Spearman rank correlation](http://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient) of two arrays of values. The method accepts either two arrays of numbers (_x_ and _y_), or _values_ array of objects and two corresponding accessor functions. This second option is equivalent to the first option after calling _values.map(accessor)_ for each of the accessors.
+Compute the [Spearman rank correlation](http://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient) of two arrays of values. The method accepts either two arrays of numbers (_x_ and _y_), or _values_ array of objects and two corresponding accessor functions. This second option is equivalent to the first option after calling _values.map(accessor)_ for each of the accessors. Ranks are computed using [dl.rank](#dl_rank).
 
 <a name="dl_cor_dist" href="Statistics#dl_cor_dist">#</a>
 dl.cor.<b>dist</b>(<i>x</i>, <i>y</i>) <br/>&nbsp;&nbsp;
