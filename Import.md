@@ -20,7 +20,9 @@ Synchronous execution is provided to support rapid exploration and experimentati
 ```javascript
 // load synchronously
 var data = dl.load({url: 'data.json'});
+```
 
+```javascript
 // load asynchronously
 dl.load({url: 'data.json'}, function(err, data) {
 	if (err) {
@@ -34,34 +36,95 @@ dl.load({url: 'data.json'}, function(err, data) {
 <a name="dl_read" href="Import#dl_read">#</a>
 dl.<b>read</b>(<i>data</i>[, <i>format</i>])
 
-Parse loaded data according to the given format. The _data_ argument should be either a String or Buffer instance (for example, the result of calling [load](#dl_load)).
+Parse loaded data according to the given format. The _data_ argument should be either a String or Buffer instance (for example, the result of calling [dl.load](#dl_load)).
 
 The _format_ hash contents may depend on the data format (see below). Common options include:
 * _type_: The data format type, for example `json`, `csv`, `tsv`, `topojson` or `treejson`.
 * _property_: For JSON types, specifies a property of the loaded JSON to reference. This is useful if a loaded JSON file contains multiple data sets and one would like to parse data under a specific property.
 * _parse_: When set to `'auto'` (the default), the method will perform type inference to guess the data types of each variable. Alternatively, users can provide specific parsing rules through an input hash of variable name, data type pairs (for example: `{'timestamp': 'date', 'price': 'number'}`). The valid data type options are `'number'`, `'boolean'`, `'date'`, and `'string'`.
 
+```javascript
+// read loaded csv data, automatically infer value types
+var csv_data = dl.load({url: 'data/stocks.csv'});
+var data = dl.read(csv_data, {type: 'csv', parse: 'auto'});
+```
+
+```javascript
+// read loaded csv data, using provided value types
+var csv_data = dl.load({url: 'data/stocks.csv'});
+var data = dl.read(csv_data, {type: 'csv', parse: {'date': 'date', 'price': 'number'}});
+```
+
+```javascript
+// read loaded topojson data, extract mesh of countries
+var topojson = dl.load({url: 'data/world-110m.json'});
+var data = dl.read(topojson, {type: 'topojson', mesh: 'countries'});
+```
+
 <a name="dl_json" href="Import#dl_json">#</a>
 dl.<b>json</b>(<i>options</i>[, <i>format</i>, <i>callback</i>])
 
-Load and parse JSON data file.
+Convenience method to load and parse a JSON data file. The _options_ argument can be either a URL string or an options hash, as accepted by [dl.load](#dl_load). If provided, the optional _format_ argument is passed as a parameter to [dl.read](#dl_read). If _callback_ is provided, loading will be done asynchronously. Results or errors will be returned by invoking the callback. If _callback_ is not provided, loading will be performed synchronously, and this method will directly return the loaded and parsed data.
+
+```javascript
+// import json data from relative URL
+var data = dl.json('data/table.json');
+```
 
 <a name="dl_csv" href="Import#dl_csv">#</a>
 dl.<b>csv</b>(<i>options</i>[, <i>format</i>, <i>callback</i>])
 
-Load and parse CSV (comma-separated values) data file.
+Convenience method to load and parse a CSV (comma-separated values) data file. The _options_ argument can be either a URL string or an options hash, as accepted by [dl.load](#dl_load). If provided, the optional _format_ argument is passed as a parameter to [dl.read](#dl_read). If _callback_ is provided, loading will be done asynchronously. Results or errors will be returned by invoking the callback. If _callback_ is not provided, loading will be performed synchronously, and this method will directly return the loaded and parsed data.
+
+```javascript
+// import csv data, automatically infer value types
+var data = dl.csv('data/stocks.csv');
+```
+
+```javascript
+// import csv data, using provided value types
+var data = dl.csv('data/stocks.csv', {parse: {'date': 'date', 'price': 'number'}});
+```
 
 <a name="dl_tsv" href="Import#dl_tsv">#</a>
 dl.<b>tsv</b>(<i>options</i>[, <i>format</i>, <i>callback</i>])
 
-Load and parse TSV (tab-separated values) data file.
+Convenience method to load and parse a TSV (tab-separated values) data file. The _options_ argument can be either a URL string or an options hash, as accepted by [dl.load](#dl_load). If provided, the optional _format_ argument is passed as a parameter to [dl.read](#dl_read). If _callback_ is provided, loading will be done asynchronously. Results or errors will be returned by invoking the callback. If _callback_ is not provided, loading will be performed synchronously, and this method will directly return the loaded and parsed data.
+
+```javascript
+// import tsv data, automatically infer value types
+var data = dl.tsv('data/stocks.tsv');
+```
+
+```javascript
+// import tsv data, using provided value types
+var data = dl.tsv('data/stocks.tsv', {parse: {'date': 'date', 'price': 'number'}});
+```
 
 <a name="dl_topojson" href="Import#dl_topojson">#</a>
 dl.<b>topojson</b>(<i>options</i>[, <i>format</i>, <i>callback</i>])
 
-Load and parse TopoJSON data file.
+Convenience method to load and parse a TopoJSON data file. The _options_ argument can be either a URL string or an options hash, as accepted by [dl.load](#dl_load). If provided, the optional _format_ argument is passed as a parameter to [dl.read](#dl_read). If _callback_ is provided, loading will be done asynchronously. Results or errors will be returned by invoking the callback. If _callback_ is not provided, loading will be performed synchronously, and this method will directly return the loaded and parsed data.
+
+Additional _format_ options for TopoJSON data:
+* _feature_: The name of the feature set to extract from the TopoJSON file.
+* _mesh_: The name of the mesh to extract from the TopoJSON file.
+One (and only one) of either _feature_ or _mesh_ are **required** for successful TopoJSON parsing. Both feature and mesh names must defined within the top-level TopoJSON `objects` property.
+
+```javascript
+// import topojson data, extract mesh of countries
+var data = dl.topojson('data/world-110m.json', {mesh: 'countries'});
+```
 
 <a name="dl_treejson" href="Import#dl_treejson">#</a>
 dl.<b>treejson</b>(<i>options</i>[, <i>format</i>, <i>callback</i>])
 
-Load and parse JSON file containing hierarchical (tree) data.
+Convenience method to load and parse a JSON file of hierarchical (tree) data. The _options_ argument can be either a URL string or an options hash, as accepted by [dl.load](#dl_load). If provided, the optional _format_ argument is passed as a parameter to [dl.read](#dl_read). If _callback_ is provided, loading will be done asynchronously. Results or errors will be returned by invoking the callback. If _callback_ is not provided, loading will be performed synchronously, and this method will directly return the loaded and parsed data.
+
+Additional _format_ options for tree JSON data:
+* _children_: For each object (node), the name of the property containing an array of child objects (nodes). If not specified, the property name `'children'` is used by default.
+
+```javascript
+// import treejson data, with explicit indication of children property
+var tree = dl.treejson('data/flare.json', {children: 'children'});
+```
