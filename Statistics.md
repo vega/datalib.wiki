@@ -133,12 +133,12 @@ Compute the [distance correlation](http://en.wikipedia.org/wiki/Distance_correla
 <a name="dl_entropy" href="Statistics#dl_entropy">#</a>
 dl.<b>entropy</b>(<i>counts</i>[, <i>accessor</i>])
 
-Compute the Shannon entropy of an array of counts. An optional _accessor_ function may be specified, which is equivalent to calling _counts.map(accessor)_ before computing the entropy. If _counts_ is empty or contains zero values only, this method returns zero.
+Compute the [Shannon entropy](http://en.wikipedia.org/wiki/Entropy_%28information_theory%29) of an array of counts. An optional _accessor_ function may be specified, which is equivalent to calling _counts.map(accessor)_ before computing the entropy. If _counts_ is empty or contains zero values only, this method returns zero.
 
 <a name="dl_entropy_normalized" href="Statistics#dl_entropy_normalized">#</a>
 dl.entropy.<b>normalized</b>(<i>counts</i>, <i>accessor</i>)
 
-Compute normalized Shannon entropy of an array of counts. An optional _accessor_ function may be specified, which is equivalent to calling _counts.map(accessor)_ before computing the entropy. If _counts_ is empty or contains zero values only, this method returns zero.
+Compute normalized Shannon entropy of an array of counts. The returned value is the Shannon entropy ([dl.entropy](#dl_entropy)) divided by the maximum entropy _log2(counts.length)_. An optional _accessor_ function may be specified, which is equivalent to calling _counts.map(accessor)_ before computing the entropy. If _counts_ is empty or contains zero values only, this method returns zero.
 
 <a name="dl_entropy_mutual" href="Statistics#dl_entropy_mutual">#</a>
 dl.entropy.<b>mutual</b>(<i>x</i>, <i>y</i>, <i>counts</i>) <br/>&nbsp;&nbsp;
