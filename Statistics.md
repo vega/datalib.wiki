@@ -7,22 +7,27 @@
 <a name="dl_count" href="Statistics#dl_count">#</a>
 dl.<b>count</b>(<i>values</i>[, <i>accessor</i>])
 
-Count the number of non-null values.
+Count the number of non-null values. An optional _accessor_ function may be specified, which is equivalent to calling _values.map(accessor)_ before counting.
 
 <a name="dl_count_distinct" href="Statistics#dl_count_distinct">#</a>
 dl.count.<b>distinct</b>(<i>values</i>[, <i>accessor</i>])
 
-Count the number of distinct values.
+Count the number of distinct values. Null and undefined values will be included as distinct values in the count. An optional _accessor_ function may be specified, which is equivalent to calling _values.map(accessor)_ before counting.
 
 <a name="dl_count_nulls" href="Statistics#dl_count_nulls">#</a>
 dl.count.<b>nulls</b>(<i>values</i>[, <i>accessor</i>])
 
-Count the number of null or undefined values.
+Count the number of null or undefined values. An optional _accessor_ function may be specified, which is equivalent to calling _values.map(accessor)_ before counting.
 
 <a name="dl_unique" href="Statistics#dl_unique">#</a>
 dl.<b>unique</b>(<i>values</i>[, <i>accessor</i>])
 
-Collect unique values and associated counts.
+Collect unique values and associated counts. Null and undefined values will be included among the unique values. An optional _accessor_ function may be specified, which is equivalent to calling _values.map(accessor)_ before tabulating unique values. The method returns an array of unique values. In addition the return array has a special property `counts`, a hash mapping values to occurrence counts.
+
+```javascript
+var u = dl.unique(['a', 'b', 'c', null, 'a', 'b']); // ['a', 'b', 'c', null]
+u.counts; // {'a': 2, 'b': 2, 'c': 1, null: 1}
+```
 
 <a name="dl_median" href="Statistics#dl_median">#</a>
 dl.<b>median</b>(<i>values</i>[, <i>accessor</i>])
