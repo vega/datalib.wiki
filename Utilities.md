@@ -94,7 +94,7 @@ dl.<b>equal</b>(<i>a</i>, <i>b</i>)
 Checks if _a_ and _b_ are deeply equal. Internally, this method calls `JSON.stringify` and compares the resulting strings. As a result, any non-JSON-serializable values will not be compared.
 
 <a name="dl_extend" href="Utilities#dl_extend">#</a>
-dl.<b>extend</b>(<i>object</i>[, <i>a</i>, <i>b</i>, ...])
+dl.<b>extend</b>(<i>object</i>[, <i>a</i>, <i>b</i>, …])
 
 Extend _object_ by copying (in order) the properties of all other input objects.
 
