@@ -27,47 +27,62 @@ Collect unique values and associated counts.
 <a name="dl_median" href="Statistics#dl_median">#</a>
 dl.<b>median</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the median of an array of values.
+Compute the median of an array of values, using the [R-7](http://en.wikipedia.org/wiki/Quantile#Quantiles_of_a_population) algorithm. If the array is empty, returns undefined. An optional *accessor* function may be specified, which is equivalent to calling *values.map(accessor)* before computing the median. This method ignores invalid values such as NaN and undefined; this is useful for computing the median of data while only considering the well-defined values.
 
 <a name="dl_quantile" href="Statistics#dl_quantile">#</a>
-dl.<b>quantile</b>(<i>values</i>, <i>p</i>)
+dl.<b>quantile</b>(<i>numbers</i>, <i>p</i>)
 
-Compute the quantile of a sorted array of numbers.
+Compute the quantile of a sorted array of numbers. Returns the *p*-quantile of the given sorted array of *numbers*, where *p* is a number in the range [0,1]. For example, the median can be computed using *p* = 0.5, the first quartile at *p* = 0.25, and the third quartile at *p* = 0.75. This particular implementation uses the [R-7](http://en.wikipedia.org/wiki/Quantile#Quantiles_of_a_population) algorithm, which is the default for the R programming language and Excel. This method requires that *numbers* contains numeric elements and is already sorted in ascending order.
+
+```javascript
+var a = [0, 1, 3];
+dl.quantile(a, 0); // 0
+dl.quantile(a, 0.5); // 1
+dl.quantile(a, 1); // 3
+dl.quantile(a, 0.25); // 0.5
+dl.quantile(a, 0.75); // 2
+dl.quantile(a, 0.1); // 0.19999999999999996 
+```
 
 <a name="dl_mean" href="Statistics#dl_mean">#</a>
 dl.<b>mean</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the mean (average) of an array of numbers.
+Compute the mean (average) of an array of numbers. An optional *accessor* function may be specified, which is equivalent to calling *values.map(accessor)* before computing the mean. This method ignores invalid values such as NaN and undefined; this is useful for computing the mean of data while only considering the well-defined values.
 
 <a name="dl_variance" href="Statistics#dl_variance">#</a>
 dl.<b>variance</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the sample variance of an array of numbers.
+Compute the sample variance of an array of numbers. Returns an [unbiased estimator of the population variance](http://mathworld.wolfram.com/SampleVariance.html) of the given *values* array of numbers. An optional *accessor* function may be specified, which is equivalent to calling *values.map(accessor)* before computing the variance. This method ignores invalid values such as NaN and undefined.
 
 <a name="dl_stdev" href="Statistics#dl_stdev">#</a>
 dl.<b>stdev</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the sample standard deviation of an array of numbers.
+Compute the sample standard deviation of an array of numbers. Returns the standard deviation, defined as the square root of the [bias-corrected variance](#dl_variance), of the given *values* array of numbers. If the array has fewer than two values, returns undefined. An optional *accessor* function may be specified, which is equivalent to calling *values.map(accessor)* before computing the standard deviation. This method ignores invalid values such as NaN and undefined.
 
 <a name="dl_modeskew" href="Statistics#dl_modeskew">#</a>
 dl.<b>modeskew</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the Pearson mode skewness of an array of numbers.
+Compute the Pearson mode skewness of an array of numbers. Returns the [mode skewness](http://en.wikipedia.org/wiki/Skewness#Pearson.27s_first_skewness_coefficient_.28mode_skewness.29), defined as *(mean - median) / stdev*. An optional *accessor* function may be specified, which is equivalent to calling *values.map(accessor)* before computing the mode skewness. This method ignores invalid values such as NaN and undefined.
 
 <a name="dl_extent" href="Statistics#dl_extent">#</a>
 dl.<b>extent</b>(<i>values</i>[, <i>accessor</i>])
 
-Find the minimum and maximum of an array of values.
+Find the minimum and maximum of an array of values, using natural order. Returns an array of the form _[min, max]_. This method ignores invalid values such as NaN and undefined.
 
 <a name="dl_extent_index" href="Statistics#dl_extent_index">#</a>
 dl.extent.<b>index</b>(<i>values</i>[, <i>accessor</i>])
 
-Find the integer indices of the minimum and maximum values.
+Find the integer indices of the minimum and maximum values, using natural order. Returns an array of the form _[min_index, max_index]_. This method ignores invalid values such as NaN and undefined.
 
 <a name="dl_rank" href="Statistics#dl_rank">#</a>
 dl.<b>rank</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute ascending rank scores for an array of values.
+Compute ascending rank scores for an array of values. The minimum value is a given a rank score of 1. Other values receive higher scores. In the case of ties, the average rank is assigned to all identical values.
+
+```javascript
+dl.rank([3,5,4]); // [1, 3, 2]
+dl.rank([3, 4, 4, 5]); // [1, 2.5, 2.5, 4]
+```
 
 <a name="dl_dist_mat" href="Statistics#dl_dist_mat">#</a>
 dl.dist.<b>mat</b>(<i>values</i>)
