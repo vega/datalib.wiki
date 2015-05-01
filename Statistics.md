@@ -191,8 +191,8 @@ dl.bin.<b>date</b>(<i>options</i>)
 Determine bins over common date/time units, appropriate for both Date objects or UNIX timestamp values. Based on the span of the provided _min_ and _max_ options, this method first determines an appropriate time unit (years, months, days, etc) and then uses [dl.bin](#dl_bin) to produce a binning scheme. To ensure consistent processing, this method performs all date calculations using UTC time.
 
 Options in addition to those supported by [dl.bin](#dl_bin) are:
-- _minbins_: A minimum number of desired bins (defaults to 4).
-- _unit_: A string value indicating an explicit date/time unit to use for binning. If specified, no automatic search for an appropriate time unit will be performed. Valid values are the chronological units `year`, `month`, `day`, `hour`, `minute`, or `second` and the periodic units `monthOfYear`, `dayOfMonth`, `dayOfWeek`, `hourOfDay` or `minuteOfHour`.
+- _minbins_: The minimum number of allowable bins (default 4).
+- _unit_: A string value indicating an explicit date/time unit to use for binning. If specified, no automatic search for an appropriate time unit will be performed. Valid values are the chronological units `'year'`, `'month'`, `'day'`, `'hour'`, `'minute'`, or `'second'` and the periodic units `'monthOfYear'`, `'dayOfMonth'`, `'dayOfWeek'`, `'hourOfDay'` or `'minuteOfHour'`.
 
 ```javascript
 var b = dl.bin.date({
