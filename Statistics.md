@@ -132,6 +132,7 @@ Determine quantitative bins (e.g., for a histogram).
 dl.bin.<b>date</b>(<i>options</i>)
 
 Determine bins over common date/time units.
+
 <a name="dl_histogram" href="Statistics#dl_histogram">#</a>
 dl.<b>histogram</b>(<i>values</i>[, <i>options</i>])
 
