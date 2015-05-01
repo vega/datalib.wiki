@@ -1,5 +1,253 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ **Utilities**
 
-Detailed utilities documentation forthcoming.
+## Utilities
 
-For now see the [API reference overview](API-Reference).
+<a name="TypeCheckers"></a>
+### Type Checkers
+
+<a name="dl_isObject" href="Utilities#dl_isObject">#</a>
+dl.<b>isObject</b>(<i>value</i>)
+
+Checks if _value_ is an Object.
+
+<a name="dl_isFunction" href="Utilities#dl_isFunction">#</a>
+dl.<b>isFunction</b>(<i>value</i>)
+
+Checks if _value_ is a Function.
+
+<a name="dl_isString" href="Utilities#dl_isString">#</a>
+dl.<b>isString</b>(<i>value</i>)
+
+Checks if _value_ is a String.
+
+<a name="dl_isArray" href="Utilities#dl_isAray">#</a>
+dl.<b>isArray</b>(<i>value</i>)
+
+Checks if _value_ is an Array.
+
+<a name="dl_isNumber" href="Utilities#dl_isNumber">#</a>
+dl.<b>isNumber</b>(<i>value</i>)
+
+Checks if _value_ is a Number or a String that parses to a number.
+
+<a name="dl_isBoolean" href="Utilities#dl_isBoolean">#</a>
+dl.<b>isBoolean</b>(<i>value</i>)
+
+Checks if _value_ is a Boolean.
+
+<a name="dl_isDate" href="Utilities#dl_isDate">#</a>
+dl.<b>isDate</b>(<i>value</i>)
+
+Checks if _value_ is a Date.
+
+<a name="dl_isNotNull" href="Utilities#dl_isNotNull">#</a>
+dl.<b>isNotNull</b>(<i>value</i>)
+
+Checks if _value_ is not null, undefined or NaN.
+
+<a name="dl_isBuffer" href="Utilities#dl_isBuffer">#</a>
+dl.<b>isBuffer</b>(<i>value</i>)
+
+Checks if _value_ is a Buffer instance.
+
+
+<a name="TypeConversion"></a>
+### Type Conversion
+
+<a name="dl_number" href="Utilities#dl_number">#</a>
+dl.<b>number</b>(<i>value</i>)
+
+Coerce _value_ to a Number, ignoring nulls.
+
+<a name="dl_boolean" href="Utilities#dl_boolean">#</a>
+dl.<b>boolean</b>(<i>value</i>)
+
+Coerce _value_ to a Boolean, ignoring nulls.
+
+<a name="dl_date" href="Utilities#dl_date">#</a>
+dl.<b>date</b>(<i>value</i>)
+
+Coerce (parse) _value_ to a Date, ignoring nulls.
+
+<a name="dl_array" href="Utilities#dl_array">#</a>
+dl.<b>array</b>(<i>value</i>)
+
+If _value_ is an array or null, returns it as-is. Otherwise, returns the single-element array _[value]_.
+
+<a name="dl_str" href="Utilities#dl_str">#</a>
+dl.<b>str</b>(<i>value</i>)
+
+Coerce _value_ to a JSON-style string with quotation characters escaped as needed.
+
+
+<a name="Objects"></a>
+### Object Helpers
+
+<a name="dl_duplicate" href="Utilities#dl_duplicate">#</a>
+dl.<b>duplicate</b>(<i>value</i>)
+
+Creates a deep duplicate of an object. Internally, this method round-trips the value through `JSON.stringify` and `JSON.parse`. As a result, non-JSON-serializable values (for example, Function objects) are not duplicated.
+
+<a name="dl_equal" href="Utilities#dl_equal">#</a>
+dl.<b>equal</b>(<i>a</i>, <i>b</i>)
+
+Checks if _a_ and _b_ are deeply equal. Internally, this method calls `JSON.stringify` and compares the resulting strings. As a result, any non-JSON-serializable values will not be compared.
+
+<a name="dl_extend" href="Utilities#dl_extend">#</a>
+dl.<b>extend</b>(<i>object</i>[, <i>a</i>, <i>b</i>, ...])
+
+Extend _object_ by copying (in order) the properties of all other input objects.
+
+<a name="dl_keys" href="Utilities#dl_keys">#</a>
+dl.<b>keys</b>(<i>object</i>)
+
+Extract and return an array of _object_'s keys. All properties of _object_, including those defined up the prototype chain, will be returned.
+
+<a name="dl_vals" href="Utilities#dl_vals">#</a>
+dl.<b>vals</b>(<i>object</i>)
+
+Extract and return an array of an _object_'s values. Values for all properties of _object_, including those defined up the prototype chain, will be returned.
+
+<a name="dl_toMap" href="Utilities#dl_toMap">#</a>
+dl.<b>toMap</b>(<i>array</i>)
+
+Generate a boolean map object for _array_.
+
+```javascript
+dl.toMap([1, 2, 3, 'a', 1]); // {'1': 1, '2': 1, '3': 1, 'a': 1}
+```
+
+<a name="Properties"></a>
+### Object Properties
+
+<a name="dl_field" href="Utilities#dl_field">#</a>
+dl.<b>field</b>(<i>string</i>)
+
+Parse a _string_ property descriptor (e.g., "foo.bar") to an array.
+
+```javascript
+dl.field("foo.bar.baz"); // ['foo', 'bar', 'baz']
+```
+
+<a name="dl_accessor" href="Utilities#dl_accessor">#</a>
+dl.<b>accessor</b>(<i>field</i>)
+
+Parse a _field_ property descriptor and return a corresponding accessor (getter) function. If _field_ is a function or is null, it is returned as-is. Otherwise, _field_ is parsed using [dl.field](#dl_field) and the result is used to create an accessor function that returns the field value for an input object.
+
+```javascript
+dl.accessor('foo')({foo: 1, bar: 2}); // 1
+```
+
+<a name="dl_mutator" href="Utilities#dl_mutator">#</a>
+dl.<b>mutator</b>(<i>field</i>)
+
+Parse a _field_ property descriptor and return a corresponding mutator (setter) function. The argument _field_ is parsed using [dl.field](#dl_field) and the result is used to create a mutator function that updates the field value for an input object.
+
+```javascript
+var obj = {foo: 1, bar: 2};
+dl.mutator('foo')(obj, 3);
+obj.foo === 3; // true
+```
+
+
+<a name="Sorting"></a>
+### Sorting
+
+<a name="dl_comparator" href="Utilities#dl_comparator">#</a>
+dl.<b>comparator</b>(<i>sortby</i>)
+
+Given either a string or array of strings as input, return a comparator function (suitable for use by `Array.sort`) that sorts values according to the given fields. The argument _sortby_ can be either a single string or an array of strings. Each string value should indicate an object property to sort by. In addition, each string value may be prepended by `'+'` (to indicate ascending order, the default) or `'-'` (to indicate descending order).
+
+```javascript
+var list = [{a:3, b:2}, {a:1, b:4}, {a:2, b:2}];
+list.sort(dl.comparator('a')); // [{a:1, b:4}, {a:2, b:2}, {a:3, b:2}];
+list.sort(dl.comparator(['+b', '-a'])); // [{a:3, b:2}, {a:2, b:2}, {a:1, b:4}];
+```
+
+<a name="dl_cmp" href="Utilities#dl_cmp">#</a>
+dl.<b>cmp</b>(<i>a</i>, <i>b</i>)
+
+A default comparison function that sorts data in natural order.
+
+<a name="dl_numcmp" href="Utilities#dl_numcmp">#</a>
+dl.<b>numcmp</b>(<i>a</i>, <i>b</i>)
+
+A default comparison function for numerical data.
+
+<a name="dl_stablesort" href="Utilities#dl_stablesort">#</a>
+dl.<b>stablesort</b>(<i>array</i>, <i>sortby</i>, <i>key</i>)
+
+An alternative sorting method with guaranteed stable ordering. Sorts the input _array_ using the comparator function _sortby_. In the case of ties, elements are compared using their original index in the array. The required _key_ function argument should return a unique key value for each object.
+
+
+<a name="Strings"></a>
+### Strings
+
+<a name="dl_keystr" href="Utilities#dl_keystr">#</a>
+dl.<b>keystr</b>(<i>values</i>)
+
+Map the _values_ array to a string to use as a hash key.
+
+<a name="dl_startsWith" href="Utilities#dl_startsWith">#</a>
+dl.<b>startsWith</b>(<i>string</i>, <i>prefix</i>)
+
+Checks if _string_ starts with the given _prefix_.
+
+<a name="dl_truncate" href="Utilities#dl_truncate">#</a>
+dl.<b>truncate</b>(<i>string</i>, <i>length</i>[, <i>position</i>, <i>word</i>, <i>ellipsis</i>])
+
+Truncate _string_ such that it is no more than _length_ characters long. The optional argument _position_ indicates if the string should be truncated (have text removed) from the `'left'`, `'right'` or `'center'`. If `true`, the _word_ argument indicates that the method should attempt to truncate to word boundaries, even if this results in a string shorter than _length_. The _ellipsis_ argument indicates the string that should be used for missing text; the default is `…` (Unicode U+2606).
+
+```javascript
+dl.truncate('123456789', 5, 'right');   // '1234…'
+dl.truncate('123456789', 5, 'left');    // '…6789'
+dl.truncate('123456789', 5, 'center');  // '12…89'
+```
+
+<a name="dl_template" href="Utilities#dl_template">#</a>
+dl.<b>template</b>(<i>text</i>)
+
+Generates and returns a string template function for data objects. The input argument _text_ provides a string template. Within the template, variables may be included as `{{foo}}`, which is later replaced with the `foo` property of an input data object.
+
+In addition, template variables support a number of filters for text transformation. Filters are specified within a template variable using a pipe-delimited syntax (`{{property | filter1 | filter2 }}`). Some filters may one or more arguments (`{{property | filter:arg1,arg2 }}`). The available filters are:
+- _length_ - return the length of a string.
+- _lower_ - maps a string to lowercase (calls `String.toLowerCase()`).
+- _upper_ - maps a string to uppercase (calls `String.toUpperCase()`).
+- _lower-locale_ - maps a string to lowercase (calls `String.toLocaleLowerCase()`).
+- _upper-locale_ - maps a string to uppercase (calls `String.toLocaleUpperCase()`).
+- _trim_ - remove whitespace at the beginning and end of a string (calls `String.trim()`).
+- _left:n_ - returns the _n_ left-most characters of a string.
+- _right:n_ - returns the _n_ right-most characters of a string.
+- _mid:n_ - returns the _n_ central characters of a string.
+- _slice:a,b_ - returns a substring according to `String.slice(a, b)`.
+- _truncate:n,pos_ - truncates the string using [dl.truncate](#dl_truncate) with the provided length (_n_) and an optional position argument (_pos_).
+- _number:fmt_ - formats the string as a number using the provided format (_fmt_) string. The filter uses [D3's formatting utilities](https://github.com/mbostock/d3/wiki/Formatting) and accepts a valid D3 number format pattern.
+- _time:fmt_ - formats the string as a date/time using the provided format (_fmt_) string. The filter uses [D3's time formatting utilities](https://github.com/mbostock/d3/wiki/Time-Formatting) and accepts a valid D3 time format pattern.
+
+```javascript
+var t = dl.template("Hi {{name}}, the day is {{stamp|time:'%A'}}.");
+t({name: "Avery", stamp: new Date(2015, 4, 1)}); // Hi Avery, the day is Friday.
+```
+
+<a name="Misc"></a>
+### Miscellaneous
+
+<a name="dl_isNode" href="Utilities#dl_isNode">#</a>
+dl.<b>isNode</b>
+
+Boolean flag indicating if we are running server-side. This flag set based on the existence of `process.stderr` in the global scope. In some cases this may not be a reliable indicator, so use with caution.
+
+<a name="dl_identity" href="Utilities#dl_identity">#</a>
+dl.<b>identity</b>(<i>value</i>)
+
+An identity function that simply returns the input _value_.
+
+<a name="dl_true" href="Utilities#dl_true">#</a>
+dl.<b>true</b>()
+
+Helper function that simply returns the value `true`.
+
+<a name="dl_false" href="Utilities#dl_false">#</a>
+dl.<b>false</b>()
+
+Helper function that simply returns the value `false`.
