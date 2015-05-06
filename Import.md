@@ -64,7 +64,7 @@ var data = dl.read(topojson, {type: 'topojson', mesh: 'countries'});
 <a name="dl_read_type" href="Import#dl_read_type">#</a>
 dl.read.<b>type</b>(<i>values</i>[, <i>accessor</i>])
 
-Performs type inference for a set of input _values_, recognizing both primitive JavaScript data types and string-encoded data. An optional _accessor_ function may be specified, which is equivalent to calling _values.map(accessor)_ before performing type inference. Returns a string-valued type name of (in precedence order) `'boolean'`, `'integer'`, `'number'`, `'date'`, or `'string'`. Type inference is performed by testing the type of each value, ignoring null, undefined or NaN values. The most specific type that passes all type checks is then returned. The integer type assumes 32-bit integers, larger integer values will be treated as more general numbers. String values of numbers that include decimal points (`'3.0'`) will parse as integers if the numerals after the decimal point are always zero. The date type applies to date-formatted strings; this method will consider UNIX timestamps to be number-typed values.
+Perform type inference for a set of input _values_, recognizing both primitive JavaScript data types and string-encoded data. An optional _accessor_ function may be specified, which is equivalent to calling _values.map(accessor)_ before performing type inference. Returns a string-valued type name of (in precedence order) `'boolean'`, `'integer'`, `'number'`, `'date'`, or `'string'`. Type inference is performed by testing the type of each value, ignoring null, undefined or NaN values. The most specific type that passes all type checks is then returned. The integer type assumes 32-bit integers, larger integer values will be treated as more general numbers. String values of numbers that include decimal points (`'3.0'`) will parse as integers if the numerals after the decimal point are always zero. The date type applies to date-formatted strings; this method will consider UNIX timestamps to be number-typed values.
 
 ```javascript
 dl.read.type([1, 2, 3]); // 'integer'
@@ -79,7 +79,7 @@ dl.read.type([12, true, 'hello world']); // 'string'
 <a name="dl_read_types" href="Import#dl_read_types">#</a>
 dl.read.<b>types</b>(<i>data</i>[, <i>fields</i>])
 
-Performs type inference for an input _data_ table. Returns an object whose keys are property names and whose values are the inferred types. An optional _fields_ array may be specified, indicating which properties should be subject to type inference; if unspecified, type inference will be performed for all property names found on the first object in the input _data_ array. Internally, this method calls [dl.read.type](#dl_read_type) for each field.
+Perform type inference for an input _data_ table. Returns an object whose keys are property names and whose values are the inferred types. An optional _fields_ array may be specified, indicating which properties should be subject to type inference; if unspecified, type inference will be performed for all property names found on the first object in the input _data_ array. Internally, this method calls [dl.read.type](#dl_read_type) for each field.
 
 ```javascript
 var table = [{a:1, b:1.2, c:"x"}, {a:4, b:3.7, c:"y"}];
