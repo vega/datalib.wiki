@@ -25,8 +25,8 @@ See one of:
 * [dl.read.type](Import#dl_read_type) - Perform type inference over an array of values.
 * [dl.read.types](Import#dl_read_types) - Perform type inference over an input data table.
 * [dl.json](Import#dl_json) - Load and parse JSON data.
-* [dl.csv](Import#dl_csv) - Load and parse csv (comma-separated values) data.
-* [dl.tsv](Import#dl_tsv) - Load and parse tsv (tab-separated values) data.
+* [dl.csv](Import#dl_csv) - Load and parse CSV (comma-separated values) data.
+* [dl.tsv](Import#dl_tsv) - Load and parse TSV (tab-separated values) data.
 * [dl.topojson](Import#dl_topojson) - Load and parse TopoJSON data.
 * [dl.treejson](Import#dl_treejson) - Load and parse JSON-format hierarchy data.
 
