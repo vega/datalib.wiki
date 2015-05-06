@@ -96,7 +96,7 @@ See one of:
 * [dl.toMap](Utilities#dl_toMap) - Generate a boolean map Object from an array.
 
 ### [Object Properties](Utilities#Properties)
-* [dl.field](Utilities#dl_field) - Parse a string property descriptor (e.g., "foo[0].bar") to an array.
+* [dl.field](Utilities#dl_field) - Parse a string property descriptor (e.g., "foo.bar") to an array.
 * [dl.accessor](Utilities#dl_accessor) - Parse a string property descriptor to an accessor (getter) function.
 * [dl.mutator](Utilities#dl_mutator) - Parse a string property descriptor to a mutator (setter) function.
 
