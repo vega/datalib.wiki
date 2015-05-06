@@ -116,3 +116,4 @@ See one of:
 * [dl.isNode](Utilities#dl_isNode) - Boolean flag indicating if we are running server-side.
 * [dl.identity](Utilities#dl_identity) - Identity function that simply returns an input value.
 * [dl.true](Utilities#dl_true) - Function that simply returns true.
+* [dl.false](Utilities#dl_false) - Function that simply returns false.
