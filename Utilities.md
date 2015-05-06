@@ -209,7 +209,7 @@ dl.<b>template</b>(<i>text</i>)
 
 Generates and returns a string template function for data objects. The input argument _text_ provides a string template. Within the template, variables may be included as `{{foo}}`, which is later replaced with the `foo` property of an input data object.
 
-In addition, template variables support a number of filters for text transformation. Filters are specified within a template variable using a pipe-delimited syntax (`{{property | filter1 | filter2 }}`). Some filters may one or more arguments (`{{property | filter:arg1,arg2 }}`). The available filters are:
+In addition, template variables support a number of filters for text transformation. Filters are specified within a template variable using a pipe-delimited syntax (`{{property | filter1 | filter2 }}`). Some filters may take one or more arguments (`{{property | filter:arg1,arg2 }}`). The available filters are:
 - _length_ - return the length of a string.
 - _lower_ - maps a string to lowercase (calls `String.toLowerCase()`).
 - _upper_ - maps a string to uppercase (calls `String.toUpperCase()`).
