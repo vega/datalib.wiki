@@ -23,6 +23,8 @@ See one of:
 
 * [dl.load](Import#dl_load) - Load data from a URL or file.
 * [dl.read](Import#dl_read) - Parse loaded data according to format types.
+* [dl.read.type](Import#dl_read_type) - Perform type inference over an array of values.
+* [dl.read.types](Import#dl_read_types) - Perform type inference over an input data table.
 * [dl.json](Import#dl_json) - Load and parse JSON data.
 * [dl.csv](Import#dl_csv) - Load and parse csv (comma-separated values) data.
 * [dl.tsv](Import#dl_tsv) - Load and parse tsv (tab-separated values) data.
