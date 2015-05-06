@@ -16,7 +16,6 @@ See one of:
   * [Sorting](#sorting)
   * [Strings](#strings)
   * [Miscellaneous](#miscellaneous)
-  * [Logging](#logging)
 
 
 ## [Data Import](Import)
