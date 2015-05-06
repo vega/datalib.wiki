@@ -107,7 +107,7 @@ See one of:
 * [dl.stablesort](Utilities#dl_stablesort) - Sorting method with guaranteed stable ordering.
 
 ### [Strings](Utilities#Strings)
-* [dl.keystr](Utilities#dl_keystr) - Map an array of values to a string to used as a hash key.
+* [dl.keystr](Utilities#dl_keystr) - Map an array of values to a string to use as a hash key.
 * [dl.startsWith](Utilities#dl_startsWith) - Check if a string starts with a given prefix.
 * [dl.truncate](Utilities#dl_truncate) - Truncate a string value to limit its length.
 * [dl.template](Utilities#dl_template) - Generate a string template function for data objects.
