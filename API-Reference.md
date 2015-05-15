@@ -46,7 +46,7 @@ See one of:
 
 ## [Statistics](Statistics)
 
-### [Summary Statistics](Statistics#Stats)
+### [Summary Statistics](Statistics#SummaryStats)
 * [dl.count](Statistics#dl_count) - Count the number of values.
 * [dl.count.valid](Statistics#dl_count_valid) - Count the number of valid (non-null/undefined/NaN) values.
 * [dl.count.missing](Statistics#dl_count_missing) - Count the number of null or undefined values.
