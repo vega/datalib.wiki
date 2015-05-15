@@ -71,7 +71,7 @@ The long format uses an array of per-field aggregate specification objects. The 
 The supported **aggregation functions** are:
 - _'data'_: Builds up an array of all input objects in the group.
 - _'count'_: Count the total number of elements in the group.
-- _'valid'_: Count the number of values that are not `null`, `undefined` or `NaN`. See [dl.count.valid](#dl_count_valid).
+- _'valid'_: Count values that are not `null`, `undefined` or `NaN`. See [dl.count.valid](#dl_count_valid).
 - _'missing'_: Count the number of `null` or `undefined` values. See [dl.count.missing](#dl_count_missing).
 - _'distinct'_: Count the number distinct values. See [dl.count.distinct](#dl_count_distinct).
 - _'sum'_: Compute the sum of values in a group. See [dl.sum](#dl_sum).
