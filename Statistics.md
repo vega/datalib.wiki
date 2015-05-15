@@ -32,7 +32,7 @@ Collect unique values and associated counts. This method treats `null`, `undefin
 
 ```javascript
 var u = dl.unique(['a', 'b', 'c', null, 'a', 'b']); // ['a', 'b', 'c', null]
-u.counts; // {'a': 2, 'b': 2, 'c': 1, null: 1}
+u.counts; // {'a': 2, 'b': 2, 'c': 1, 'null': 1}
 ```
 
 <a name="dl_median" href="Statistics#dl_median">#</a>
