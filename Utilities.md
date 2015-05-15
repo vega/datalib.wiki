@@ -286,6 +286,11 @@ dl.<b>identity</b>(<i>value</i>)
 
 An identity function that simply returns the input _value_.
 
+<a name="dl_length" href="Utilities#dl_length">#</a>
+dl.<b>length</b>(<i>value</i>)
+
+Helper function that returns the length of a String or Array _value_.
+
 <a name="dl_true" href="Utilities#dl_true">#</a>
 dl.<b>true</b>()
 
@@ -295,8 +300,3 @@ Helper function that simply returns the value `true`.
 dl.<b>false</b>()
 
 Helper function that simply returns the value `false`.
-
-<a name="dl_length" href="Utilities#dl_length">#</a>
-dl.<b>length</b>(<i>value</i>)
-
-Helper function that returns the length of a String or Array _value_.
