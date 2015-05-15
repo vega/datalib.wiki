@@ -55,7 +55,7 @@ See one of:
 * [dl.median](Statistics#dl_median) - Compute the median of an array of numbers.
 * [dl.quartile](Statistics#dl_quartile) - Compute the quartile boundaries of an array of numbers.
 * [dl.quantile](Statistics#dl_quantile) - Compute the quantile of a sorted array of numbers.
-* [dl.average](Statistics#dl_average) - Compute the average (mean) of an array of numbers.
+* [dl.sum](Statistics#dl_sum) - Compute the sum of an array of numbers.
 * [dl.mean](Statistics#dl_mean) - Compute the mean (average) of an array of numbers.
 * [dl.variance](Statistics#dl_variance) - Compute the sample variance of an array of numbers.
 * [dl.stdev](Statistics#dl_stdev) - Compute the sample standard deviation of an array of numbers.
