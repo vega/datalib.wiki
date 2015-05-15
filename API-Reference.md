@@ -22,8 +22,10 @@ See one of:
 
 * [dl.load](Import#dl_load) - Load data from a URL or file.
 * [dl.read](Import#dl_read) - Parse loaded data according to format types.
-* [dl.read.type](Import#dl_read_type) - Perform type inference over an array of values.
-* [dl.read.types](Import#dl_read_types) - Perform type inference over an input data table.
+* [dl.type](Import#dl_type) - Return first non-null type in an array of values.
+* [dl.type.all](Import#dl_type_all) - Return first non-null types for fields of an input data table.
+* [dl.type.infer](Import#dl_type_infer) - Perform type inference over an array of values.
+* [dl.type.inferAll](Import#dl_type_inferAll) - Perform type inference over an input data table.
 * [dl.json](Import#dl_json) - Load and parse JSON data.
 * [dl.csv](Import#dl_csv) - Load and parse CSV (comma-separated values) data.
 * [dl.tsv](Import#dl_tsv) - Load and parse TSV (tab-separated values) data.
@@ -39,14 +41,18 @@ See one of:
 * [dl.random.normal](Generators#dl_random_normal) - Sample numbers from a normal distribution.
 
 ## [Statistics](Statistics)
-* [dl.bin](Statistics#dl_bin) - Determine quantitative bins (e.g., for a histogram).
-* [dl.bin.date](Statistics#dl_bin_date) - Determine bins over common date/time units.
-* [dl.count](Statistics#dl_count) - Count the number of non-null values.
+* [dl.bins](Statistics#dl_bins) - Determine quantitative bins (e.g., for a histogram).
+* [dl.bins.date](Statistics#dl_bins_date) - Determine bins over common date/time units.
+* [dl.$bin](Statistics#dl_$bin) - Create an accessor that maps values to binned values.
+* [dl.count](Statistics#dl_count) - Count the number of values.
+* [dl.count.valid](Statistics#dl_count_valid) - Count the number of valid (non-null/undefined/NaN) values.
+* [dl.count.missing](Statistics#dl_count_missing) - Count the number of null or undefined values.
 * [dl.count.distinct](Statistics#dl_count_distinct) - Count the number of distinct values.
-* [dl.count.nulls](Statistics#dl_count_nulls) - Count the number of null or undefined values.
 * [dl.unique](Statistics#dl_unique) - Collect unique values and associated counts.
-* [dl.median](Statistics#dl_median) - Compute the median of an array of values.
+* [dl.median](Statistics#dl_median) - Compute the median of an array of numbers.
+* [dl.quartile](Statistics#dl_quartile) - Compute the quartile boundaries of an array of numbers.
 * [dl.quantile](Statistics#dl_quantile) - Compute the quantile of a sorted array of numbers.
+* [dl.average](Statistics#dl_average) - Compute the average (mean) of an array of numbers.
 * [dl.mean](Statistics#dl_mean) - Compute the mean (average) of an array of numbers.
 * [dl.variance](Statistics#dl_variance) - Compute the sample variance of an array of numbers.
 * [dl.stdev](Statistics#dl_stdev) - Compute the sample standard deviation of an array of numbers.
@@ -61,11 +67,25 @@ See one of:
 * [dl.dist](Statistics#dl_dist) - Compute the vector distance between two arrays of numbers.
 * [dl.dist.mat](Statistics#dl_dist_mat) - Construct a mean-centered distance matrix for an array of numbers.
 * [dl.entropy](Statistics#dl_entropy) - Compute the Shannon entropy of an array of counts.
-* [dl.entropy.normalized](Statistics#dl_entropy_normalized) - Compute normalized Shannon entropy of an array of counts.
-* [dl.entropy.mutual](Statistics#dl_entropy_mutual) - Compute the mutual information between two discrete variables.
+* [dl.mutual](Statistics#dl_mutual) - Compute both mutual information and mutual information distance between two discrete variables.
+* [dl.mutual.info](Statistics#dl_mutual_info) - Compute the mutual information between two discrete variables.
+* [dl.mutual.dist](Statistics#dl_mutual_dist) - Compute the mutual information distance between two discrete variables.
 * [dl.histogram](Statistics#dl_histogram) - Compute a histogram for an array of values.
 * [dl.profile](Statistics#dl_profile) - Compute a profile of summary statistics for a variable.
 * [dl.summary](Statistics#dl_summary) - Compute profiles for all variables in a data set.
+
+## [Group-By Aggregation](Aggregation)
+* [dl.groupby](Aggregation#dl_groupby) - Create a group-by aggregation query.
+* [groupby.stream](Aggregation#dl_stream) - Indicate if a query should accept streaming removes.
+* [groupby.count](Aggregation#groupby_count) - Specify a single count summary aggregate.
+* [groupby.summarize](Aggregation#groupby_summarize) - Specify summary aggregates (min, max, median, _etc_.).
+* [groupby.execute](Aggregation#groupby_execute) - Run the query on a set of values and return the result.
+* [groupby.insert](Aggregation#groupby_insert) - Add values to the aggregation query.
+* [groupby.remove](Aggregation#groupby_remove) - Remove values from the aggregation query.
+* [groupby.result](Aggregation#groupby_result) - Return the current group-by aggregation result.
+* [groupby.clear](Aggregation#groupby_clear) - Clear all current results from the query.
+* [groupby.accessors](Aggregation#groupby_accessors) - Rewire summary aggregate accessor functions for use with other data sets.
+
 
 ## [Utilities](Utilities)
 
@@ -98,7 +118,15 @@ See one of:
 ### [Object Properties](Utilities#Properties)
 * [dl.field](Utilities#dl_field) - Parse a string property descriptor (e.g., "foo.bar") to an array.
 * [dl.accessor](Utilities#dl_accessor) - Parse a string property descriptor to an accessor (getter) function.
+* [dl.$](Utilities#dl_$) - A shorthand alias for [dl.accessor](Utilities#dl_accessor).
 * [dl.mutator](Utilities#dl_mutator) - Parse a string property descriptor to a mutator (setter) function.
+* [dl.$length](Utilities#dl_$length) - Create an accessor that extracts the length of String or Array values.
+* [dl.$year](Utilities#dl_$year) - Create an accessor that extracts the year from Date values.
+* [dl.$month](Utilities#dl_$month) - Create an accessor that extracts the month from Date values.
+* [dl.$date](Utilities#dl_$date) - Create an accessor that extracts the day of the month from Date values.
+* [dl.$day](Utilities#dl_$day) - Create an accessor that extracts the day of the week from Date values.
+* [dl.$hour](Utilities#dl_$hour) - Create an accessor that extracts the hour from Date values.
+* [dl.$minute](Utilities#dl_$minute) - Create an accessor that extracts the minute from Date values.
 
 ### [Sorting](Utilities#Sorting)
 * [dl.comparator](Utilities#dl_comparator) - Generate a comparison function based on provided fields.
@@ -117,3 +145,4 @@ See one of:
 * [dl.identity](Utilities#dl_identity) - Identity function that simply returns an input value.
 * [dl.true](Utilities#dl_true) - Function that simply returns true.
 * [dl.false](Utilities#dl_false) - Function that simply returns false.
+* [dl.length](Utilities#dl_length) - Function that returns the length of a String or Array.
