@@ -64,7 +64,7 @@ var data = dl.read(topojson, {type: 'topojson', mesh: 'countries'});
 <a name="dl_type" href="Import#dl_type">#</a>
 dl.<b>type</b>(<i>values</i>[, <i>accessor</i>])
 
-Perform a type lookup for a set of input _values_. This method will look for the first non-null element in the input array and return the type (`'boolean'`, `'number'`, `'date'`, or `'string'`) of that value. This method does _not_ perform type inference: it will not attempt to parse string values (see [dl.type.infer](#dl_type_infer) instead).
+Perform a type lookup for a set of input _values_. This method will look for the first non-null element in the input array and return the type (`'boolean'`, `'number'`, `'date'`, or `'string'`) of that value. This method does **not** perform type inference: it will not attempt to parse string values (see [dl.type.infer](#dl_type_infer) instead).
 
 ```javascript
 dl.type([null, 'a']); // 'string'
