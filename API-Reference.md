@@ -85,7 +85,7 @@ See one of:
 * [groupby.remove](Aggregation#groupby_remove) - Remove values from the aggregation query.
 * [groupby.result](Aggregation#groupby_result) - Return the current group-by aggregation result.
 * [groupby.clear](Aggregation#groupby_clear) - Clear all current results from the query.
-* [groupby.accessors](Aggregation#groupby_accessors) - Rewire summary aggregate accessor functions for use with other data sets.
+* [groupby.accessors](Aggregation#groupby_accessors) - Rewire summary accessor functions for use with other data.
 
 
 ## [Utilities](Utilities)
