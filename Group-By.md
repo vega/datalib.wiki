@@ -64,8 +64,8 @@ The long format uses an array of per-field aggregate specification objects. The 
 
 **Aggregate specifications** support the following properties:
 - _name_: The name of the field to aggregate (**required**). This name will be used to generate output field names. It will also be used to generate an accessor for input data if the _get_ property is not specified.
-- _get_: An optional accessor (function or property string) to use to extract values from input data.
-- _ops_: An array of aggregate functions to apply (**required**). See below for the list of supported aggregate measures.
+- _get_: An optional accessor (function or property string) to extract values from input data.
+- _ops_: An array of aggregate functions (**required**). See below for the supported aggregates.
 - _as_: An optional array of names to use for the output fields. By default, the aggregator will automatically create output field names of the form _op_name_ (e.g., `sum_bar`, `median_bar`). The _as_ array provides a set of custom names to use instead. The array should be the same length as the _ops_ array. Standard automatic name generation is used for `null` entries.
 
 The supported **aggregation functions** are:
