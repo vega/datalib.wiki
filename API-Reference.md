@@ -68,9 +68,9 @@ See one of:
 * [dl.dist](Statistics#dl_dist) - Compute the vector distance between two arrays of numbers.
 * [dl.dist.mat](Statistics#dl_dist_mat) - Construct a mean-centered distance matrix for an array of numbers.
 * [dl.entropy](Statistics#dl_entropy) - Compute the Shannon entropy of an array of counts.
-* [dl.mutual](Statistics#dl_mutual) - Compute both mutual information and mutual information distance between two discrete variables.
-* [dl.mutual.info](Statistics#dl_mutual_info) - Compute the mutual information between two discrete variables.
-* [dl.mutual.dist](Statistics#dl_mutual_dist) - Compute the mutual information distance between two discrete variables.
+* [dl.mutual](Statistics#dl_mutual) - Compute mutual information and distance statistics.
+* [dl.mutual.info](Statistics#dl_mutual_info) - Compute the mutual information between discrete variables.
+* [dl.mutual.dist](Statistics#dl_mutual_dist) - Compute the information distance between discrete variables.
 * [dl.histogram](Statistics#dl_histogram) - Compute a histogram for an array of values.
 * [dl.profile](Statistics#dl_profile) - Compute a profile of summary statistics for a variable.
 * [dl.summary](Statistics#dl_summary) - Compute profiles for all variables in a data set.
