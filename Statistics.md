@@ -13,7 +13,7 @@ Count the number of values, including nulls. The return value is the same as the
 <a name="dl_count_valid" href="Statistics#dl_count_valid">#</a>
 dl.count.<b>valid</b>(<i>values</i>[, <i>accessor</i>])
 
-Count the number of values that are not 'null', 'undefined' or 'NaN'. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before counting.
+Count the number of values that are not `null`, `undefined` or `NaN`. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before counting.
 
 <a name="dl_count_missing" href="Statistics#dl_count_missing">#</a>
 dl.count.<b>missing</b>(<i>values</i>[, <i>accessor</i>])
