@@ -141,7 +141,7 @@ dl.accessor('foo')({foo: 1, bar: 2}); // 1
 <a name="dl_$" href="Utilities#dl_$">#</a>
 dl.<b>$</b>(<i>field</i>)
 
-Shorthand for [dl.accessor](#dl_accessor).
+Convenience shorthand for [dl.accessor](#dl_accessor).
 
 ```javascript
 dl.$('foo')({foo: 1, bar: 2}); // 1
