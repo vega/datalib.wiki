@@ -8,6 +8,10 @@ See one of:
 * [Data Import](#data-import)
 * [Data Generators](#data-generators)
 * [Statistics](#statistics)
+  * [Summary Statistics](#summary-statistics)
+  * [Distance and Correlation Measures](#distance-and-correlation-measures)
+  * [Entropy Measures](#entropy-measures)
+  * [Binning, Histograms and Profiles](#binning-histograms-and-profiles)
 * [Group-By Aggregation](#group-by-aggregation)
 * [Utilities](#utilities)
   * [Type Checkers](#type-checkers)
@@ -17,7 +21,6 @@ See one of:
   * [Sorting](#sorting)
   * [Strings](#strings)
   * [Miscellaneous](#miscellaneous)
-
 
 ## [Data Import](Import)
 
@@ -42,9 +45,8 @@ See one of:
 * [dl.random.normal](Generators#dl_random_normal) - Sample numbers from a normal distribution.
 
 ## [Statistics](Statistics)
-* [dl.bins](Statistics#dl_bins) - Determine quantitative bins (e.g., for a histogram).
-* [dl.bins.date](Statistics#dl_bins_date) - Determine bins over common date/time units.
-* [dl.$bin](Statistics#dl_$bin) - Create an accessor that maps values to binned values.
+
+### [Summary Statistics](Statistics#Stats)
 * [dl.count](Statistics#dl_count) - Count the number of values.
 * [dl.count.valid](Statistics#dl_count_valid) - Count the number of valid (non-null/undefined/NaN) values.
 * [dl.count.missing](Statistics#dl_count_missing) - Count the number of null or undefined values.
@@ -60,6 +62,8 @@ See one of:
 * [dl.modeskew](Statistics#dl_modeskew) - Compute the Pearson mode skewness of an array of numbers.
 * [dl.extent](Statistics#dl_extent) - Find the minimum and maximum of an array of values.
 * [dl.extent.index](Statistics#dl_minIndex) - Find the integer indices of the minimum and maximum values.
+
+### [Distance and Correlation Measures](Statistics#Distance)
 * [dl.dot](Statistics#dl_dot) - Compute the dot product of two arrays of numbers.
 * [dl.rank](Statistics#dl_rank) - Compute ascending rank scores for an array of values.
 * [dl.cor](Statistics#dl_cor) - Compute the sample product-moment correlation of two arrays of numbers.
@@ -67,25 +71,32 @@ See one of:
 * [dl.cor.dist](Statistics#dl_cor_dist) - Compute the distance correlation of two arrays of numbers.
 * [dl.dist](Statistics#dl_dist) - Compute the vector distance between two arrays of numbers.
 * [dl.dist.mat](Statistics#dl_dist_mat) - Construct a mean-centered distance matrix for an array of numbers.
+
+### [Entropy Measures](Statistics#Entropy)
 * [dl.entropy](Statistics#dl_entropy) - Compute the Shannon entropy of an array of counts.
 * [dl.mutual](Statistics#dl_mutual) - Compute mutual information and distance statistics.
 * [dl.mutual.info](Statistics#dl_mutual_info) - Compute the mutual information between discrete variables.
 * [dl.mutual.dist](Statistics#dl_mutual_dist) - Compute the information distance between discrete variables.
+
+### [Binning, Histograms and Profiles](Statistics#Binning)
+* [dl.bins](Statistics#dl_bins) - Determine quantitative bins (e.g., for a histogram).
+* [dl.bins.date](Statistics#dl_bins_date) - Determine bins over common date/time units.
+* [dl.$bin](Statistics#dl_$bin) - Create an accessor that maps values to binned values.
 * [dl.histogram](Statistics#dl_histogram) - Compute a histogram for an array of values.
 * [dl.profile](Statistics#dl_profile) - Compute a profile of summary statistics for a variable.
 * [dl.summary](Statistics#dl_summary) - Compute profiles for all variables in a data set.
 
-## [Group-By Aggregation](Aggregation)
-* [dl.groupby](Aggregation#dl_groupby) - Create a group-by aggregation query.
-* [groupby.stream](Aggregation#dl_stream) - Indicate if a query should accept streaming removes.
-* [groupby.count](Aggregation#groupby_count) - Specify a single count summary aggregate.
-* [groupby.summarize](Aggregation#groupby_summarize) - Specify summary aggregates (min, max, median, _etc_.).
-* [groupby.execute](Aggregation#groupby_execute) - Run the query on a set of values and return the result.
-* [groupby.insert](Aggregation#groupby_insert) - Add values to the aggregation query.
-* [groupby.remove](Aggregation#groupby_remove) - Remove values from the aggregation query.
-* [groupby.result](Aggregation#groupby_result) - Return the current group-by aggregation result.
-* [groupby.clear](Aggregation#groupby_clear) - Clear all current results from the query.
-* [groupby.accessors](Aggregation#groupby_accessors) - Rewire summary accessor functions for use with other data.
+## [Group-By Aggregation](Group-By)
+* [dl.groupby](Group-By#dl_groupby) - Create a group-by aggregation query.
+* [groupby.stream](Group-By#dl_stream) - Indicate if a query should accept streaming removes.
+* [groupby.count](Group-By#groupby_count) - Specify a single count summary aggregate.
+* [groupby.summarize](Group-By#groupby_summarize) - Specify summary aggregates (min, max, median, _etc_.).
+* [groupby.execute](Group-By#groupby_execute) - Run the query on a set of values and return the result.
+* [groupby.insert](Group-By#groupby_insert) - Add values to the aggregation query.
+* [groupby.remove](Group-By#groupby_remove) - Remove values from the aggregation query.
+* [groupby.result](Group-By#groupby_result) - Return the current group-by aggregation result.
+* [groupby.clear](Group-By#groupby_clear) - Clear all current results from the query.
+* [groupby.accessors](Group-By#groupby_accessors) - Rewire summary accessor functions for use with other data.
 
 
 ## [Utilities](Utilities)
