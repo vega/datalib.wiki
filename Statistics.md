@@ -38,12 +38,12 @@ u.counts; // {'a': 2, 'b': 2, 'c': 1, 'null': 1}
 <a name="dl_median" href="Statistics#dl_median">#</a>
 dl.<b>median</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the median of an array of values, using the [R-7](http://en.wikipedia.org/wiki/Quantile#Quantiles_of_a_population) algorithm. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the median. This method ignores invalid values such as NaN and undefined; this is useful for computing the median of data while only considering the well-defined values.
+Compute the median of an array of values, using the [R-7](http://en.wikipedia.org/wiki/Quantile#Quantiles_of_a_population) algorithm. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the median. This method ignores the invalid values `null`, `undefined` and `NaN`; this is useful for computing the median of data while only considering the well-defined values.
 
 <a name="dl_quartile" href="Statistics#dl_quartile">#</a>
 dl.<b>quartile</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the quartile boundaries of an array of values, using the [R-7](http://en.wikipedia.org/wiki/Quantile#Quantiles_of_a_population) algorithm. Returns a three-element array of the form `[q1, q2, q3]`, where q1 is the lower quartile boundary, q2 is the median, q3 is the upper quartile boundary, and q3-q1 is the [interquartile range](http://en.wikipedia.org/wiki/Interquartile_range)). An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the quartiles. This method ignores invalid values such as NaN and undefined; this is useful for computing the median of data while only considering the well-defined values.
+Compute the quartile boundaries of an array of values, using the [R-7](http://en.wikipedia.org/wiki/Quantile#Quantiles_of_a_population) algorithm. Returns a three-element array of the form `[q1, q2, q3]`, where q1 is the lower quartile boundary, q2 is the median, q3 is the upper quartile boundary, and q3-q1 is the [interquartile range](http://en.wikipedia.org/wiki/Interquartile_range)). An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the quartiles. This method ignores the invalid values `null`, `undefined` and `NaN`; this is useful for computing the median of data while only considering the well-defined values.
 
 <a name="dl_quantile" href="Statistics#dl_quantile">#</a>
 dl.<b>quantile</b>(<i>numbers</i>, <i>p</i>)
@@ -63,37 +63,37 @@ dl.quantile(a, 0.1); // 0.19999999999999996
 <a name="dl_mean" href="Statistics#dl_mean">#</a>
 dl.<b>mean</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the average (arithmetic mean) of an array of numbers. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the mean. This method ignores invalid values such as NaN and undefined; this is useful for computing the mean of data while only considering the well-defined values.
+Compute the average (arithmetic mean) of an array of numbers. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the mean. This method ignores the invalid values `null`, `undefined` and `NaN`; this is useful for computing the mean of data while only considering the well-defined values.
 
 <a name="dl_variance" href="Statistics#dl_variance">#</a>
 dl.<b>variance</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the sample variance of an array of numbers. Returns an [unbiased estimator of the population variance](http://mathworld.wolfram.com/SampleVariance.html) of the given *values* array of numbers. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the variance. This method ignores invalid values such as NaN and undefined.
+Compute the sample variance of an array of numbers. Returns an [unbiased estimator of the population variance](http://mathworld.wolfram.com/SampleVariance.html) of the given *values* array of numbers. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the variance. This method ignores the invalid values `null`, `undefined` and `NaN`.
 
 <a name="dl_stdev" href="Statistics#dl_stdev">#</a>
 dl.<b>stdev</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the sample standard deviation of an array of numbers. Returns the standard deviation, defined as the square root of the [bias-corrected variance](#dl_variance), of the given *values* array of numbers. If the array has fewer than two values, returns undefined. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the standard deviation. This method ignores invalid values such as NaN and undefined.
+Compute the sample standard deviation of an array of numbers. Returns the standard deviation, defined as the square root of the [bias-corrected variance](#dl_variance), of the given *values* array of numbers. If the array has fewer than two values, returns undefined. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the standard deviation. This method ignores the invalid values `null`, `undefined` and `NaN`.
 
 <a name="dl_modeskew" href="Statistics#dl_modeskew">#</a>
 dl.<b>modeskew</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the Pearson mode skewness of an array of numbers. Returns the [mode skewness](http://en.wikipedia.org/wiki/Skewness#Pearson.27s_first_skewness_coefficient_.28mode_skewness.29), defined as _(mean - median) / stdev_. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the mode skewness. This method ignores invalid values such as NaN and undefined.
+Compute the Pearson mode skewness of an array of numbers. Returns the [mode skewness](http://en.wikipedia.org/wiki/Skewness#Pearson.27s_first_skewness_coefficient_.28mode_skewness.29), defined as _(mean - median) / stdev_. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the mode skewness. This method ignores the invalid values `null`, `undefined` and `NaN`.
 
 <a name="dl_extent" href="Statistics#dl_extent">#</a>
 dl.<b>extent</b>(<i>values</i>[, <i>accessor</i>])
 
-Find the minimum and maximum of an array of values, using natural order. Returns an array of the form _[min, max]_. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the extent. This method ignores invalid values such as NaN and undefined.
+Find the minimum and maximum of an array of values, using natural order. Returns an array of the form _[min, max]_. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the extent. This method ignores the invalid values `null`, `undefined` and `NaN`.
 
 <a name="dl_extent_index" href="Statistics#dl_extent_index">#</a>
 dl.extent.<b>index</b>(<i>values</i>[, <i>accessor</i>])
 
-Find the integer indices of the minimum and maximum values, using natural order. Returns an array of the form _[min_index, max_index]_. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the extent. This method ignores invalid values such as NaN and undefined.
+Find the integer indices of the minimum and maximum values, using natural order. Returns an array of the form _[min_index, max_index]_. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the extent. This method ignores the invalid values `null`, `undefined` and `NaN`.
 
 <a name="dl_rank" href="Statistics#dl_rank">#</a>
 dl.<b>rank</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute ascending rank scores for an array of values. The minimum value is a given a rank score of 1. Other values receive higher scores. In the case of ties, the average rank is assigned to all identical values. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the rank scores. Note that the inclusion of undefined or NaN values may lead to unexpected results.
+Compute ascending rank scores for an array of values. The minimum value is a given a rank score of 1. Other values receive higher scores. In the case of ties, the average rank is assigned to all identical values. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the rank scores. **Note:** the inclusion of `null`, `undefined` or `NaN` values may lead to unexpected results.
 
 ```javascript
 dl.rank([3, 5, 4]); // [1, 3, 2]
@@ -150,19 +150,19 @@ Compute the [Shannon entropy](http://en.wikipedia.org/wiki/Entropy_%28informatio
 dl.<b>mutual</b>(<i>x</i>, <i>y</i>, <i>counts</i>) <br/>&nbsp;&nbsp;
 dl.<b>mutual</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>, <i>accessor_counts</i>)
 
-Computes both the [mutual information](http://en.wikipedia.org/wiki/Mutual_information) and mutual information distance between two discrete variables. Returns an array of the form _[I, 1-I/H]_, where _I_ is the mutual information and _H_ is the joint entropy of _x_ and _y_. This method accepts either three arrays of numbers or an array of values objects and three corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. The _x_ and _y_ values represent discrete random variables for which to compute the mutual information. For each index _i_, the corresponding _x_ and _y_ values denote a unique bin in the two-dimensional joint frequency distribution. For each of these bins, the _counts_ value indicates the occurrence frequency.
+Computes both the [mutual information](http://en.wikipedia.org/wiki/Mutual_information) and mutual information distance between two discrete variables. Returns an array of the form _[I, 1-I/H]_, where _I_ is the mutual information and _H_ is the joint entropy of _x_ and _y_. This method accepts either three arrays of numbers or an array of values objects and three corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. The _x_ and _y_ values represent discrete random variables for which to compute the mutual information. For each index _i_, the corresponding _x_ and _y_ values must denote a **unique** bin in the two-dimensional joint frequency distribution. For each of these bins, the _counts_ value indicates the occurrence frequency.
 
 <a name="dl_mutual_info" href="Statistics#dl_mutual_info">#</a>
 dl.mutual.<b>info</b>(<i>x</i>, <i>y</i>, <i>counts</i>) <br/>&nbsp;&nbsp;
 dl.mutual.<b>info</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>, <i>accessor_counts</i>)
 
-Computes the [mutual information](http://en.wikipedia.org/wiki/Mutual_information) between two discrete variables. The return value is the first element in the array returned by [dl.mutual](#dl_mutual). This method accepts either three arrays of numbers or an array of values objects and three corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. The _x_ and _y_ values represent discrete random variables for which to compute the mutual information. For each index _i_, the corresponding _x_ and _y_ values denote a unique bin in the two-dimensional joint frequency distribution. For each of these bins, the _counts_ value indicates the occurrence frequency.
+Computes the [mutual information](http://en.wikipedia.org/wiki/Mutual_information) between two discrete variables. The return value is the first element in the array returned by [dl.mutual](#dl_mutual). This method accepts either three arrays of numbers or an array of values objects and three corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. The _x_ and _y_ values represent discrete random variables for which to compute the mutual information. For each index _i_, the corresponding _x_ and _y_ values must denote a **unique** bin in the two-dimensional joint frequency distribution. For each of these bins, the _counts_ value indicates the occurrence frequency.
 
 <a name="dl_mutual_dist" href="Statistics#dl_mutual_dist">#</a>
 dl.mutual.<b>dist</b>(<i>x</i>, <i>y</i>, <i>counts</i>) <br/>&nbsp;&nbsp;
 dl.mutual.<b>dist</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>, <i>accessor_counts</i>)
 
-Computes the [mutual information distance](http://en.wikipedia.org/wiki/Mutual_information#Metric) between two discrete variables. The return value is the second element in the array returned by [dl.mutual](#dl_mutual). This method accepts either three arrays of numbers or an array of values objects and three corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. The _x_ and _y_ values represent discrete random variables for which to compute the mutual information. For each index _i_, the corresponding _x_ and _y_ values denote a unique bin in the two-dimensional joint frequency distribution. For each of these bins, the _counts_ value indicates the occurrence frequency.
+Computes the [mutual information distance](http://en.wikipedia.org/wiki/Mutual_information#Metric) between two discrete variables. The return value is the second element in the array returned by [dl.mutual](#dl_mutual). This method accepts either three arrays of numbers or an array of values objects and three corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. The _x_ and _y_ values represent discrete random variables for which to compute the mutual information. For each index _i_, the corresponding _x_ and _y_ values must denote a **unique** bin in the two-dimensional joint frequency distribution. For each of these bins, the _counts_ value indicates the occurrence frequency.
 
 <a name="Binning"></a>
 ### Binning, Histograms and Profiles
