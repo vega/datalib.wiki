@@ -2,6 +2,7 @@
 
 ## Statistics
 
+<a name="SummaryStats"></a>
 ### Summary Statistics
 
 <a name="dl_count" href="Statistics#dl_count">#</a>
@@ -104,7 +105,7 @@ dl.dist.<b>mat</b>(<i>numbers</i>)
 
 Construct a mean-centered distance matrix for an array of numbers. The argument _numbers_ must be an array of valid numerical values. Returns a matrix of all pairwise 1D distances among a set of values, centered by subtracting global, row and column means. This method is primarily used as a subroutine for computing distance correlation ([dl.cor.dist](#dl_cor_dist)) measures.
 
-
+<a name="Distance"></a>
 ### Distance and Correlation Measures
 
 <a name="dl_dot" href="Statistics#dl_dot">#</a>
@@ -137,7 +138,7 @@ dl.cor.<b>dist</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>)
 
 Compute the [distance correlation](http://en.wikipedia.org/wiki/Distance_correlation) of two arrays of numbers. The method accepts either two arrays of numbers (_x_ and _y_), or _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors.
 
-
+<a name="Entropy"></a>
 ### Entropy Measures
 
 <a name="dl_entropy" href="Statistics#dl_entropy">#</a>
@@ -163,7 +164,7 @@ dl.mutual.<b>dist</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>, <i>ac
 
 Computes the [mutual information distance](http://en.wikipedia.org/wiki/Mutual_information#Metric) between two discrete variables. The return value is the second element in the array returned by [dl.mutual](#dl_mutual). This method accepts either three arrays of numbers or an array of values objects and three corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. The _x_ and _y_ values represent discrete random variables for which to compute the mutual information. For each index _i_, the corresponding _x_ and _y_ values denote a unique bin in the two-dimensional joint frequency distribution. For each of these bins, the _counts_ value indicates the occurrence frequency.
 
-
+<a name="Binning"></a>
 ### Binning, Histograms and Profiles
 
 <a name="dl_bins" href="Statistics#dl_bins">#</a>
