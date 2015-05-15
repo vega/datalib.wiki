@@ -163,36 +163,63 @@ dl.<b>$length</b>(<i>field</i>)
 
 Create an accessor that extracts the length of String or Array values.
 
+```javascript
+dl.$length('foo')({foo: 'hello', bar: 2}); // 5
+```
+
 <a name="dl_$year" href="Utilities#dl_$year">#</a>
 dl.<b>$year</b>(<i>field</i>)
 
-Create an accessor that extracts the year from Date values.
+Create an accessor that extracts the year from Date or timestamp values.
+
+```javascript
+dl.$year('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 2015
+```
 
 <a name="dl_$month" href="Utilities#dl_$month">#</a>
 dl.<b>$month</b>(<i>field</i>)
 
-Create an accessor that extracts the month from Date values.
+Create an accessor that extracts the month from Date or timestamp values.
+
+```javascript
+dl.$month('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 4 (May)
+```
 
 <a name="dl_$date" href="Utilities#dl_$date">#</a>
 dl.<b>$date</b>(<i>field</i>)
 
-Create an accessor that extracts the date (day of the month) from Date values.
+Create an accessor that extracts the date (day of the month) from Date or timestamp values.
+
+```javascript
+dl.$date('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 14
+```
 
 <a name="dl_$day" href="Utilities#dl_$day">#</a>
 dl.<b>$day</b>(<i>field</i>)
 
-Create an accessor that extracts the day of the week from Date values.
+Create an accessor that extracts the day of the week from Date or timestamp values.
+
+```javascript
+dl.$day('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 4 (Thursday)
+```
 
 <a name="dl_$hour" href="Utilities#dl_$hour">#</a>
 dl.<b>$hour</b>(<i>field</i>)
 
-Create an accessor that extracts the hour from Date values.
+Create an accessor that extracts the hour from Date or timestamp values.
+
+```javascript
+dl.$hour('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 7
+```
 
 <a name="dl_$minute" href="Utilities#dl_$minute">#</a>
 dl.<b>$minute</b>(<i>field</i>)
 
-Create an accessor that extracts the minute from Date values.
+Create an accessor that extracts the minute from Date or timestamp values.
 
+```javascript
+dl.$minute('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 37
+```
 
 <a name="Sorting"></a>
 ### Sorting
