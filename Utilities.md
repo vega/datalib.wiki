@@ -264,17 +264,6 @@ dl.<b>startsWith</b>(<i>string</i>, <i>prefix</i>)
 
 Checks if _string_ starts with the given _prefix_.
 
-<a name="dl_truncate" href="Utilities#dl_truncate">#</a>
-dl.<b>truncate</b>(<i>string</i>, <i>length</i>[, <i>position</i>, <i>word</i>, <i>ellipsis</i>])
-
-Truncate _string_ such that it is no more than _length_ characters long. The optional argument _position_ indicates if the string should be truncated (have text removed) from the `'left'`, `'right'` or `'center'`. If `true`, the _word_ argument indicates that the method should attempt to truncate to word boundaries, even if this results in a string shorter than _length_. The _ellipsis_ argument indicates the string that should be used for missing text; the default is `…` (Unicode U+2606).
-
-```javascript
-dl.truncate('123456789', 5, 'right');   // '1234…'
-dl.truncate('123456789', 5, 'left');    // '…6789'
-dl.truncate('123456789', 5, 'center');  // '12…89'
-```
-
 <a name="dl_pad" href="Utilities#dl_pad">#</a>
 dl.<b>pad</b>(<i>string</i>, <i>length</i>[, <i>position</i>, <i>padchar</i>)
 
@@ -285,6 +274,17 @@ dl.pad('hi', 5, 'right');   // 'hi   '
 dl.pad('hi', 5, 'left');    // '   hi'
 dl.pad('hi', 5, 'center');  // ' hi  '
 dl.pad('hi', 5, null, '!'); // 'hi!!!'
+```
+
+<a name="dl_truncate" href="Utilities#dl_truncate">#</a>
+dl.<b>truncate</b>(<i>string</i>, <i>length</i>[, <i>position</i>, <i>word</i>, <i>ellipsis</i>])
+
+Truncate _string_ such that it is no more than _length_ characters long. The optional argument _position_ indicates if the string should be truncated (have text removed) from the `'left'`, `'right'` or `'center'`. If `true`, the _word_ argument indicates that the method should attempt to truncate to word boundaries, even if this results in a string shorter than _length_. The _ellipsis_ argument indicates the string that should be used for missing text; the default is `…` (Unicode U+2606).
+
+```javascript
+dl.truncate('123456789', 5, 'right');   // '1234…'
+dl.truncate('123456789', 5, 'left');    // '…6789'
+dl.truncate('123456789', 5, 'center');  // '12…89'
 ```
 
 <a name="dl_template" href="Utilities#dl_template">#</a>
