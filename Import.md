@@ -25,11 +25,11 @@ var data = dl.load({url: 'data.json'});
 ```javascript
 // load asynchronously
 dl.load({url: 'data.json'}, function(err, data) {
-	if (err) {
-	  // handle error...
-	} else {
-	  // do something with data!
-	}
+  if (err) {
+    // handle error...
+  } else {
+    // do something with data!
+  }
 });
 ```
 
@@ -61,29 +61,49 @@ var topojson = dl.load({url: 'data/world-110m.json'});
 var data = dl.read(topojson, {type: 'topojson', mesh: 'countries'});
 ```
 
-<a name="dl_read_type" href="Import#dl_read_type">#</a>
-dl.read.<b>type</b>(<i>values</i>[, <i>accessor</i>])
+<a name="dl_type" href="Import#dl_type">#</a>
+dl.<b>type</b>(<i>values</i>[, <i>accessor</i>])
+
+Perform a type lookup for a set of input _values_. This method will look for the first non-null element in the input array and return the type (`'boolean'`, `'number'`, `'date'`, or `'string'`) of that value. This method does _not_ perform type inference: it will not attempt to parse string values (see [dl.type.infer](#dl_type_infer) instead).
+
+```javascript
+dl.type([null, 'a']); // 'string'
+dl.type([1, 2, 3]);  // 'number'
+```
+
+<a name="dl_type_all" href="Import#dl_type_all">#</a>
+dl.type.<b>all</b>(<i>data</i>[, <i>fields</i>])
+
+Perform type lookups for an input _data_ table. Returns an object whose keys are property names and whose values are the observed types. An optional _fields_ array may be specified, indicating which properties should be subject to type lookup; if unspecified, lookup will be performed for all property names found on the first object in the input _data_ array. Internally, this method calls [dl.type](#dl_type) for each field.
+
+```javascript
+var table = [{a:true, b:1.2, c:"x"}, {a:false, b:3.7, c:"y"}];
+var types = dl.type.all(table); // {a: 'boolean', b: 'number', c: 'string'}
+```
+
+<a name="dl_type_infer" href="Import#dl_type_infer">#</a>
+dl.type.<b>infer</b>(<i>values</i>[, <i>accessor</i>])
 
 Perform type inference for a set of input _values_, recognizing both primitive JavaScript data types and string-encoded data. An optional _accessor_ function may be specified, which is equivalent to calling _values.map(accessor)_ before performing type inference. Returns a string-valued type name of (in precedence order) `'boolean'`, `'integer'`, `'number'`, `'date'`, or `'string'`. Type inference is performed by testing the type of each value, ignoring null, undefined or NaN values. The most specific type that passes all type checks is then returned. The integer type assumes 32-bit integers, larger integer values will be treated as more general numbers. String values of numbers that include decimal points (`'3.0'`) will parse as integers if the numerals after the decimal point are always zero. The date type applies to date-formatted strings; this method will consider UNIX timestamps to be number-typed values.
 
 ```javascript
-dl.read.type([1, 2, 3]); // 'integer'
-dl.read.type(['1', '2', '3']); // 'integer'
-dl.read.type([1.0, 2.3, 3.2]); // 'number'
-dl.read.type(['a', 'b', null, 'c']); // 'string'
-dl.read.type(['true', 'false']); // 'boolean'
-dl.read.type(['1/1/2010', '5/5/2015']); // 'date'
-dl.read.type([12, true, 'hello world']); // 'string'
+dl.type.infer([1, 2, 3]); // 'integer'
+dl.type.infer(['1', '2', '3']); // 'integer'
+dl.type.infer([1.0, 2.3, 3.2]); // 'number'
+dl.type.infer(['a', 'b', null, 'c']); // 'string'
+dl.type.infer(['true', 'false']); // 'boolean'
+dl.type.infer(['1/1/2010', '5/5/2015']); // 'date'
+dl.type.infer([12, true, 'hello world']); // 'string'
 ```
 
-<a name="dl_read_types" href="Import#dl_read_types">#</a>
-dl.read.<b>types</b>(<i>data</i>[, <i>fields</i>])
+<a name="dl_type_inferAll" href="Import#dl_type_inferAll">#</a>
+dl.type.<b>inferAll</b>(<i>data</i>[, <i>fields</i>])
 
-Perform type inference for an input _data_ table. Returns an object whose keys are property names and whose values are the inferred types. An optional _fields_ array may be specified, indicating which properties should be subject to type inference; if unspecified, type inference will be performed for all property names found on the first object in the input _data_ array. Internally, this method calls [dl.read.type](#dl_read_type) for each field.
+Perform type inference for an input _data_ table. Returns an object whose keys are property names and whose values are the inferred types. An optional _fields_ array may be specified, indicating which properties should be subject to type inference; if unspecified, type inference will be performed for all property names found on the first object in the input _data_ array. Internally, this method calls [dl.type.infer](#dl_type_infer) for each field.
 
 ```javascript
 var table = [{a:1, b:1.2, c:"x"}, {a:4, b:3.7, c:"y"}];
-var types = dl.read.types(table); // {a: 'integer', b: 'number', c: 'string'}
+var types = dl.type.inferAll(table); // {a: 'integer', b: 'number', c: 'string'}
 ```
 
 <a name="dl_json" href="Import#dl_json">#</a>
