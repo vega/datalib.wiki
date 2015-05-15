@@ -18,7 +18,7 @@ Count the number of values that are not `null`, `undefined` or `NaN`. An optiona
 <a name="dl_count_missing" href="Statistics#dl_count_missing">#</a>
 dl.count.<b>missing</b>(<i>values</i>[, <i>accessor</i>])
 
-Count the number of 'null' or 'undefined' values. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before counting.
+Count the number of `null` and `undefined` values. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before counting.
 
 <a name="dl_count_distinct" href="Statistics#dl_count_distinct">#</a>
 dl.count.<b>distinct</b>(<i>values</i>[, <i>accessor</i>])
