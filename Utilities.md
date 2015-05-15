@@ -40,8 +40,8 @@ dl.<b>isDate</b>(<i>value</i>)
 
 Checks if _value_ is a Date.
 
-<a name="dl_isNotNull" href="Utilities#dl_isNotNull">#</a>
-dl.<b>isNotNull</b>(<i>value</i>)
+<a name="dl_isValid" href="Utilities#dl_isValid">#</a>
+dl.<b>isValid</b>(<i>value</i>)
 
 Checks if _value_ is not null, undefined or NaN.
 
@@ -138,6 +138,15 @@ Parse a _field_ property descriptor and return a corresponding accessor (getter)
 dl.accessor('foo')({foo: 1, bar: 2}); // 1
 ```
 
+<a name="dl_$" href="Utilities#dl_$">#</a>
+dl.<b>$</b>(<i>field</i>)
+
+Shorthand for [dl.accessor](#dl_accessor).
+
+```javascript
+dl.$('foo')({foo: 1, bar: 2}); // 1
+```
+
 <a name="dl_mutator" href="Utilities#dl_mutator">#</a>
 dl.<b>mutator</b>(<i>field</i>)
 
@@ -148,6 +157,41 @@ var obj = {foo: 1, bar: 2};
 dl.mutator('foo')(obj, 3);
 obj.foo === 3; // true
 ```
+
+<a name="dl_$length" href="Utilities#dl_$length">#</a>
+dl.<b>$length</b>(<i>field</i>)
+
+Create an accessor that extracts the length of String or Array values.
+
+<a name="dl_$year" href="Utilities#dl_$year">#</a>
+dl.<b>$year</b>(<i>field</i>)
+
+Create an accessor that extracts the year from Date values.
+
+<a name="dl_$month" href="Utilities#dl_$month">#</a>
+dl.<b>$month</b>(<i>field</i>)
+
+Create an accessor that extracts the month from Date values.
+
+<a name="dl_$date" href="Utilities#dl_$date">#</a>
+dl.<b>$date</b>(<i>field</i>)
+
+Create an accessor that extracts the date (day of the month) from Date values.
+
+<a name="dl_$day" href="Utilities#dl_$day">#</a>
+dl.<b>$day</b>(<i>field</i>)
+
+Create an accessor that extracts the day of the week from Date values.
+
+<a name="dl_$hour" href="Utilities#dl_$hour">#</a>
+dl.<b>$hour</b>(<i>field</i>)
+
+Create an accessor that extracts the hour from Date values.
+
+<a name="dl_$minute" href="Utilities#dl_$minute">#</a>
+dl.<b>$minute</b>(<i>field</i>)
+
+Create an accessor that extracts the minute from Date values.
 
 
 <a name="Sorting"></a>
@@ -251,3 +295,8 @@ Helper function that simply returns the value `true`.
 dl.<b>false</b>()
 
 Helper function that simply returns the value `false`.
+
+<a name="dl_length" href="Utilities#dl_length">#</a>
+dl.<b>length</b>(<i>value</i>)
+
+Helper function that returns the length of a String or Array _value_.
