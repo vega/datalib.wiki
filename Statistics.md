@@ -28,7 +28,7 @@ Count the number of distinct values. This method treats `null`, `undefined` and 
 <a name="dl_unique" href="Statistics#dl_unique">#</a>
 dl.<b>unique</b>(<i>values</i>[, <i>accessor</i>])
 
-Collect unique values and associated counts. Null and undefined values will be included among the unique values. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before tabulating unique values. The method returns an array of unique values. In addition the return array has a special property `counts`, which is a hash mapping values to occurrence counts.
+Collect unique values and associated counts. This method treats `null`, `undefined` and `NaN` as three distinct unique values. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before tabulating unique values. The method returns an array of unique values. In addition the return array has a special property `counts`, which is a hash mapping values to occurrence counts.
 
 ```javascript
 var u = dl.unique(['a', 'b', 'c', null, 'a', 'b']); // ['a', 'b', 'c', null]
