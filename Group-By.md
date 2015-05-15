@@ -14,14 +14,14 @@ Each _field_ argument can be one of the following:
 
 Returns a group-by aggregator object, which includes methods for specifying summary aggregations, adding or removing values from the aggregation, and returning the aggregated results. See below for all supported methods.
 
-If no summary aggregations are specified (via [groupby.summarize](#groupby_summarize) or [groupby.count](#groupby_count)), the default summary is to collect an array of values for each group. This is equivalent to explicitly calling `summarize({'*':'data'})`.
+If no summary aggregations are specified (via [groupby.summarize](#groupby_summarize) or [groupby.count](#groupby_count)), the default summary is to collect an array of values for each group. This is equivalent to explicitly calling `summarize({'*':'values'})`.
 
 ```javascript
 var array = [{a:1, b:1}, {a:1, b:2}, {a:2, b:3}, {a:2, b:4}];
 dl.groupby('a').execute(array);
 // [
-//  {data: [{a:1, b:1}, {a:1, b:2}]},
-//  {data: [{a:2, b:3}, {a:2, b:4}]}
+//  {values: [{a:1, b:1}, {a:1, b:2}]},
+//  {values: [{a:2, b:3}, {a:2, b:4}]}
 // ]
 ```
 
@@ -69,7 +69,7 @@ The long format uses an array of per-field aggregate specification objects. The 
 - _as_: An optional array of names to use for the output fields. By default, the aggregator will automatically create output field names of the form _op_name_ (e.g., `sum_bar`, `median_bar`). The _as_ array provides a set of custom names to use instead. The array should be the same length as the _ops_ array. Standard automatic name generation is used for `null` entries.
 
 The supported **aggregation functions** are:
-- _'data'_: Builds up an array of all input objects in the group.
+- _'values'_: Builds up an array of all input objects in the group.
 - _'count'_: Count the total number of elements in the group.
 - _'valid'_: Count values that are not `null`, `undefined` or `NaN`. See [dl.count.valid](Statistics#dl_count_valid).
 - _'missing'_: Count the number of `null` or `undefined` values. See [dl.count.missing](Statistics#dl_count_missing).
@@ -92,7 +92,7 @@ The supported **aggregation functions** are:
 
 Many of the aggregation functions above are straightforward, but a few deserve additional discussion. 
 
-The _'data'_ and _'count'_ functions operate directly on the input objects and return the same value regardless of the provided field name. Similar to SQL's `count(*)`, these can be specified with the special name `'*'`, as in `summarize({'*':'count'})`.
+The _'values'_ and _'count'_ functions operate directly on the input objects and return the same value regardless of the provided field name. Similar to SQL's `count(*)`, these can be specified with the special name `'*'`, as in `summarize({'*':'count'})`.
 
 The _'argmin'_ and _'argmax'_ functions are a bit unusual: instead of returning the minimum or maximum value of a field, they return the original input object that contains the minimum or maximum value. This can be useful for retrieving another field associated with the minimum or maximum value (e.g., for each region, in which year did I have the maximum revenue?). If multiple entries share the minimum or maximum value, the first observed input object will be returned.
 
@@ -128,22 +128,22 @@ dl.groupby('a').count().execute(data);
 <a name="groupby_execute" href="Group-By#groupby_execute">#</a>
 groupby.<b>execute</b>(<i>values</i>)
 
-Clear the current aggregation state, tun the query on a new set of values and return the result. This method is a convenience shorthand for `clear().insert(values).result()`.
+Clear the current aggregation state, run the query on a new set of values, and return the result. This method is a convenience shorthand for `clear().insert(values).result()`.
 
 <a name="groupby_insert" href="Group-By#groupby_insert">#</a>
 groupby.<b>insert</b>(<i>values</i>)
 
-Insert values to the aggregation query.
+Add values to the aggregation. This method supports streaming updates of additional input objects. Call [result](#groupby_result) to then retrieve the current aggregation results.
 
 <a name="groupby_remove" href="Group-By#groupby_remove">#</a>
 groupby.<b>remove</b>(<i>values</i>)
 
-Remove values from the aggregation query. In order to remove results from a query the streaming flag must be set using `stream(true)` (see [groupby.stream](#groupby_stream)). Otherwise, this method will throw an error when invoked.
+Remove values from the aggregation. In order to remove results from a query the streaming flag must be set using `stream(true)` (see [groupby.stream](#groupby_stream)). Otherwise, this method will throw an error when invoked.
 
 <a name="groupby_result" href="Group-By#groupby_result">#</a>
 groupby.<b>result</b>()
 
-Return the current group-by aggregation result, which is an array of objects (one per group) containing summary aggregates. Call this method after a series of [insert](#groupby_insert) and [remove](#groupby_remove) actions to retrieve the results.
+Return the current group-by aggregation result, which is an array of objects (one per group) containing summary aggregates. Call this method after a series of [insert](#groupby_insert) and/or [remove](#groupby_remove) actions to retrieve the results.
 
 <a name="groupby_clear" href="Group-By#groupby_clear">#</a>
 groupby.<b>clear</b>()
