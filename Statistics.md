@@ -23,7 +23,7 @@ Count the number of `null` and `undefined` values. An optional _accessor_ functi
 <a name="dl_count_distinct" href="Statistics#dl_count_distinct">#</a>
 dl.count.<b>distinct</b>(<i>values</i>[, <i>accessor</i>])
 
-Count the number of distinct values. Null and undefined values will be included as distinct values in the count. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before counting.
+Count the number of distinct values. This method treats `null`, `undefined` and `NaN` as three distinct values. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before counting.
 
 <a name="dl_unique" href="Statistics#dl_unique">#</a>
 dl.<b>unique</b>(<i>values</i>[, <i>accessor</i>])
