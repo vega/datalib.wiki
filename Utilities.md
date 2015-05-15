@@ -28,7 +28,7 @@ Checks if _value_ is an Array.
 <a name="dl_isNumber" href="Utilities#dl_isNumber">#</a>
 dl.<b>isNumber</b>(<i>value</i>)
 
-Checks if _value_ is a Number or a String that parses to a number.
+Checks if _value_ is a Number.
 
 <a name="dl_isBoolean" href="Utilities#dl_isBoolean">#</a>
 dl.<b>isBoolean</b>(<i>value</i>)
