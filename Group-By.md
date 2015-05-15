@@ -71,22 +71,22 @@ The long format uses an array of per-field aggregate specification objects. The 
 The supported **aggregation functions** are:
 - _'data'_: Builds up an array of all input objects in the group.
 - _'count'_: Count the total number of elements in the group.
-- _'valid'_: Count values that are not `null`, `undefined` or `NaN`. See [dl.count.valid](#dl_count_valid).
-- _'missing'_: Count the number of `null` or `undefined` values. See [dl.count.missing](#dl_count_missing).
-- _'distinct'_: Count the number distinct values. See [dl.count.distinct](#dl_count_distinct).
-- _'sum'_: Compute the sum of values in a group. See [dl.sum](#dl_sum).
-- _'mean'_: Compute the mean (average) of values in a group. See [dl.mean](#dl_mean).
+- _'valid'_: Count values that are not `null`, `undefined` or `NaN`. See [dl.count.valid](Statistics#dl_count_valid).
+- _'missing'_: Count the number of `null` or `undefined` values. See [dl.count.missing](Statistics#dl_count_missing).
+- _'distinct'_: Count the number distinct values. See [dl.count.distinct](Statistics#dl_count_distinct).
+- _'sum'_: Compute the sum of values in a group. See [dl.sum](Statistics#dl_sum).
+- _'mean'_: Compute the mean (average) of values in a group. See [dl.mean](Statistics#dl_mean).
 - _'average'_: Compute the mean (average) of values in a group. Identical to _'mean'_.
-- _'variance'_: Compute the sample variance of values in a group. See [dl.variance](#dl_variance).
+- _'variance'_: Compute the sample variance of values in a group. See [dl.variance](Statistics#dl_variance).
 - _'variancep'_: Compute the population variance of values in a group.
-- _'stdev'_: Compute the sample standard deviation of values in a group. See [dl.stdev](#dl_stdev).
+- _'stdev'_: Compute the sample standard deviation of values in a group. See [dl.stdev](Statistics#dl_stdev).
 - _'stdevp'_: Compute the population standard deviation of values in a group.
-- _'median'_: Compute the median of values in a group. See [dl.median](#dl_median).
-- _'q1'_: Compute the lower quartile boundary of values in a group. See [dl.quartile](#dl_quartile).
-- _'q3'_: Compute the upper quartile boundary of values in a group. See [dl.quartile](#dl_quartile).
-- _'modeskew'_: Compute the mode skewness of values in a group. See [dl.modeskew](#dl_modeskew).
-- _'min'_: Compute the minimum value in a group. See [dl.extent](#dl_extent).
-- _'max'_: Compute the maximum value in a group. See [dl.extent](#dl_extent).
+- _'median'_: Compute the median of values in a group. See [dl.median](Statistics#dl_median).
+- _'q1'_: Compute the lower quartile boundary of values in a group. See [dl.quartile](Statistics#dl_quartile).
+- _'q3'_: Compute the upper quartile boundary of values in a group. See [dl.quartile](Statistics#dl_quartile).
+- _'modeskew'_: Compute the mode skewness of values in a group. See [dl.modeskew](Statistics#dl_modeskew).
+- _'min'_: Compute the minimum value in a group. See [dl.extent](Statistics#dl_extent).
+- _'max'_: Compute the maximum value in a group. See [dl.extent](Statistics#dl_extent).
 - _'argmin'_: Find the input object that minimizes the value in a group.
 - _'argmax'_: Find the input object that maximizes the value in a group.
 
