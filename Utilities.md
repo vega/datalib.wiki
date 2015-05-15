@@ -275,6 +275,18 @@ dl.truncate('123456789', 5, 'left');    // '…6789'
 dl.truncate('123456789', 5, 'center');  // '12…89'
 ```
 
+<a name="dl_pad" href="Utilities#dl_pad">#</a>
+dl.<b>pad</b>(<i>string</i>, <i>length</i>[, <i>position</i>, <i>padchar</i>)
+
+Pads a _string_ such that it is exactly _length_ characters long. If the length of the input _string_ already matches of exceeds _length_ then it is returned as-is. The optional _position_ argument indicates to what side(s) of the string the padding should be applied. The accepted options are `'left'`, `'right'` or `'center'`; the default is `'right'`. The optional _padchar_ argument (a string of length 1) indicates which character should be used to pad the text. By default the string is padded with whitespace.
+
+```javascript
+dl.pad('hi', 5, 'right');   // 'hi   '
+dl.pad('hi', 5, 'left');    // '   hi'
+dl.pad('hi', 5, 'center');  // ' hi  '
+dl.pad('hi', 5, null, '!'); // 'hi!!!'
+```
+
 <a name="dl_template" href="Utilities#dl_template">#</a>
 dl.<b>template</b>(<i>text</i>)
 
@@ -291,6 +303,7 @@ In addition, template variables support a number of filters for text transformat
 - _right:n_ - returns the _n_ right-most characters of a string.
 - _mid:n_ - returns the _n_ central characters of a string.
 - _slice:a,b_ - returns a substring according to `String.slice(a, b)`.
+- _pad:n,pos_ - pads the string with whitespace using [dl.pad](#dl_pad) using the provided length (_n_) and optional position argument (_pos_).
 - _truncate:n,pos_ - truncates the string using [dl.truncate](#dl_truncate) with the provided length (_n_) and an optional position argument (_pos_).
 - _number:fmt_ - formats the string as a number using the provided format (_fmt_) string. The filter uses [D3's formatting utilities](https://github.com/mbostock/d3/wiki/Formatting) and accepts a valid D3 number format pattern.
 - _time:fmt_ - formats the string as a date/time using the provided format (_fmt_) string. The filter uses [D3's time formatting utilities](https://github.com/mbostock/d3/wiki/Time-Formatting) and accepts a valid D3 time format pattern.
