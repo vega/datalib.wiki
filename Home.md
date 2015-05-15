@@ -10,13 +10,14 @@ For documentation, see the datalib [API Reference](API-Reference).
 
 Datalib provides a set of utilities for working with data. These include:
 
-- Loading and parsing data files (e.g., JSON, TopoJSON, CSV, TSV)
-- Summary statistics (e.g., mean, stdev, median, mode skewness, etc)
-- Data-driven string templates, including a set of expressive filters
-- Utilities for working with JavaScript objects and arrays
+- Loading and parsing data files (JSON, TopoJSON, CSV, TSV).
+- Summary statistics (mean, deviation, median, correlation, histograms, etc)
+- Group-by aggregation queries, including streaming data support.
+- Data-driven string templates with expressive formatting filters.
+- Utilities for working with JavaScript functions, objects and arrays.
 
 Datalib can be used both server-side and client-side. For use in node.js,
-simply `npm install datalib` or include datalib as a dependency in your package.json file. For use on the client, datalib is bundled into a single minified JS file using browserify.
+simply `npm install datalib` or include datalib as a dependency in your package.json file. For use on the client, install datalib via `bower install datalib` or include datalib.min.js on your web page.
 
 ### Example
 
@@ -32,14 +33,24 @@ var data = dl.csv('http://uwdata.github.io/datalib/data/stocks.csv');
 // Show summary statistics for each column of the data table.
 console.log(dl.summary(data).toString());
 
+// Compute average and standard deviation by ticker symbol.
+var rollup = dl.groupby('symbol')
+  .summarize({'price': ['avg', 'stdev']})
+  .execute(data);
+console.log(JSON.stringify(rollup, null, 2));
+
 // Compute correlation measures between price and date.
-var price = dl.accessor('price');
-var date = dl.accessor('date');
 console.log(
-  dl.cor(data, price, date),      // Pearson product-moment correlation
-  dl.cor.rank(data, price, date), // Spearman rank correlation
-  dl.cor.dist(data, price, date)  // Distance correlation
+  dl.cor(data, 'price', 'date'),      // Pearson product-moment correlation
+  dl.cor.rank(data, 'price', 'date'), // Spearman rank correlation
+  dl.cor.dist(data, 'price', 'date')  // Distance correlation
 );
+
+// Compute mutual information distance between years and binned price.
+var bin_price = dl.$bin(data, 'price'); // returns binned price values
+var year_date = dl.$year('date');       // returns year from date field
+var counts = dl.groupby(year_date, bin_price).count().execute(data);
+console.log(dl.mutual.dist(counts, 'bin_price', 'year_date', 'count'));
 ```
 
 ## Dependencies
