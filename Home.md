@@ -17,7 +17,7 @@ Datalib provides a set of utilities for working with data. These include:
 - Utilities for working with JavaScript functions, objects and arrays.
 
 Datalib can be used both server-side and client-side. For use in node.js,
-simply `npm install datalib` or include datalib as a dependency in your package.json file. For use on the client, install datalib via `bower install datalib` or include datalib.min.js on your web page.
+simply `npm install datalib` or include datalib as a dependency in your package.json file. For use on the client, install via `bower install datalib` or include datalib.min.js in your page.
 
 ### Example
 
