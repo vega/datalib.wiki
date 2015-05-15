@@ -88,14 +88,14 @@ See one of:
 
 ## [Group-By Aggregation](Group-By)
 * [dl.groupby](Group-By#dl_groupby) - Create a group-by aggregation query.
-* [groupby.stream](Group-By#dl_stream) - Indicate if a query should accept streaming removes.
+* [groupby.stream](Group-By#dl_stream) - Indicate if the aggregation should accept streaming removes.
 * [groupby.summarize](Group-By#groupby_summarize) - Specify summary aggregates (min, max, median, _etc_.).
 * [groupby.count](Group-By#groupby_count) - Specify a single count summary aggregate.
-* [groupby.execute](Group-By#groupby_execute) - Run the query on a set of values and return the result.
-* [groupby.insert](Group-By#groupby_insert) - Add values to the aggregation query.
-* [groupby.remove](Group-By#groupby_remove) - Remove values from the aggregation query.
+* [groupby.execute](Group-By#groupby_execute) - Aggregate an array of values and return the result.
+* [groupby.insert](Group-By#groupby_insert) - Add an array of values to the aggregation.
+* [groupby.remove](Group-By#groupby_remove) - Remove an array of values from the aggregation.
 * [groupby.result](Group-By#groupby_result) - Return the current group-by aggregation result.
-* [groupby.clear](Group-By#groupby_clear) - Clear all current results from the query.
+* [groupby.clear](Group-By#groupby_clear) - Clear all current results from the aggregation.
 * [groupby.accessors](Group-By#groupby_accessors) - Rewire summary accessor functions for use with other data.
 
 
