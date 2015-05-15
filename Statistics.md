@@ -85,6 +85,16 @@ dl.<b>modeskew</b>(<i>values</i>[, <i>accessor</i>])
 
 Compute the Pearson mode skewness of an array of numbers. Returns the [mode skewness](http://en.wikipedia.org/wiki/Skewness#Pearson.27s_first_skewness_coefficient_.28mode_skewness.29), defined as _(mean - median) / stdev_. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the mode skewness. This method ignores the invalid values `null`, `undefined` and `NaN`.
 
+<a name="dl_min" href="Statistics#dl_min">#</a>
+dl.<b>min</b>(<i>values</i>[, <i>accessor</i>])
+
+Find the minimum value of an array of values, using natural order. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the minimum. This method ignores the invalid values `null`, `undefined` and `NaN`.
+
+<a name="dl_max" href="Statistics#dl_max">#</a>
+dl.<b>max</b>(<i>values</i>[, <i>accessor</i>])
+
+Find the maximum value of an array of values, using natural order. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the maximum. This method ignores the invalid values `null`, `undefined` and `NaN`.
+
 <a name="dl_extent" href="Statistics#dl_extent">#</a>
 dl.<b>extent</b>(<i>values</i>[, <i>accessor</i>])
 
