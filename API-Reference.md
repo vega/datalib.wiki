@@ -60,6 +60,8 @@ See one of:
 * [dl.variance](Statistics#dl_variance) - Compute the sample variance of an array of numbers.
 * [dl.stdev](Statistics#dl_stdev) - Compute the sample standard deviation of an array of numbers.
 * [dl.modeskew](Statistics#dl_modeskew) - Compute the Pearson mode skewness of an array of numbers.
+* [dl.min](Statistics#dl_min) - Find the minimum value of an array of values.
+* [dl.max](Statistics#dl_max) - Find the maximum value of an array of values.
 * [dl.extent](Statistics#dl_extent) - Find the minimum and maximum of an array of values.
 * [dl.extent.index](Statistics#dl_minIndex) - Find the integer indices of the minimum and maximum values.
 
@@ -149,6 +151,7 @@ See one of:
 ### [Strings](Utilities#Strings)
 * [dl.keystr](Utilities#dl_keystr) - Map an array of values to a string to use as a hash key.
 * [dl.startsWith](Utilities#dl_startsWith) - Check if a string starts with a given prefix.
+* [dl.pad](Utilities#dl_pad) - Pads a string to a specified length.
 * [dl.truncate](Utilities#dl_truncate) - Truncate a string value to limit its length.
 * [dl.template](Utilities#dl_template) - Generate a string template function for data objects.
 
