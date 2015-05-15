@@ -144,6 +144,6 @@ See one of:
 ### [Miscellaneous](Utilities#Misc)
 * [dl.isNode](Utilities#dl_isNode) - Boolean flag indicating if we are running server-side.
 * [dl.identity](Utilities#dl_identity) - Identity function that simply returns an input value.
+* [dl.length](Utilities#dl_length) - Function that returns the length of a String or Array.
 * [dl.true](Utilities#dl_true) - Function that simply returns true.
 * [dl.false](Utilities#dl_false) - Function that simply returns false.
-* [dl.length](Utilities#dl_length) - Function that returns the length of a String or Array.
