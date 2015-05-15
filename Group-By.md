@@ -20,8 +20,8 @@ If no summary aggregations are specified (via [groupby.summarize](#groupby_summa
 var array = [{a:1, b:1}, {a:1, b:2}, {a:2, b:3}, {a:2, b:4}];
 dl.groupby('a').execute(array);
 // [
-//  {values: [{a:1, b:1}, {a:1, b:2}]},
-//  {values: [{a:2, b:3}, {a:2, b:4}]}
+//  {a: 1, values: [{a:1, b:1}, {a:1, b:2}]},
+//  {a: 2, values: [{a:2, b:3}, {a:2, b:4}]}
 // ]
 ```
 
