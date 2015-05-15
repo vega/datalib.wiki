@@ -38,12 +38,12 @@ u.counts; // {'a': 2, 'b': 2, 'c': 1, 'null': 1}
 <a name="dl_median" href="Statistics#dl_median">#</a>
 dl.<b>median</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the median of an array of values, using the [R-7](http://en.wikipedia.org/wiki/Quantile#Quantiles_of_a_population) algorithm. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the median. This method ignores the invalid values `null`, `undefined` and `NaN`; this is useful for computing the median of data while only considering the well-defined values.
+Compute the median of an array of values, using the [R-7](http://en.wikipedia.org/wiki/Quantile#Quantiles_of_a_population) algorithm. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the median. This method ignores the invalid values `null`, `undefined` and `NaN`.
 
 <a name="dl_quartile" href="Statistics#dl_quartile">#</a>
 dl.<b>quartile</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the quartile boundaries of an array of values, using the [R-7](http://en.wikipedia.org/wiki/Quantile#Quantiles_of_a_population) algorithm. Returns a three-element array of the form `[q1, q2, q3]`, where q1 is the lower quartile boundary, q2 is the median, q3 is the upper quartile boundary, and q3-q1 is the [interquartile range](http://en.wikipedia.org/wiki/Interquartile_range)). An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the quartiles. This method ignores the invalid values `null`, `undefined` and `NaN`; this is useful for computing the median of data while only considering the well-defined values.
+Compute the quartile boundaries of an array of values, using the [R-7](http://en.wikipedia.org/wiki/Quantile#Quantiles_of_a_population) algorithm. Returns a three-element array of the form `[q1, q2, q3]`, where q1 is the lower quartile boundary, q2 is the median, q3 is the upper quartile boundary, and q3-q1 is the [interquartile range](http://en.wikipedia.org/wiki/Interquartile_range)). An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the quartiles. This method ignores the invalid values `null`, `undefined` and `NaN`.
 
 <a name="dl_quantile" href="Statistics#dl_quantile">#</a>
 dl.<b>quantile</b>(<i>numbers</i>, <i>p</i>)
@@ -60,10 +60,15 @@ dl.quantile(a, 0.75); // 2
 dl.quantile(a, 0.1); // 0.19999999999999996 
 ```
 
+<a name="dl_sum" href="Statistics#dl_sum">#</a>
+dl.<b>sum</b>(<i>values</i>[, <i>accessor</i>])
+
+Compute the sum of an array of numbers. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the mean. This method ignores the invalid values `null`, `undefined` and `NaN`.
+
 <a name="dl_mean" href="Statistics#dl_mean">#</a>
 dl.<b>mean</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the average (arithmetic mean) of an array of numbers. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the mean. This method ignores the invalid values `null`, `undefined` and `NaN`; this is useful for computing the mean of data while only considering the well-defined values.
+Compute the average (arithmetic mean) of an array of numbers. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the mean. This method ignores the invalid values `null`, `undefined` and `NaN`.
 
 <a name="dl_variance" href="Statistics#dl_variance">#</a>
 dl.<b>variance</b>(<i>values</i>[, <i>accessor</i>])
