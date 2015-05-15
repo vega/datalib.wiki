@@ -8,6 +8,7 @@ See one of:
 * [Data Import](#data-import)
 * [Data Generators](#data-generators)
 * [Statistics](#statistics)
+* [Group-By Aggregation](#group-by-aggregation)
 * [Utilities](#utilities)
   * [Type Checkers](#type-checkers)
   * [Type Conversion](#type-conversion)
