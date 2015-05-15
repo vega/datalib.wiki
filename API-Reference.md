@@ -98,7 +98,7 @@ See one of:
 * [dl.isNumber](Utilities#dl_isNumber) - Check if a value is a Number.
 * [dl.isBoolean](Utilities#dl_isBoolean) - Check if a value is a Boolean.
 * [dl.isDate](Utilities#dl_isDate) - Check if a value is a Date.
-* [dl.isNotNull](Utilities#dl_isNotNull) - Check if a value is not null or undefined.
+* [dl.isValid](Utilities#dl_isValid) - Check if a value is not null, undefined or NaN.
 * [dl.isBuffer](Utilities#dl_isBuffer) - Check if a value is a Buffer.
 
 ### [Type Conversion](Utilities#TypeConversion)
