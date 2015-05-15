@@ -2,7 +2,7 @@
 
 A wiki page for potentially helpful usage examples. 
 
-## Finding Related Variables using Mutual Information
+## Find Related Variables via Mutual Information
 
 ```javascript
 // runnable in the console at http://uwdata.github.io/datalib/
