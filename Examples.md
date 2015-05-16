@@ -1,7 +1,84 @@
 > [Wiki](Home) ▸ **Examples**
 
-A wiki page for potentially helpful usage examples. 
+Some datalib usage examples:
+- [Wrangling Campaign Finance Data](#campaign-finance) - custom text file input, analysis of duplicated values
+- [Find Related Variables via Mutual Information](#related-variables) - mining associations among variables
 
+<a name="campaign-finance"></a>
+## Wrangling Campaign Finance Data
+
+```javascript
+// runnable in node.js (after `npm install datalib`, of course!)
+
+// let's look at political action committees in 2013-2014
+// first download and unzip the committee file from the FEC
+//   on the command line (Mac or Linux) you can run:
+//   `curl ftp://ftp.fec.gov/FEC/2014/cm14.zip | funzip > cm.txt`
+// in any case, we now assume 'cm.txt' is in the working directory
+
+// load datalib
+var dl = require('datalib');
+
+// data does not include header, so we include it manually here
+// http://www.fec.gov/finance/disclosure/metadata/DataDictionaryCommitteeMaster.shtml
+var fields = [
+  "CMTE_ID",              // committee id
+  "CMTE_NM",              // committee name
+  "TRES_NM",              // treasurer name
+	"CMTE_ST1",             // street address line 1
+	"CMTE_ST2",             // street address line 2
+	"CMTE_CITY",            // city
+	"CMTE_ST",              // state
+	"CMTE_ZIP",             // zip code
+	"CMTE_DSGN",            // designation
+	"CMTE_TP",              // type
+	"CMTE_PTY_AFFILIATION", // party affiliation
+	"CMTE_FILING_FREQ",     // filing frequency
+	"ORG_TP",               // interest group category
+	"CONNECTED_ORG_NM",     // connected organization name (if any)
+	"CAND_ID"               // candidate id (if any)
+];
+
+// load pipe-delimited committee file with custom header
+var cm = dl.dsv('cm.txt', {delimiter: '|', header: fields});
+
+// examine first 20 rows of the table
+console.log(dl.print.table(cm, {limit: 20}));
+
+// examine summary profiles for each variable
+console.log(dl.print.summary(cm));
+// notice that the committee count doesn't match the total row count?
+// notice that there are many fewer unique treasurer names than rows?
+// let's investigate!
+
+// return a sorted table of rows with duplicated field values
+function duplicates(data, field) {
+  // ensure field is an accessor function
+  field = dl.$(field); 
+
+  // generate filtered table of values and count
+  var dups = dl.groupby(field).count().execute(data). // compute counts
+    filter(function(d) { return d.count > 1; }).      // filter singletons
+    filter(dl.$valid(field));                         // filter nulls, etc
+
+  // filter and sort the input table
+  return data.
+    filter(dl.$in(field, dups.map(field))). // retain if duplicated field
+    sort(dl.comparator(field));             // sort ascending by field
+}
+
+// examine all duplicated committee ids
+console.log(dl.print.table(duplicates(cm, 'CMTE_ID')));
+// discover a single duplicate entry for a committee
+
+// examine first 100 duplicated treasurer names
+console.log(dl.print.table(duplicates(cm, 'TRES_NM'), {limit: 100}));
+// discover that many committees have the same treasurer
+// ...including committees with very different addresses
+// perhaps this can provide insight into committee orchestration?
+```
+
+<a name="related-variables"></a>
 ## Find Related Variables via Mutual Information
 
 ```javascript
