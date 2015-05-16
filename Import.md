@@ -146,6 +146,24 @@ var data = dl.tsv('data/stocks.tsv');
 var data = dl.tsv('data/stocks.tsv', {parse: {'date': 'date', 'price': 'number'}});
 ```
 
+<a name="dl_dsv" href="Import#dl_dsv">#</a>
+dl.<b>dsv</b>(<i>options</i>, <i>format</i>[, <i>callback</i>])
+
+Convenience method to load and parse delimited text data with a custom delimiter. The _options_ argument can be either a URL string or an options hash, as accepted by [dl.load](#dl_load). The _format_ argument is passed as a parameter to [dl.read](#dl_read), here it is required and must have a property `delimiter` with a string value indicating the field separator in the text. If _callback_ is provided, loading will be done asynchronously. Results or errors will be returned by invoking the callback. If _callback_ is not provided, loading will be performed synchronously, and this method will directly return the loaded and parsed data.
+
+```javascript
+// import pipe-delimited data, automatically infer value types
+var data = dl.dsv('data/stocks.txt', {delimiter: '|'});
+```
+
+```javascript
+// import pipe-delimited data, using provided value types
+var data = dl.dsv('data/stocks.txt', {
+  delimiter: '|',
+  parse: {'date': 'date', 'price': 'number'}
+});
+```
+
 <a name="dl_topojson" href="Import#dl_topojson">#</a>
 dl.<b>topojson</b>(<i>options</i>[, <i>format</i>, <i>callback</i>])
 
