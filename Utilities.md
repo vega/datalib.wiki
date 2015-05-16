@@ -158,6 +158,16 @@ dl.mutator('foo')(obj, 3);
 obj.foo === 3; // true
 ```
 
+<a name="dl_$valid" href="Utilities#dl_$valid">#</a>
+dl.<b>$valid</b>(<i>field</i>)
+
+Create an accessor that indicates if an extracted value is valid. Valid values are those that are not `null`, `undefined`, or `NaN` (see [dl.isValid](#dl_isValid)).
+
+```javascript
+dl.$valid('foo')({foo: 'hello', bar: 2}); // true
+dl.$valid('foo')({foo: null, bar: 2});    // false
+```
+
 <a name="dl_$length" href="Utilities#dl_$length">#</a>
 dl.<b>$length</b>(<i>field</i>)
 
@@ -219,6 +229,19 @@ Create an accessor that extracts the minute from Date or timestamp values.
 
 ```javascript
 dl.$minute('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 37
+```
+
+<a name="dl_$in" href="Utilities#dl_$in">#</a>
+dl.<b>$in</b>(<i>field</i>, <i>valueset</i>)
+
+Create an accessor that tests if an extracted value is contained in a set. The argument _valueset_ can either be an array of values or an object with set values as keys. If an object is provided, only keys that map to truthy values will be treated as in the set.
+
+```javascript
+dl.$in('foo', ['hello', 'world'])({foo: 'hello'});       // true
+dl.$in('foo', ['hello', 'world'])({foo: 'bye'});         // false
+dl.$in('foo', {'hello':1, 'world':1})({foo: 'hello'});   // true
+dl.$in('foo', {'hello':1, 'world':1})({foo: 'goodbye'}); // false
+dl.$in('foo', {'hello':0, 'world':1})({foo: 'hello'});   // false
 ```
 
 <a name="Sorting"></a>
