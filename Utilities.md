@@ -234,7 +234,7 @@ dl.$minute('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 37
 <a name="dl_$in" href="Utilities#dl_$in">#</a>
 dl.<b>$in</b>(<i>field</i>, <i>valueset</i>)
 
-Create an accessor that tests if an extracted value is contained in a set. The argument _valueset_ can either be an array of values or an object with set values as keys. If an object is provided, only keys that map to truthy values will be treated as in the set.
+Create an accessor that tests if an extracted value is contained in a set. The argument _valueset_ can either be an array of values or an object with set values as keys. If an object is provided, only keys that map to truthy values will be considered members of the set.
 
 ```javascript
 dl.$in('foo', ['hello', 'world'])({foo: 'hello'});       // true
