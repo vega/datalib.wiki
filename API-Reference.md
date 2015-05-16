@@ -4,7 +4,6 @@
 
 Below is the list of all top-level datalib functions and properties, grouped by category.
 
-See one of:
 * [Data Import](#data-import)
 * [Data Generators](#data-generators)
 * [Statistics](#statistics)
@@ -21,6 +20,7 @@ See one of:
   * [Sorting](#sorting)
   * [Strings](#strings)
   * [Miscellaneous](#miscellaneous)
+* [Printing](#printing)
 
 ## [Data Import](Import)
 
@@ -100,7 +100,6 @@ See one of:
 * [groupby.clear](Group-By#groupby_clear) - Clear all current results from the aggregation.
 * [groupby.accessors](Group-By#groupby_accessors) - Rewire summary accessor functions for use with other data.
 
-
 ## [Utilities](Utilities)
 
 ### [Type Checkers](Utilities#TypeCheckers)
@@ -134,6 +133,7 @@ See one of:
 * [dl.accessor](Utilities#dl_accessor) - Parse a string property descriptor to an accessor (getter) function.
 * [dl.$](Utilities#dl_$) - A shorthand alias for [dl.accessor](Utilities#dl_accessor).
 * [dl.mutator](Utilities#dl_mutator) - Parse a string property descriptor to a mutator (setter) function.
+* [dl.$valid](Utilities#dl_$valid) - Create an accessor that indicates if an extracted value is valid.
 * [dl.$length](Utilities#dl_$length) - Create an accessor that extracts the length of String or Array values.
 * [dl.$year](Utilities#dl_$year) - Create an accessor that extracts the year from Date values.
 * [dl.$month](Utilities#dl_$month) - Create an accessor that extracts the month from Date values.
@@ -141,6 +141,7 @@ See one of:
 * [dl.$day](Utilities#dl_$day) - Create an accessor that extracts the day of the week from Date values.
 * [dl.$hour](Utilities#dl_$hour) - Create an accessor that extracts the hour from Date values.
 * [dl.$minute](Utilities#dl_$minute) - Create an accessor that extracts the minute from Date values.
+* [dl.$in](Utilities#dl_$in) - Create an accessor that tests if an extracted value is contained in a set.
 
 ### [Sorting](Utilities#Sorting)
 * [dl.comparator](Utilities#dl_comparator) - Generate a comparison function based on provided fields.
@@ -161,3 +162,7 @@ See one of:
 * [dl.length](Utilities#dl_length) - Function that returns the length of a String or Array.
 * [dl.true](Utilities#dl_true) - Function that simply returns true.
 * [dl.false](Utilities#dl_false) - Function that simply returns false.
+
+## [Printing](Printing)
+* [dl.print.table](Printing#dl_print_table) - Create a formatted print string for table data.
+* [dl.print.summary](Printing#dl_print_summary) - Create a formatted print string for table summary data.
