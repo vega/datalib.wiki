@@ -57,11 +57,11 @@ function duplicates(data, field) {
   field = dl.$(field); 
 
   // generate filtered table of values and associated counts
-  var dups = dl.groupby(field).count().           // compute counts per field
-    execute(data).                                // execute group-by query
+  var dups = dl.groupby(field).count().           // counts per field
+    execute(data).                                // execute group-by
     filter(function(d) { return d.count > 1; }).  // remove non-duplicates
     filter(dl.$valid(field)).                     // remove nulls, etc
-    map(field);                                   // extract duplicated values
+    map(field);                                   // extract values
 
   // filter and sort the input table
   return data.
