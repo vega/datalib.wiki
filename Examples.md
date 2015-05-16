@@ -51,7 +51,7 @@ console.log(dl.print.summary(cm));
 // notice that there are many fewer unique treasurer names than rows?
 // let's investigate!
 
-// return a sorted table of rows with duplicated field values
+// return an array of values that appear more than once
 function duplicates(data, field) {
   // ensure field is an accessor function
   field = dl.$(field); 
