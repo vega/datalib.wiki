@@ -65,7 +65,7 @@ function duplicates(data, field) {
 
   // filter and sort the input table
   return data.
-    filter(dl.$in(field, dups)).  // retain row if it has a duplicated value
+    filter(dl.$in(field, dups)).  // retain rows with duplicated values
     sort(dl.comparator(field));   // sort ascending by field
 }
 
