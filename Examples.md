@@ -51,14 +51,14 @@ console.log(dl.print.summary(cm));
 // notice that there are many fewer unique treasurer names than rows?
 // let's investigate!
 
-// return an array of values that appear more than once
+// return a sorted table of rows with duplicated field values
 function duplicates(data, field) {
   // ensure field is an accessor function
   field = dl.$(field); 
 
-  // generate filtered table of values and associated counts
-  var dups = dl.groupby(field).count().           // counts per field
-    execute(data).                                // execute group-by
+  // construct an array of values that appear more than once
+  var dups = dl.groupby(field)                    // group-by field
+    count().execute(data).                        // count occurrences
     filter(function(d) { return d.count > 1; }).  // remove non-duplicates
     filter(dl.$valid(field)).                     // remove nulls, etc
     map(field);                                   // extract values
