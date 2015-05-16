@@ -57,7 +57,7 @@ function duplicates(data, field) {
   field = dl.$(field); 
 
   // construct an array of values that appear more than once
-  var dups = dl.groupby(field)                    // group-by field
+  var dups = dl.groupby(field).                   // group-by field
     count().execute(data).                        // count occurrences
     filter(function(d) { return d.count > 1; }).  // remove non-duplicates
     filter(dl.$valid(field)).                     // remove nulls, etc
