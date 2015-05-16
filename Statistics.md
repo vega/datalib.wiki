@@ -315,7 +315,7 @@ var p = dl.profile(x);
 <a name="dl_summary" href="Statistics#dl_summary">#</a>
 dl.<b>summary</b>(<i>data</i>[, <i>fields</i>])
 
-Compute profiles for all variables in a data set. An optional _fields_ array provides a list of variable names for which to compute summaries. If _fields_ is unspecified, than all keys found on the first object in the input _data_ array will be used as the variables. The summary method then invokes [dl.profile](#dl_profile) for each variable and returns an array of the computed profiles. The returned object also includes a custom `toString` method that prints a human-friendly summary of the data set.
+Compute profiles for all variables in a data set. An optional _fields_ array provides a list of variable names for which to compute summaries. If _fields_ is unspecified, than all keys found on the first object in the input _data_ array will be used as the variables. The summary method then invokes [dl.profile](#dl_profile) for each variable and returns an array of the computed profiles. To generate a string representation of a summary, use [dl.print.summary](Printing#dl_print_summary).
 
 ```javascript
 var data = [...];                // an array of data objects
