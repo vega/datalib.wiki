@@ -33,6 +33,7 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [dl.json](Import#dl_json) - Load and parse JSON data.
 * [dl.csv](Import#dl_csv) - Load and parse CSV (comma-separated values) data.
 * [dl.tsv](Import#dl_tsv) - Load and parse TSV (tab-separated values) data.
+* [dl.dsv](Import#dl_dsv) - Load and parse delimited text with a custom delimiter.
 * [dl.topojson](Import#dl_topojson) - Load and parse TopoJSON data.
 * [dl.treejson](Import#dl_treejson) - Load and parse JSON-format hierarchy data.
 
