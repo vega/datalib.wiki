@@ -1,7 +1,7 @@
 > [Wiki](Home) ▸ **Examples**
 
 Some datalib usage examples:
-- [Wrangling Campaign Finance Data](#campaign-finance) - custom text file input, analysis of duplicated values
+- [Wrangling Campaign Finance Data](#campaign-finance) - custom text format, analysis of duplicate values
 - [Find Related Variables via Mutual Information](#related-variables) - mining associations among variables
 
 <a name="campaign-finance"></a>
@@ -25,18 +25,18 @@ var fields = [
   "CMTE_ID",              // committee id
   "CMTE_NM",              // committee name
   "TRES_NM",              // treasurer name
-	"CMTE_ST1",             // street address line 1
-	"CMTE_ST2",             // street address line 2
-	"CMTE_CITY",            // city
-	"CMTE_ST",              // state
-	"CMTE_ZIP",             // zip code
-	"CMTE_DSGN",            // designation
-	"CMTE_TP",              // type
-	"CMTE_PTY_AFFILIATION", // party affiliation
-	"CMTE_FILING_FREQ",     // filing frequency
-	"ORG_TP",               // interest group category
-	"CONNECTED_ORG_NM",     // connected organization name (if any)
-	"CAND_ID"               // candidate id (if any)
+  "CMTE_ST1",             // street address line 1
+  "CMTE_ST2",             // street address line 2
+  "CMTE_CITY",            // city
+  "CMTE_ST",              // state
+  "CMTE_ZIP",             // zip code
+  "CMTE_DSGN",            // designation
+  "CMTE_TP",              // type
+  "CMTE_PTY_AFFILIATION", // party affiliation
+  "CMTE_FILING_FREQ",     // filing frequency
+  "ORG_TP",               // interest group category
+  "CONNECTED_ORG_NM",     // connected organization name (if any)
+  "CAND_ID"               // candidate id (if any)
 ];
 
 // load pipe-delimited committee file with custom header
@@ -56,7 +56,7 @@ function duplicates(data, field) {
   // ensure field is an accessor function
   field = dl.$(field); 
 
-  // generate filtered table of values and count
+  // generate filtered table of values and associated counts
   var dups = dl.groupby(field).count().execute(data). // compute counts
     filter(function(d) { return d.count > 1; }).      // filter singletons
     filter(dl.$valid(field));                         // filter nulls, etc
