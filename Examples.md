@@ -57,14 +57,16 @@ function duplicates(data, field) {
   field = dl.$(field); 
 
   // generate filtered table of values and associated counts
-  var dups = dl.groupby(field).count().execute(data). // compute counts
-    filter(function(d) { return d.count > 1; }).      // filter singletons
-    filter(dl.$valid(field));                         // filter nulls, etc
+  var dups = dl.groupby(field).count().           // compute counts per field
+    execute(data).                                // execute group-by query
+    filter(function(d) { return d.count > 1; }).  // remove non-duplicates
+    filter(dl.$valid(field)).                     // remove nulls, etc
+    map(field);                                   // extract duplicated values
 
   // filter and sort the input table
   return data.
-    filter(dl.$in(field, dups.map(field))). // retain if duplicated field
-    sort(dl.comparator(field));             // sort ascending by field
+    filter(dl.$in(field, dups)).  // retain row if it has a duplicated value
+    sort(dl.comparator(field));   // sort ascending by field
 }
 
 // examine all duplicated committee ids
