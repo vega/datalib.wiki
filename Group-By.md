@@ -53,6 +53,11 @@ var cnt = dl.groupby('a')
   .result(); // [{a:1, count:1}, {a:2, count:2}]
 ```
 
+<a name="groupby_key" href="Group-By#groupby_key">#</a>
+groupby.<b>key</b>([<i>accessor</i>])
+
+Provides an _accessor_ for a unique key value for every input object to an aggregation. If provided, this key value will be used to determine object equality for purposes of streaming removes. If a key value is not provided or is `null`, strict equality of objects is required for streaming removal. If this method is invoked without any arguments it will return the current key value, otherwise it returns the aggregator instance to support method chaining.
+
 <a name="groupby_summarize" href="Group-By#groupby_summarize">#</a>
 groupby.<b>summarize</b>(<i>aggregates</i>)
 
