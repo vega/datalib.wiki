@@ -57,17 +57,17 @@ Checks if _value_ is a Buffer instance.
 <a name="dl_number" href="Utilities#dl_number">#</a>
 dl.<b>number</b>(<i>value</i>)
 
-Coerce _value_ to a Number, ignoring nulls.
+Coerce _value_ to a Number, ignoring nulls. Empty strings are mapped to null values.
 
 <a name="dl_boolean" href="Utilities#dl_boolean">#</a>
 dl.<b>boolean</b>(<i>value</i>)
 
-Coerce _value_ to a Boolean, ignoring nulls.
+Coerce _value_ to a Boolean, ignoring nulls.  Empty strings are mapped to null values.
 
 <a name="dl_date" href="Utilities#dl_date">#</a>
 dl.<b>date</b>(<i>value</i>)
 
-Coerce (parse) _value_ to a Date, ignoring nulls.
+Coerce (parse) _value_ to a Date, ignoring nulls.  Empty strings are mapped to null values.
 
 <a name="dl_array" href="Utilities#dl_array">#</a>
 dl.<b>array</b>(<i>value</i>)
@@ -109,12 +109,13 @@ dl.<b>vals</b>(<i>object</i>)
 Extract and return an array of an _object_'s values. Values for all properties of _object_, including those defined up the prototype chain, will be returned.
 
 <a name="dl_toMap" href="Utilities#dl_toMap">#</a>
-dl.<b>toMap</b>(<i>array</i>)
+dl.<b>toMap</b>(<i>array</i>[, <i>accessor</i>])
 
-Generate a boolean map object for _array_.
+Generate a boolean map object for _array_. An optional _accessor_ function or property string may be specified, which is equivalent to calling _array.map(dl.$(accessor))_ before generating the map.
 
 ```javascript
 dl.toMap([1, 2, 3, 'a', 1]); // {'1': 1, '2': 1, '3': 1, 'a': 1}
+dl.toMap([{x:1}, {x:1}, {x:'a'}], 'x'); // {'1': 1, 'a': 1}
 ```
 
 <a name="Properties"></a>
