@@ -3,6 +3,7 @@
 Some datalib usage examples:
 - [Wrangling Campaign Finance Data](#campaign-finance) - custom text format, analysis of duplicate values
 - [Find Related Variables via Mutual Information](#related-variables) - mining associations among variables
+- [Multi-Table Aggregation](#multi-table-aggregation) - computing shared aggregates over diverse input data
 
 <a name="campaign-finance"></a>
 ## Wrangling Campaign Finance Data
@@ -124,4 +125,38 @@ pairs.sort(dl.comparator('+dist'));
 
 // examine top 10 related variables
 console.log(dl.print.table(pairs, {limit: 10}));
+```
+
+<a name="multi-table-aggregation"></a>
+## Multi-Table Aggregation
+
+Datalib aggregators are designed to be run with data objects that have the same properties and data types. However, it may sometimes be useful to compute aggregates over multiple data sets with different schemas. As this example shows, multi-table aggregation can be achieved by simply extracting the desired values into a uniform format (below this is simply the raw values) and feeding those into a shared groupby instance.
+
+```javascript
+// construct a streaming groupby instance
+var agg = dl.groupby().stream(true).summarize([{
+  name: 'value',        // name this summary measure 'value'
+  get:  dl.identity,    // use raw input values
+  ops:  ['min', 'max'], // compute min and max
+  as:   ['min', 'max']  // write results to 'min' and 'max'
+}]);
+
+var domain1 = [{a:1}, {a:3}, {a:6}]; // data set 1
+var domain2 = [{b:9}, {b:2}];        // data set 2
+var f1 = dl.$('a');  // accessor 1
+var f2 = dl.$('b');  // accessor 2
+
+// add both data sets to aggregate
+var r = agg
+  .insert(domain1.map(f1))
+  .insert(domain2.map(f2))
+  .result()[0];
+console.log([r.min, r.max]); // [1, 9]
+
+// remove values from both data sets
+r = agg
+  .remove([f1(domain1[0])])
+  .remove([f2(domain2[0])])
+  .result()[0];
+console.log([r.min, r.max]); // [2, 6]
 ```
