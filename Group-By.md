@@ -154,24 +154,3 @@ Return the current group-by aggregation result, which is an array of objects (on
 groupby.<b>clear</b>()
 
 Clear all current results from the query. The group-by fields and summary aggregate definitions will be retained, but all computed groups and aggregate summary values will be cleared.
-
-<a name="groupby_accessors" href="Group-By#groupby_accessors">#</a>
-groupby.<b>accessors</b>(<i>fields</i>)
-
-Rewire summary accessor functions for use with other data. In some cases one might wish to compute combined aggregate values over multiple data sets. If those data sets use the same property names, then one can simply call [insert](#groupby_insert) as needed. However, if the data set use different property names, the summary aggregate definitions may need to be updated to use different accessor functions to retrieve the values. This method performs this reassignment.
-
-The input value is an object hash that maps from field names to accessors (functions or strings that serve as input to [dl.accessor](Utilities#dl_accessor)). The summary aggregate specification is then updated to use the provided accessors for those fields.
-
-```javascript
-var data1 = [{foo:1}, {foo:2}],
-    data2 = [{bar:3}, {bar:4}];
-
-// set up initial aggregate for first data set
-var query = dl.groupby().summarize({'foo':'sum'}).insert(data1);
-
-// rewire accessor and insert second data set
-query.accessors({'foo':'bar'}).insert(data2);
-
-// retrieve the result
-query.result(); // {foo_sum: 10}
-```
