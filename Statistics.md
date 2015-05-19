@@ -25,14 +25,22 @@ dl.count.<b>distinct</b>(<i>values</i>[, <i>accessor</i>])
 
 Count the number of distinct values. This method treats `null`, `undefined` and `NaN` as three distinct values. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before counting.
 
+<a name="dl_count_map" href="Statistics#dl_count_map">#</a>
+dl.count.<b>map</b>(<i>values</i>[, <i>accessor</i>])
+
+Construct a map of counts per distinct value. This method treats `null`, `undefined` and `NaN` as three distinct unique values. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before counting distinct values.
+
+```javascript
+dl.count.map(['a', 'b', 'c', null, 'a', 'b']) // {'a': 2, 'b': 2, 'c': 1, 'null': 1}
+```
+
 <a name="dl_unique" href="Statistics#dl_unique">#</a>
 dl.<b>unique</b>(<i>values</i>[, <i>accessor</i>])
 
-Collect unique values and associated counts. This method treats `null`, `undefined` and `NaN` as three distinct unique values. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before tabulating unique values. The method returns an array of unique values. In addition the return array has a special property `counts`, which is a hash mapping values to occurrence counts.
+Collect unique values. This method treats `null`, `undefined` and `NaN` as three distinct unique values. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before tabulating unique values. The method returns an array of unique values.
 
 ```javascript
-var u = dl.unique(['a', 'b', 'c', null, 'a', 'b']); // ['a', 'b', 'c', null]
-u.counts; // {'a': 2, 'b': 2, 'c': 1, 'null': 1}
+dl.unique(['a', 'b', 'c', null, 'a', 'b']) // ['a', 'b', 'c', null]
 ```
 
 <a name="dl_median" href="Statistics#dl_median">#</a>
