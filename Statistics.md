@@ -31,7 +31,8 @@ dl.count.<b>map</b>(<i>values</i>[, <i>accessor</i>])
 Construct a map of counts per distinct value. This method treats `null`, `undefined` and `NaN` as three distinct unique values. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before counting distinct values.
 
 ```javascript
-dl.count.map(['a', 'b', 'c', null, 'a', 'b']) // {'a': 2, 'b': 2, 'c': 1, 'null': 1}
+dl.count.map(['a', 'b', 'c', null, 'a', 'b'])
+// {'a': 2, 'b': 2, 'c': 1, 'null': 1}
 ```
 
 <a name="dl_unique" href="Statistics#dl_unique">#</a>
