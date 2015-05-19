@@ -52,7 +52,8 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [dl.count.valid](Statistics#dl_count_valid) - Count the number of valid (non-null/undefined/NaN) values.
 * [dl.count.missing](Statistics#dl_count_missing) - Count the number of null or undefined values.
 * [dl.count.distinct](Statistics#dl_count_distinct) - Count the number of distinct values.
-* [dl.unique](Statistics#dl_unique) - Collect unique values and associated counts.
+* [dl.count.map](Statistics#dl_count_map) - Construct a map of counts per distinct value.
+* [dl.unique](Statistics#dl_unique) - Collect unique values.
 * [dl.median](Statistics#dl_median) - Compute the median of an array of numbers.
 * [dl.quartile](Statistics#dl_quartile) - Compute the quartile boundaries of an array of numbers.
 * [dl.quantile](Statistics#dl_quantile) - Compute the quantile of a sorted array of numbers.
@@ -91,7 +92,8 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 
 ## [Group-By Aggregation](Group-By)
 * [dl.groupby](Group-By#dl_groupby) - Create a group-by aggregation query.
-* [groupby.stream](Group-By#dl_stream) - Indicate if the aggregation should accept streaming removes.
+* [groupby.stream](Group-By#stream) - Indicate if the aggregation should accept streaming removes.
+* [groupby.key](Group-By#key) - Specify a key function for processing streaming removes.
 * [groupby.summarize](Group-By#groupby_summarize) - Specify summary aggregates (min, max, median, _etc_.).
 * [groupby.count](Group-By#groupby_count) - Specify a single count summary aggregate.
 * [groupby.execute](Group-By#groupby_execute) - Aggregate an array of values and return the result.
@@ -99,7 +101,6 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [groupby.remove](Group-By#groupby_remove) - Remove an array of values from the aggregation.
 * [groupby.result](Group-By#groupby_result) - Return the current group-by aggregation result.
 * [groupby.clear](Group-By#groupby_clear) - Clear all current results from the aggregation.
-* [groupby.accessors](Group-By#groupby_accessors) - Rewire summary accessor functions for use with other data.
 
 ## [Utilities](Utilities)
 
