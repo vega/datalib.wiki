@@ -85,7 +85,7 @@ console.log(dl.print.table(duplicates(cm, 'TRES_NM'), {limit: 100}));
 ## Find Related Variables via Mutual Information
 
 ```javascript
-// runnable in the console at http://uwdata.github.io/datalib/
+// runnable in the console at http://vega.github.io/datalib/
 
 // load cars data set
 var cars = dl.json('data/cars.json');
