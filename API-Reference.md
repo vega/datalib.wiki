@@ -25,6 +25,8 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 ## [Data Import](Import)
 
 * [dl.load](Import#dl_load) - Load data from a URL or file.
+* [dl.load.useXHR](Import#dl_load_useXHR) - Boolean flag indicating if XMLHttpRequest should be used for file loading.
+* [dl.load.sanitizeURL](Import#dl_load_sanitizeURL) - Checks and potentially modifies URLs for validity prior to loading.
 * [dl.read](Import#dl_read) - Parse loaded data according to format types.
 * [dl.type](Import#dl_type) - Return first non-null type in an array of values.
 * [dl.type.all](Import#dl_type_all) - Return first non-null types for fields of an input data table.
@@ -153,13 +155,11 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 
 ### [Strings](Utilities#Strings)
 * [dl.keystr](Utilities#dl_keystr) - Map an array of values to a string to use as a hash key.
-* [dl.startsWith](Utilities#dl_startsWith) - Check if a string starts with a given prefix.
 * [dl.pad](Utilities#dl_pad) - Pads a string to a specified length.
 * [dl.truncate](Utilities#dl_truncate) - Truncate a string value to limit its length.
 * [dl.template](Utilities#dl_template) - Generate a string template function for data objects.
 
 ### [Miscellaneous](Utilities#Misc)
-* [dl.isNode](Utilities#dl_isNode) - Boolean flag indicating if we are running server-side.
 * [dl.identity](Utilities#dl_identity) - Identity function that simply returns an input value.
 * [dl.length](Utilities#dl_length) - Function that returns the length of a String or Array.
 * [dl.true](Utilities#dl_true) - Function that simply returns true.
