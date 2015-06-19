@@ -33,6 +33,16 @@ dl.load({url: 'data.json'}, function(err, data) {
 });
 ```
 
+<a name="dl_load_useXHR" href="Import#dl_load_useXHR">#</a>
+dl.load.<b>useXHR</b>
+
+Boolean flag indicating if XMLHttpRequest (XHR) should be used for file loading. By default, XHR is used in the browser environment, otherwise standard server-side modules for file and url loading are used. This flag is automatically set at load time by looking for the presence of `XMLHttpRequest` in the global scope. The flag can be directly set as well (e.g., to force use of a shim XHR module for testing purposes), but this should not be done unless you know what you are doing!
+
+<a name="dl_load_sanitizeURL" href="Import#dl_load_sanitizeURL">#</a>
+dl.load.<b>sanitizeURL</b>
+
+Checks and potentially modifies a URL based on the given load configuration. This method is used internally by [dl.load](#dl_load) to ensure the URL is valid and to add additional protocol and hostname information, if needed. This method accepts as input the same parameter object accepted by [dl.load](#dl_load) and returns either a URL string or `null` if the URL is invalid or disallowed. If desired, clients can overwrite this method to perform their own URL sanitization procedure.
+
 <a name="dl_read" href="Import#dl_read">#</a>
 dl.<b>read</b>(<i>data</i>[, <i>format</i>])
 
