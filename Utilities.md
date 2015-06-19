@@ -340,11 +340,6 @@ t({name: "Avery", stamp: new Date(2015, 4, 1)}); // Hi Avery, the day is Friday.
 <a name="Misc"></a>
 ### Miscellaneous
 
-<a name="dl_isNode" href="Utilities#dl_isNode">#</a>
-dl.<b>isNode</b>
-
-Boolean flag indicating if we are running server-side. This flag is set based on the existence of `process.stderr` in the global scope. In some cases this may not be a reliable indicator, so **use with caution**.
-
 <a name="dl_identity" href="Utilities#dl_identity">#</a>
 dl.<b>identity</b>(<i>value</i>)
 
