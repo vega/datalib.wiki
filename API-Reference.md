@@ -25,8 +25,8 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 ## [Data Import](Import)
 
 * [dl.load](Import#dl_load) - Load data from a URL or file.
-* [dl.load.useXHR](Import#dl_load_useXHR) - Boolean flag indicating if XMLHttpRequest should be used for file loading.
-* [dl.load.sanitizeURL](Import#dl_load_sanitizeURL) - Checks and potentially modifies URLs for validity prior to loading.
+* [dl.load.useXHR](Import#dl_load_useXHR) - Boolean flag indicating if XMLHttpRequest should be used to load files.
+* [dl.load.sanitizeURL](Import#dl_load_sanitizeURL) - Checks URLs for validity prior to loading.
 * [dl.read](Import#dl_read) - Parse loaded data according to format types.
 * [dl.type](Import#dl_type) - Return first non-null type in an array of values.
 * [dl.type.all](Import#dl_type_all) - Return first non-null types for fields of an input data table.
