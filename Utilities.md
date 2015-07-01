@@ -178,60 +178,6 @@ Create an accessor that extracts the length of String or Array values.
 dl.$length('foo')({foo: 'hello', bar: 2}); // 5
 ```
 
-<a name="dl_$year" href="Utilities#dl_$year">#</a>
-dl.<b>$year</b>(<i>field</i>)
-
-Create an accessor that extracts the year from Date or timestamp values.
-
-```javascript
-dl.$year('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 2015
-```
-
-<a name="dl_$month" href="Utilities#dl_$month">#</a>
-dl.<b>$month</b>(<i>field</i>)
-
-Create an accessor that extracts the month from Date or timestamp values.
-
-```javascript
-dl.$month('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 4 (May)
-```
-
-<a name="dl_$date" href="Utilities#dl_$date">#</a>
-dl.<b>$date</b>(<i>field</i>)
-
-Create an accessor that extracts the date (day of the month) from Date or timestamp values.
-
-```javascript
-dl.$date('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 14
-```
-
-<a name="dl_$day" href="Utilities#dl_$day">#</a>
-dl.<b>$day</b>(<i>field</i>)
-
-Create an accessor that extracts the day of the week from Date or timestamp values.
-
-```javascript
-dl.$day('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 4 (Thursday)
-```
-
-<a name="dl_$hour" href="Utilities#dl_$hour">#</a>
-dl.<b>$hour</b>(<i>field</i>)
-
-Create an accessor that extracts the hour from Date or timestamp values.
-
-```javascript
-dl.$hour('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 7
-```
-
-<a name="dl_$minute" href="Utilities#dl_$minute">#</a>
-dl.<b>$minute</b>(<i>field</i>)
-
-Create an accessor that extracts the minute from Date or timestamp values.
-
-```javascript
-dl.$minute('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 37
-```
-
 <a name="dl_$in" href="Utilities#dl_$in">#</a>
 dl.<b>$in</b>(<i>field</i>, <i>valueset</i>)
 
@@ -243,6 +189,132 @@ dl.$in('foo', ['hello', 'world'])({foo: 'bye'});         // false
 dl.$in('foo', {'hello':1, 'world':1})({foo: 'hello'});   // true
 dl.$in('foo', {'hello':1, 'world':1})({foo: 'goodbye'}); // false
 dl.$in('foo', {'hello':0, 'world':1})({foo: 'hello'});   // false
+```
+
+<a name="dl_$year" href="Utilities#dl_$year">#</a>
+dl.<b>$year</b>(<i>field</i>)
+
+Create an accessor that extracts the year from Date or timestamp values.
+
+```javascript
+dl.$year('d')({d: new Date(2015, 4, 14, 7, 37)}); // 2015
+```
+
+<a name="dl_$utcYear" href="Utilities#dl_$utcYear">#</a>
+dl.<b>$utcYear</b>(<i>field</i>)
+
+Create an accessor that extracts the [Coordinated Universal Time (UTC)](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) year from Date or timestamp values.
+
+```javascript
+dl.$utcYear('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 2015
+```
+
+<a name="dl_$month" href="Utilities#dl_$month">#</a>
+dl.<b>$month</b>(<i>field</i>)
+
+Create an accessor that extracts the month from Date or timestamp values.
+
+```javascript
+dl.$month('d')({d: new Date(2015, 4, 14, 7, 37)}); // 4 (May)
+```
+
+<a name="dl_$utcMonth" href="Utilities#dl_$utcMonth">#</a>
+dl.<b>$utcMonth</b>(<i>field</i>)
+
+Create an accessor that extracts the [Coordinated Universal Time (UTC)](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) month from Date or timestamp values.
+
+```javascript
+dl.$utcMonth('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 4 (May)
+```
+
+<a name="dl_$date" href="Utilities#dl_$date">#</a>
+dl.<b>$date</b>(<i>field</i>)
+
+Create an accessor that extracts the date (day of the month) from Date or timestamp values.
+
+```javascript
+dl.$date('d')({d: new Date(2015, 4, 14, 7, 37)}); // 14
+```
+
+<a name="dl_$utcDate" href="Utilities#dl_$utcDate">#</a>
+dl.<b>$utcDate</b>(<i>field</i>)
+
+Create an accessor that extracts the [Coordinated Universal Time (UTC)](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) date (day of the month) from Date or timestamp values.
+
+```javascript
+dl.$utcDate('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 14
+```
+
+<a name="dl_$day" href="Utilities#dl_$day">#</a>
+dl.<b>$day</b>(<i>field</i>)
+
+Create an accessor that extracts the day of the week from Date or timestamp values.
+
+```javascript
+dl.$day('d')({d: new Date(2015, 4, 14, 7, 37)}); // 4 (Thursday)
+```
+
+<a name="dl_$utcDay" href="Utilities#dl_$utcDay">#</a>
+dl.<b>$utcDay</b>(<i>field</i>)
+
+Create an accessor that extracts the [Coordinated Universal Time (UTC)](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) day of the week from Date or timestamp values.
+
+```javascript
+dl.$utcDay('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 4 (Thursday)
+```
+
+<a name="dl_$hour" href="Utilities#dl_$hour">#</a>
+dl.<b>$hour</b>(<i>field</i>)
+
+Create an accessor that extracts the hour from Date or timestamp values.
+
+```javascript
+dl.$hour('d')({d: new Date(2015, 4, 14, 7, 37)}); // 7
+```
+
+<a name="dl_$utcHour" href="Utilities#dl_$utcHour">#</a>
+dl.<b>$utcHour</b>(<i>field</i>)
+
+Create an accessor that extracts the [Coordinated Universal Time (UTC)](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) hour from Date or timestamp values.
+
+```javascript
+dl.$utcHour('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 7
+```
+
+<a name="dl_$minute" href="Utilities#dl_$minute">#</a>
+dl.<b>$minute</b>(<i>field</i>)
+
+Create an accessor that extracts the minutes from Date or timestamp values.
+
+```javascript
+dl.$minute('d')({d: new Date(2015, 4, 14, 7, 37)}); // 37
+```
+
+<a name="dl_$utcMinute" href="Utilities#dl_$utcMinute">#</a>
+dl.<b>$utcMinute</b>(<i>field</i>)
+
+Create an accessor that extracts the [Coordinated Universal Time (UTC)](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) minutes from Date or timestamp values.
+
+```javascript
+dl.$utcMinute('d')({d: Date.UTC(2015, 4, 14, 7, 37)}); // 37
+```
+
+<a name="dl_$second" href="Utilities#dl_$second">#</a>
+dl.<b>$second</b>(<i>field</i>)
+
+Create an accessor that extracts the seconds from Date or timestamp values.
+
+```javascript
+dl.$second('d')({d: new Date(2015, 4, 14, 7, 37, 29)}); // 29
+```
+
+<a name="dl_$utcSecond" href="Utilities#dl_$utcSecond">#</a>
+dl.<b>$utcSecond</b>(<i>field</i>)
+
+Create an accessor that extracts the [Coordinated Universal Time (UTC)](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) seconds from Date or timestamp values.
+
+```javascript
+dl.$utcSecond('d')({d: Date.UTC(2015, 4, 14, 7, 37, 29)}); // 29
 ```
 
 <a name="Sorting"></a>
