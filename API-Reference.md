@@ -139,13 +139,19 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [dl.mutator](Utilities#dl_mutator) - Parse a string property descriptor to a mutator (setter) function.
 * [dl.$valid](Utilities#dl_$valid) - Create an accessor that indicates if an extracted value is valid.
 * [dl.$length](Utilities#dl_$length) - Create an accessor that extracts the length of String or Array values.
-* [dl.$year](Utilities#dl_$year) - Create an accessor that extracts the year from Date values.
-* [dl.$month](Utilities#dl_$month) - Create an accessor that extracts the month from Date values.
-* [dl.$date](Utilities#dl_$date) - Create an accessor that extracts the day of the month from Date values.
-* [dl.$day](Utilities#dl_$day) - Create an accessor that extracts the day of the week from Date values.
-* [dl.$hour](Utilities#dl_$hour) - Create an accessor that extracts the hour from Date values.
-* [dl.$minute](Utilities#dl_$minute) - Create an accessor that extracts the minute from Date values.
 * [dl.$in](Utilities#dl_$in) - Create an accessor that tests if an extracted value is contained in a set.
+* [dl.$year](Utilities#dl_$year) - Create an accessor that extracts the year from Date values.
+* [dl.$utcYear](Utilities#dl_$utcYear) - Create an accessor that extracts the UTC year from Date values.
+* [dl.$month](Utilities#dl_$month) - Create an accessor that extracts the month from Date values.
+* [dl.$utcMonth](Utilities#dl_$utcMonth) - Create an accessor that extracts the UTC month from Date values.
+* [dl.$date](Utilities#dl_$date) - Create an accessor that extracts the day of the month from Date values.
+* [dl.$utcDate](Utilities#dl_$utcDate) - Create an accessor that extracts the UTC day of the month from Date values.
+* [dl.$day](Utilities#dl_$day) - Create an accessor that extracts the day of the week from Date values.
+* [dl.$utcDay](Utilities#dl_$utcDay) - Create an accessor that extracts the UTC day of the week from Date values.
+* [dl.$hour](Utilities#dl_$hour) - Create an accessor that extracts the hour from Date values.
+* [dl.$utcHour](Utilities#dl_$utcHour) - Create an accessor that extracts the UTC hour from Date values.
+* [dl.$minute](Utilities#dl_$minute) - Create an accessor that extracts the minute from Date values.
+* [dl.$utcMinute](Utilities#dl_$utcMinute) - Create an accessor that extracts the UTC minute from Date values.
 
 ### [Sorting](Utilities#Sorting)
 * [dl.comparator](Utilities#dl_comparator) - Generate a comparison function based on provided fields.
