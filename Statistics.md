@@ -234,7 +234,8 @@ Determine bins over common date/time units, appropriate for both Date objects or
 
 Options in addition to those supported by [dl.bin](#dl_bin) are:
 - _minbins_: The minimum number of allowable bins (default 4).
-- _unit_: A string value indicating an explicit date/time unit to use for binning. If specified, no automatic search for an appropriate time unit will be performed. Valid values are the chronological units `'year'`, `'month'`, `'day'`, `'hour'`, `'minute'`, or `'second'` and the periodic units `'monthOfYear'`, `'dayOfMonth'`, `'dayOfWeek'`, `'hourOfDay'` or `'minuteOfHour'`.
+- _utc_: A boolean indicating if time binning should be performed on [Coordinated Universal Time (UTC)](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) Date values. The default value is `false`, in which case the local timezone is used instead.
+- _unit_: A string value indicating an explicit date/time unit to use for binning. If specified, no automatic search for an appropriate time unit will be performed. Valid values are the chronological units `'year'`, `'month'`, `'day'`, `'hour'`, `'minute'`, or `'second'` and the pluralized periodic units `'months'` (month of year), `'dates'` (day of month), `'weekdays'`, `'hours'` (hour of day), `'minutes'` (minute of hour), or `'seconds'` (second of minute).
 
 ```javascript
 var b = dl.bins.date({
