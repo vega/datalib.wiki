@@ -355,11 +355,6 @@ dl.<b>keystr</b>(<i>values</i>)
 
 Map the _values_ array to a string to use as a hash key.
 
-<a name="dl_startsWith" href="Utilities#dl_startsWith">#</a>
-dl.<b>startsWith</b>(<i>string</i>, <i>prefix</i>)
-
-Checks if _string_ starts with the given _prefix_.
-
 <a name="dl_pad" href="Utilities#dl_pad">#</a>
 dl.<b>pad</b>(<i>string</i>, <i>length</i>[, <i>position</i>, <i>padchar</i>)
 
