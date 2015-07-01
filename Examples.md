@@ -48,7 +48,6 @@ console.log(dl.print.table(cm, {limit: 20}));
 
 // examine summary profiles for each variable
 console.log(dl.print.summary(cm));
-// notice that the committee count doesn't match the total row count?
 // notice that there are many fewer unique treasurer names than rows?
 // let's investigate!
 
@@ -69,10 +68,6 @@ function duplicates(data, field) {
     filter(dl.$in(field, dups)).  // retain rows with duplicated values
     sort(dl.comparator(field));   // sort ascending by field
 }
-
-// examine all duplicated committee ids
-console.log(dl.print.table(duplicates(cm, 'CMTE_ID')));
-// discover a single duplicate entry for a committee
 
 // examine first 100 duplicated treasurer names
 console.log(dl.print.table(duplicates(cm, 'TRES_NM'), {limit: 100}));
