@@ -44,10 +44,10 @@ var fields = [
 var cm = dl.dsv('cm.txt', {delimiter: '|', header: fields});
 
 // examine first 20 rows of the table
-console.log(dl.print.table(cm, {limit: 20}));
+console.log(dl.format.table(cm, {limit: 20}));
 
 // examine summary profiles for each variable
-console.log(dl.print.summary(cm));
+console.log(dl.format.summary(cm));
 // notice that there are many fewer unique treasurer names than rows?
 // let's investigate!
 
@@ -70,7 +70,7 @@ function duplicates(data, field) {
 }
 
 // examine first 100 duplicated treasurer names
-console.log(dl.print.table(duplicates(cm, 'TRES_NM'), {limit: 100}));
+console.log(dl.format.table(duplicates(cm, 'TRES_NM'), {limit: 100}));
 // discover that many committees have the same treasurer
 // ...including committees with very different addresses
 // perhaps this can provide insight into committee orchestration?
@@ -119,7 +119,7 @@ for (var i=0; i<b.length; ++i) {
 pairs.sort(dl.comparator('+dist'));
 
 // examine top 10 related variables
-console.log(dl.print.table(pairs, {limit: 10}));
+console.log(dl.format.table(pairs, {limit: 10}));
 ```
 
 <a name="multi-table-aggregation"></a>
