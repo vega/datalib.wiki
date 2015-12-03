@@ -162,6 +162,18 @@ dl.cor.<b>dist</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>)
 
 Compute the [distance correlation](http://en.wikipedia.org/wiki/Distance_correlation) of two arrays of numbers. The method accepts either two arrays of numbers (_x_ and _y_), or _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors.
 
+<a name="dl_covariance" href="Statistics#dl_covariance">#</a>
+dl.<b>covariance</b>(<i>x</i>, <i>y</i>) <br/>&nbsp;&nbsp;
+dl.<b>covariance</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>)
+
+Computes the [covariance](https://en.wikipedia.org/wiki/Covariance) between two arrays of numbers. The method accepts either two arrays of numbers (_x_ and _y_), or _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. This method will ignore non-valid values so long as they are paired across input vectors.
+
+<a name="dl_cohensd" href="Statistics#dl_cohensd">#</a>
+dl.<b>cohensd</b>(<i>x</i>, <i>y</i>) <br/>&nbsp;&nbsp;
+dl.<b>cohensd</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>)
+
+Computes the [Cohen's _d_ effect size](https://en.wikipedia.org/wiki/Effect_size#Cohen.27s_d) between two arrays of numbers. Cohen's _d_ is defined as the difference between two means divided by a standard deviation for the data. The method accepts either two arrays of numbers (_x_ and _y_), or _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. This method will ignore non-valid values so long as they are paired across input vectors.
+
 <a name="Entropy"></a>
 ### Entropy Measures
 
