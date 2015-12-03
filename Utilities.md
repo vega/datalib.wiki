@@ -356,7 +356,7 @@ dl.<b>keystr</b>(<i>values</i>)
 Map the _values_ array to a string to use as a hash key.
 
 <a name="dl_pad" href="Utilities#dl_pad">#</a>
-dl.<b>pad</b>(<i>string</i>, <i>length</i>[, <i>position</i>, <i>padchar</i>)
+dl.<b>pad</b>(<i>string</i>, <i>length</i>[, <i>position</i>, <i>padchar</i>])
 
 Pads a _string_ such that it is exactly _length_ characters long. If the length of the input _string_ already matches of exceeds _length_ then it is returned as-is. The optional _position_ argument indicates to what side(s) of the string the padding should be applied. The accepted options are `'left'`, `'right'` or `'center'`; the default is `'right'`. The optional _padchar_ argument (a string of length 1) indicates which character should be used to pad the text. By default the string is padded with whitespace.
 
