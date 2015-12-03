@@ -378,32 +378,6 @@ dl.truncate('123456789', 5, 'left');    // '…6789'
 dl.truncate('123456789', 5, 'center');  // '12…89'
 ```
 
-<a name="dl_template" href="Utilities#dl_template">#</a>
-dl.<b>template</b>(<i>text</i>)
-
-Generates and returns a string template function for data objects. The input argument _text_ provides a string template. Within the template, variables may be included as `{{foo}}`, which is later replaced with the `foo` property of an input data object.
-
-In addition, template variables support a number of filters for text transformation. Filters are specified within a template variable using a pipe-delimited syntax (`{{property | filter1 | filter2 }}`). Some filters may take one or more arguments (`{{property | filter:arg1,arg2 }}`). The available filters are:
-- _length_ - return the length of a string.
-- _lower_ - maps a string to lowercase (calls `String.toLowerCase()`).
-- _upper_ - maps a string to uppercase (calls `String.toUpperCase()`).
-- _lower-locale_ - maps a string to lowercase (calls `String.toLocaleLowerCase()`).
-- _upper-locale_ - maps a string to uppercase (calls `String.toLocaleUpperCase()`).
-- _trim_ - remove whitespace at the beginning and end of a string (calls `String.trim()`).
-- _left:n_ - returns the _n_ left-most characters of a string.
-- _right:n_ - returns the _n_ right-most characters of a string.
-- _mid:n_ - returns the _n_ central characters of a string.
-- _slice:a,b_ - returns a substring according to `String.slice(a, b)`.
-- _pad:n,pos_ - pads the string with whitespace using [dl.pad](#dl_pad) using the provided length (_n_) and optional position argument (_pos_).
-- _truncate:n,pos_ - truncates the string using [dl.truncate](#dl_truncate) with the provided length (_n_) and an optional position argument (_pos_).
-- _number:fmt_ - formats the string as a number using the provided format (_fmt_) string. The filter uses [D3's formatting utilities](https://github.com/mbostock/d3/wiki/Formatting) and accepts a valid D3 number format pattern.
-- _time:fmt_ - formats the string as a date/time using the provided format (_fmt_) string. The filter uses [D3's time formatting utilities](https://github.com/mbostock/d3/wiki/Time-Formatting) and accepts a valid D3 time format pattern.
-
-```javascript
-var t = dl.template("Hi {{name}}, the day is {{stamp|time:'%A'}}.");
-t({name: "Avery", stamp: new Date(2015, 4, 1)}); // Hi Avery, the day is Friday.
-```
-
 <a name="Misc"></a>
 ### Miscellaneous
 
