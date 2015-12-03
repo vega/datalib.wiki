@@ -136,43 +136,43 @@ Construct a mean-centered distance matrix for an array of numbers. The argument 
 dl.<b>dot</b>(<i>x</i>, <i>y</i>) <br/>&nbsp;&nbsp;
 dl.<b>dot</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>)
 
-Compute the vector [dot product](http://en.wikipedia.org/wiki/Dot_product) of two arrays of numbers. The method accepts either two arrays of numbers (_x_ and _y_), or _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors.
+Compute the vector [dot product](http://en.wikipedia.org/wiki/Dot_product) of two arrays of numbers. The method accepts either two arrays of numbers (_x_ and _y_), or a _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors.
 
 <a name="dl_dist" href="Statistics#dl_dist">#</a>
 dl.<b>dist</b>(<i>x</i>, <i>y</i>[, <i>exp</i>]) <br/>&nbsp;&nbsp;
 dl.<b>dist</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>[, <i>exp</i>])
 
-Compute the vector distance between two arrays of numbers. The method accepts either two arrays of numbers (_x_ and _y_), or _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. The optional _exp_ argument provides an exponent for the distance calculation. The default is 2, corresponding to normal [Euclidean distance](http://en.wikipedia.org/wiki/Euclidean_distance).
+Compute the vector distance between two arrays of numbers. The method accepts either two arrays of numbers (_x_ and _y_), or a _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. The optional _exp_ argument provides an exponent for the distance calculation. The default is 2, corresponding to normal [Euclidean distance](http://en.wikipedia.org/wiki/Euclidean_distance).
 
 <a name="dl_cor" href="Statistics#dl_cor">#</a>
 dl.<b>cor</b>(<i>x</i>, <i>y</i>) <br/>&nbsp;&nbsp;
 dl.<b>cor</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>)
 
-Compute the [Pearson sample product-moment correlation](http://en.wikipedia.org/wiki/Pearson_product-moment_correlation_coefficient) of two arrays of numbers. The method accepts either two arrays of numbers (_x_ and _y_), or _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors.
+Compute the [Pearson sample product-moment correlation](http://en.wikipedia.org/wiki/Pearson_product-moment_correlation_coefficient) of two arrays of numbers. The method accepts either two arrays of numbers (_x_ and _y_), or a _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors.
 
 <a name="dl_cor_rank" href="Statistics#dl_cor_rank">#</a>
 dl.cor.<b>rank</b>(<i>x</i>, <i>y</i>) <br/>&nbsp;&nbsp;
 dl.cor.<b>rank</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>)
 
-Compute the [Spearman rank correlation](http://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient) of two arrays of values. The method accepts either two arrays of numbers (_x_ and _y_), or _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. Ranks are computed using [dl.rank](#dl_rank).
+Compute the [Spearman rank correlation](http://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient) of two arrays of values. The method accepts either two arrays of numbers (_x_ and _y_), or a _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. Ranks are computed using [dl.rank](#dl_rank).
 
 <a name="dl_cor_dist" href="Statistics#dl_cor_dist">#</a>
 dl.cor.<b>dist</b>(<i>x</i>, <i>y</i>) <br/>&nbsp;&nbsp;
 dl.cor.<b>dist</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>)
 
-Compute the [distance correlation](http://en.wikipedia.org/wiki/Distance_correlation) of two arrays of numbers. The method accepts either two arrays of numbers (_x_ and _y_), or _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors.
+Compute the [distance correlation](http://en.wikipedia.org/wiki/Distance_correlation) of two arrays of numbers. The method accepts either two arrays of numbers (_x_ and _y_), or a _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors.
 
 <a name="dl_covariance" href="Statistics#dl_covariance">#</a>
 dl.<b>covariance</b>(<i>x</i>, <i>y</i>) <br/>&nbsp;&nbsp;
 dl.<b>covariance</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>)
 
-Computes the [covariance](https://en.wikipedia.org/wiki/Covariance) between two arrays of numbers. The method accepts either two arrays of numbers (_x_ and _y_), or _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. This method will ignore non-valid values so long as they are paired across input vectors.
+Computes the [covariance](https://en.wikipedia.org/wiki/Covariance) between two arrays of numbers. The method accepts either two arrays of numbers (_x_ and _y_), or a _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. This method will ignore non-valid values so long as they are paired across input vectors.
 
 <a name="dl_cohensd" href="Statistics#dl_cohensd">#</a>
 dl.<b>cohensd</b>(<i>x</i>, <i>y</i>) <br/>&nbsp;&nbsp;
 dl.<b>cohensd</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>)
 
-Computes the [Cohen's _d_ effect size](https://en.wikipedia.org/wiki/Effect_size#Cohen.27s_d) between two arrays of numbers. Cohen's _d_ is defined as the difference between two means divided by a standard deviation for the data. The method accepts either two arrays of numbers (_x_ and _y_), or _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. This method will ignore non-valid values so long as they are paired across input vectors.
+Computes the [Cohen's _d_ effect size](https://en.wikipedia.org/wiki/Effect_size#Cohen.27s_d) between two arrays of numbers. Cohen's _d_ is defined as the difference between two means divided by a standard deviation for the data. The method accepts either two arrays of numbers (_x_ and _y_), or a _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. This method will ignore non-valid values so long as they are paired across input vectors.
 
 <a name="Entropy"></a>
 ### Entropy Measures
