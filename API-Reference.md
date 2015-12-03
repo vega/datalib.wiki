@@ -83,8 +83,8 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [dl.cor.dist](Statistics#dl_cor_dist) - Compute the distance correlation of two arrays of numbers.
 * [dl.dist](Statistics#dl_dist) - Compute the vector distance between two arrays of numbers.
 * [dl.dist.mat](Statistics#dl_dist_mat) - Construct a mean-centered distance matrix for an array of numbers.
-* [dl.covariance](Statistics#dl_rank) - Compute the covariance between two arrays of numbers.
-* [dl.cohensd](Statistics#dl_rank) - Compute Cohen's d effect size between two arrays of numbers.
+* [dl.covariance](Statistics#dl_covariance) - Compute the covariance between two arrays of numbers.
+* [dl.cohensd](Statistics#dl_cohensd) - Compute Cohen's d effect size between two arrays of numbers.
 
 ### [Modeling](Statistics#Modeling)
 * [dl.linearRegression](Statistics#dl_linearRegression) - Fit a univariate linear regression model.
