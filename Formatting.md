@@ -23,9 +23,9 @@ In addition, template variables support a number of filters for text transformat
 - _slice:a,b_ - returns a substring according to `String.slice(a, b)`.
 - _pad:n,pos_ - pads the string with whitespace using [dl.pad](#dl_pad) using the provided length (_n_) and optional position argument (_pos_).
 - _truncate:n,pos_ - truncates the string using [dl.truncate](#dl_truncate) with the provided length (_n_) and an optional position argument (_pos_).
-- _number:fmt_ - formats the string as a number using the provided format (_fmt_) string. The filter uses [d3-format's formatting utilities](https://github.com/d3/d3-format/) and accepts a valid D3 number format pattern.
-- _time:fmt_ - formats the string as a local datetime using the provided format (_fmt_) string. The filter uses [d3-time-format's time formatting utilities](https://github.com/d3/d3-time-format/) and accepts a valid D3 time format pattern.
-- _time-utc:fmt_ - formats the string as a [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) datetime using the provided format (_fmt_) string. The filter uses [d3-time-format's time formatting utilities](https://github.com/mbostock/d3/wiki/Time-Formatting) and accepts a valid D3 time format pattern.
+- _number:fmt_ - formats the string as a number using the provided format (_fmt_) string. The filter uses [d3-format's formatting utilities](https://github.com/d3/d3-format/) and accepts a valid D3 number format pattern. Note that the format string must be quoted (e.g., `',.2f'`).
+- _time:fmt_ - formats the string as a local datetime using the provided format (_fmt_) string. The filter uses [d3-time-format's time formatting utilities](https://github.com/d3/d3-time-format/) and accepts a valid D3 time format pattern. Note that the format string must be quoted (e.g., `'%A'`).
+- _time-utc:fmt_ - formats the string as a [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) datetime using the provided format (_fmt_) string. The filter uses [d3-time-format's time formatting utilities](https://github.com/mbostock/d3/wiki/Time-Formatting) and accepts a valid D3 time format pattern. Note that the format string must be quoted (e.g., `'%A'`).
 - _month_ - formats an integer month value as a month name (O -> 'January', ..., 11 -> 'December').
 - _month-abbrev_ - formats an integer month value as an abbreviated month name (O -> 'Jan', ..., 11 -> 'Dec').
 - _day_ - formats an integer day of week value as day name (O -> 'Sunday', ..., 6 -> 'Saturday').
