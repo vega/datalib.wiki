@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ **Generators**
 
-## Data Generators
+## Data Generators and Distributions
 
 <a name="dl_zeros" href="Generators#dl_zeros">#</a>
 dl.<b>zeros</b>(<i>length</i>)
@@ -29,14 +29,21 @@ Generates an array containing an arithmetic progression, similar to the Python b
 <a name="dl_random_uniform" href="Generators#dl_random_uniform">#</a>
 dl.random.<b>uniform</b>([<i>min</i>, <i>max</i>])
 
-Generate samples from a uniform distribution. The _min_ and _max_ arguments determine the range over which to sample, specifically [_min_, _max_). If one argument is provided, it is treated as _max_, and _min_ defaults to zero. If no arguments are provided, the range [0, 1) is used.
+Models a random variable with a uniform distribution. The _min_ and _max_ arguments determine the range of the distribution, specifically [_min_, _max_). If one argument is provided, it is treated as _max_, and _min_ defaults to zero. If no arguments are provided, the range [0, 1) is used.
 
-The return value is a zero-argument function that returns random numbers. In addition, the returned function has an additional property `samples`, which is a function that accepts a single _length_ argument and returns an array of random numbers.
+The return value is a zero-argument function that returns random numbers. In addition, the returned function has a number of functions available as bound properties:
+
+- uniform.<b>samples</b>(<i>length</i>) - accepts a single _length_ argument and returns an array of random numbers.
+- uniform.<b>pdf</b>(<i>value</i>) - evaluates the [probability density function (pdf)](https://en.wikipedia.org/wiki/Probability_density_function) at the given _value_.
+- uniform.<b>cdf</b>(<i>value</i>) - evaluates the [cumulative distribution function (cdf)](https://en.wikipedia.org/wiki/Cumulative_distribution_function) at the given _value_.
+- uniform.<b>icdf</b>(<i>probability</i>) - evaluates the [inverse cumulative distribution function (icdf)](https://en.wikipedia.org/wiki/Quantile_function) at the given _probability_ value. The input should be between 0 and 1.
 
 ```javascript
 var r = dl.random.uniform(1, 10);
 r(); // returns a uniform sample between 1 (inclusive) and 10 (exclusive)
 r.samples(100); // returns an array of 100 uniformly-distributed random numbers
+r.icdf(0.5); // returns 5.5, the median of the distribution
+r.cdf(5.5); // returns 0.5, indicating 5.5 is the median of the distribution
 ```
 
 <a name="dl_random_integer" href="Generators#dl_random_integer">#</a>
@@ -44,12 +51,19 @@ dl.random.<b>integer</b>([<i>min</i>, ]<i>max</i>)
 
 Generate samples from a discrete uniform distribution over integers. The _min_ and _max_ arguments determine the range over which to sample, specifically [_min_, _max_). If one argument is provided, it is treated as _max_, and _min_ defaults to zero. At least one argument must be provided.
 
-The return value is a zero-argument function that returns random integers. In addition, the returned function has an additional property `samples`, which is a function that accepts a single _length_ argument and returns an array of random integers.
+The return value is a zero-argument function that returns random integers. In addition, the returned function has a number of functions available as bound properties:
+
+- integer.<b>samples</b>(<i>length</i>) - accepts a single _length_ argument and returns an array of random integers.
+- integer.<b>pdf</b>(<i>value</i>) - evaluates the [probability density function (pdf)](https://en.wikipedia.org/wiki/Probability_density_function) at the given _value_.
+- integer.<b>cdf</b>(<i>value</i>) - evaluates the [cumulative distribution function (cdf)](https://en.wikipedia.org/wiki/Cumulative_distribution_function) at the given _value_.
+- integer.<b>icdf</b>(<i>probability</i>) - evaluates the [inverse cumulative distribution function (icdf)](https://en.wikipedia.org/wiki/Quantile_function) at the given _probability_ value. The input should be between 0 and 1.
 
 ```javascript
 var r = dl.random.integer(1, 5);
 r(); // returns a random integer between 1 (inclusive) and 5 (exclusive)
 r.samples(100); // returns an array of 100 uniformly-distributed random integers
+r.icdf(0.5); // returns 2, the median of the distribution
+r.cdf(2); // returns 0.5, indicating 2 is the median of the distribution
 ```
 
 <a name="dl_random_normal" href="Generators#dl_random_normal">#</a>
@@ -57,10 +71,17 @@ dl.random.<b>normal</b>([<i>mean</i>, <i>stdev</i>])
 
 Generate samples from a normal (Gaussian) distribution. The _mean_ and _stdev_ arguments specify the mean and standard deviation of the distribution. If one argument is provided, it is treated as _mean_, and _stdev_ defaults to one. If no arguments are provided, a mean of zero and a standard deviation of one are used.
 
-The return value is a zero-argument function that returns random numbers. In addition, the returned function has an additional property `samples`, which is a function that accepts a single _length_ argument and returns an array of random numbers.
+The return value is a zero-argument function that returns random numbers. In addition, the returned function has a number of functions available as bound properties:
+
+- normal.<b>samples</b>(<i>length</i>) - accepts a single _length_ argument and returns an array of random numbers.
+- normal.<b>pdf</b>(<i>value</i>) - evaluates the [probability density function (pdf)](https://en.wikipedia.org/wiki/Probability_density_function) at the given _value_.
+- normal.<b>cdf</b>(<i>value</i>) - evaluates the [cumulative distribution function (cdf)](https://en.wikipedia.org/wiki/Cumulative_distribution_function) at the given _value_.
+- normal.<b>icdf</b>(<i>probability</i>) - evaluates the [inverse cumulative distribution function (icdf)](https://en.wikipedia.org/wiki/Quantile_function) at the given _probability_ value. The input should be between 0 and 1.
 
 ```javascript
 var r = dl.random.normal(0, 5);
 r(); // returns a sample from normal distribution with mean 0 and stdev 5
 r.samples(100); // returns an array of 100 normally-distributed random numbers
+r.icdf(0.5); // returns 0, the median of the distribution
+r.cdf(0); // returns 0.5, indicating 0 is the median of the distribution
 ```
