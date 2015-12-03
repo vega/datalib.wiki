@@ -31,7 +31,7 @@ var dl = require('datalib');
 var data = dl.csv('http://vega.github.io/datalib/data/stocks.csv');
 
 // Show summary statistics for each column of the data table.
-console.log(dl.print.summary(data));
+console.log(dl.format.summary(data));
 
 // Compute mean and standard deviation by ticker symbol.
 var rollup = dl.groupby('symbol')
@@ -52,7 +52,3 @@ var year_date = dl.$year('date');       // returns year from date field
 var counts = dl.groupby(year_date, bin_price).count().execute(data);
 console.log(dl.mutual.dist(counts, 'bin_price', 'year_date', 'count'));
 ```
-
-## Dependencies
-
-When used in the browser, datalib has one (weak) dependency to note. The [TopoJSON library](https://github.com/mbostock/topojson) is expected to reside in the global scope if [dl.topojson](https://github.com/uwdata/datalib/wiki/Import#dl_topojson) is used to parse TopoJSON data. Otherwise, errors will result.
