@@ -5,7 +5,7 @@
 Below is the list of all top-level datalib functions and properties, grouped by category.
 
 * [Data Import](#data-import)
-* [Data Generators](#data-generators)
+* [Data Generators and Distributions](#data-generators-and-distributions)
 * [Statistics](#statistics)
   * [Summary Statistics](#summary-statistics)
   * [Distance and Correlation Measures](#distance-and-correlation-measures)
@@ -20,7 +20,11 @@ Below is the list of all top-level datalib functions and properties, grouped by 
   * [Sorting](#sorting)
   * [Strings](#strings)
   * [Miscellaneous](#miscellaneous)
-* [Printing](#printing)
+* [String Formatting](#string-formatting)
+  * [Templates](#templates)
+  * [Format Values](#format-values)
+  * [Auto-Format Values](#auto-format-values)
+  * [Format Tables](#format-tables)
 
 ## [Data Import](Import)
 
@@ -39,13 +43,13 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [dl.topojson](Import#dl_topojson) - Load and parse TopoJSON data.
 * [dl.treejson](Import#dl_treejson) - Load and parse JSON-format hierarchy data.
 
-## [Data Generators](Generators)
+## [Data Generators and Distributions](Generators)
 * [dl.zeros](Generators#dl_zeros) - Generate an array of zeros.
 * [dl.repeat](Generators#dl_repeat) - Generate an array of a repeated value.
 * [dl.range](Generators#dl_range) - Generate a range of numeric values.
-* [dl.random.uniform](Generators#dl_random_uniform) - Sample numbers from a uniform distribution.
-* [dl.random.integer](Generators#dl_random_integer) - Sample integers from a uniform distribution.
-* [dl.random.normal](Generators#dl_random_normal) - Sample numbers from a normal distribution.
+* [dl.random.uniform](Generators#dl_random_uniform) - Model uniformly distributed numbers.
+* [dl.random.integer](Generators#dl_random_integer) - Model uniformly distributed integers.
+* [dl.random.normal](Generators#dl_random_normal) - Model normally (gaussian) distributed numbers.
 
 ## [Statistics](Statistics)
 
@@ -163,7 +167,6 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [dl.keystr](Utilities#dl_keystr) - Map an array of values to a string to use as a hash key.
 * [dl.pad](Utilities#dl_pad) - Pads a string to a specified length.
 * [dl.truncate](Utilities#dl_truncate) - Truncate a string value to limit its length.
-* [dl.template](Utilities#dl_template) - Generate a string template function for data objects.
 
 ### [Miscellaneous](Utilities#Misc)
 * [dl.identity](Utilities#dl_identity) - Identity function that simply returns an input value.
@@ -171,6 +174,28 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [dl.true](Utilities#dl_true) - Function that simply returns true.
 * [dl.false](Utilities#dl_false) - Function that simply returns false.
 
-## [Printing](Printing)
-* [dl.print.table](Printing#dl_print_table) - Create a formatted print string for table data.
-* [dl.print.summary](Printing#dl_print_summary) - Create a formatted print string for table summary data.
+## [String Formatting](Formatting)
+
+### [Templates](Formatting#Templates)
+* [dl.template](Formatting#dl_template) - Generate a string template function for data objects.
+
+### [Format Values](Formatting#Format_Values)
+* [dl.format.number](Formatting#dl_format_number) - Format numerical values.
+* [dl.format.numberPrefix](Formatting#dl_format_numberPrefix) - Format numerical values according to an [SI prefix](https://en.wikipedia.org/wiki/Metric_prefix#List_of_SI_prefixes).
+* [dl.format.time](Formatting#dl_format_time) - Format datetime values in the local timezone.
+* [dl.format.utc](Formatting#dl_format_utc) - Format datetime values in [Coordinated Universal Time (UTC)](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).
+
+### [Auto-Format Values](Formatting#Auto-Format_Values)
+* [dl.format.auto.number](Formatting#dl_format_auto_number) - Automatically format numerical values.
+* [dl.format.auto.linear](Formatting#dl_format_auto_linear) - Automatically format a linear range of numbers.
+* [dl.format.auto.time](Formatting#dl_format_auto_time) - Automatically format local datetime values.
+* [dl.format.auto.utc](Formatting#dl_format_auto_utc) - Automatically format [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) datetime values.
+
+### [Format Tables](Formatting#Format_Tables)
+* [dl.print.table](Formatting#dl_print_table) - Create a formatted print string for table data.
+* [dl.print.summary](Formatting#dl_print_summary) - Create a formatted print string for table summary data.
+
+### [Locales](Formatting#Locales)
+* [dl.format.locale](Formatting#dl_format_locale) - Set the locale for number and date formatting.
+* [dl.format.numberLocale](Formatting#dl_format_numberLocale) - Set the locale for number formatting.
+* [dl.format.timeLocale](Formatting#dl_format_timeLocale) - Set the locale for datetime formatting.
