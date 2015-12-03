@@ -25,6 +25,7 @@ Below is the list of all top-level datalib functions and properties, grouped by 
   * [Format Values](#format-values)
   * [Auto-Format Values](#auto-format-values)
   * [Format Tables](#format-tables)
+  * [Locales](#locales)
 
 ## [Data Import](Import)
 
@@ -192,8 +193,8 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [dl.format.auto.utc](Formatting#dl_format_auto_utc) - Automatically format [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) datetime values.
 
 ### [Format Tables](Formatting#Format_Tables)
-* [dl.print.table](Formatting#dl_print_table) - Create a formatted print string for table data.
-* [dl.print.summary](Formatting#dl_print_summary) - Create a formatted print string for table summary data.
+* [dl.format.table](Formatting#dl_print_table) - Create a formatted print string for table data.
+* [dl.format.summary](Formatting#dl_print_summary) - Create a formatted print string for table summary data.
 
 ### [Locales](Formatting#Locales)
 * [dl.format.locale](Formatting#dl_format_locale) - Set the locale for number and date formatting.
