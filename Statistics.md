@@ -177,6 +177,8 @@ Computes the [Cohen's _d_ effect size](https://en.wikipedia.org/wiki/Effect_size
 <a name="Modeling"></a>
 ### Modeling
 
+Datalib provides basic methods for linear regression as well as confidence intervals and significance tests for normally-distributed data. For utilities for probability distributions, see the [Data Generators and Distributions](Generators) documentation.
+
 <a name="dl_linearRegression" href="Statistics#dl_linearRegression">#</a>
 dl.<b>linearRegression</b>(<i>x</i>, <i>y</i>) <br/>&nbsp;&nbsp;
 dl.<b>linearRegression</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>)
