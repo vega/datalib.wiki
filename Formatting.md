@@ -49,7 +49,7 @@ Format numerical values. Returns a new format function for the given string _spe
 <a name="dl_format_numberPrefix" href="Formatting#dl_format_numberPrefix">#</a>
 dl.format.<b>numberPrefix</b>(<i>specifier</i>, <i>value</i>)
 
-Format numerical values according to an [SI prefix](https://en.wikipedia.org/wiki/Metric_prefix#List_of_SI_prefixes). Similar to dl.format, except the returned function will convert values to the units of the appropriate SI prefix for the specified numeric reference _value_ before formatting in fixed point notation. For more details, see the documentation for d3-format's [locale.formatPrefix](https://github.com/d3/d3-format#locale_formatPrefix) method.
+Format numerical values according to an [SI prefix](https://en.wikipedia.org/wiki/Metric_prefix#List_of_SI_prefixes). Similar to [dl.format.number](Formatting#dl_format_number), except the returned function will convert values to the units of the appropriate SI prefix for the specified numeric reference _value_ before formatting in fixed point notation. For more details, see the documentation for d3-format's [locale.formatPrefix](https://github.com/d3/d3-format#locale_formatPrefix) method.
 
 <a name="dl_format_time" href="Formatting#dl_format_time">#</a>
 dl.format.<b>time</b>(<i>format</i>)
@@ -67,7 +67,7 @@ Format datetime values in [Coordinated Universal Time (UTC)](https://en.wikipedi
 <a name="dl_format_auto_number" href="Formatting#dl_format_auto_number">#</a>
 dl.format.auto.<b>number</b>([<i>specifier</i>])
 
-Automatically format numerical values. Returns a formatting function that automatically determines the precision of the printed numbers by removing trailing zeros. An optional d3-format _specifier_ string can be used to refine the formatting type and style. By default, decimal formatting with thousands grouping (format string `','`) is used.
+Automatically format numerical values. Returns a formatting function that automatically determines the precision of the printed numbers by removing trailing zeros. An optional [d3-format](https://github.com/d3/d3-format#locale_format) _specifier_ string can be used to refine the formatting type and style. By default, decimal formatting with thousands grouping (format string `','`) is used.
 
 ```javascript
 var f1 = dl.format.auto.number();
@@ -101,7 +101,7 @@ f(new Date(2000, 1, 2) -> 'Wed 02'
 <a name="dl_format_auto_utc" href="Formatting#dl_format_auto_utc">#</a>
 dl.format.auto.<b>utc</b>()
 
-Automatically format [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) datetime values. This method is identical to **dl.format.auto.time**, except that it uses UTC time values.
+Automatically format [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) datetime values. This method is identical to [dl.format.auto.time](Formatting#dl_auto_format_time), except that it uses UTC time values.
 
 <a name="Format_Tables"></a>
 ### Format Tables
