@@ -65,24 +65,43 @@ Format datetime values in [Coordinated Universal Time (UTC)](https://en.wikipedi
 ### Auto-Format Values
 
 <a name="dl_format_auto_number" href="Formatting#dl_format_auto_number">#</a>
-dl.format.auto.<b>number</b>([<i>format</i>])
+dl.format.auto.<b>number</b>([<i>specifier</i>])
 
-Automatically format numerical values.
+Automatically format numerical values. Returns a formatting function that automatically determines the precision of the printed numbers by removing trailing zeros. An optional d3-format _specifier_ string can be used to refine the formatting type and style. By default, decimal formatting with thousands grouping (format string `','`) is used.
+
+```javascript
+var f1 = dl.format.auto.number();
+f1(100) // -> '100'
+f1(0.1*3) // -> '0.3'
+f1(1.234560e3) // -> '1,234.56'
+
+var f2 = dl.format.auto.number('s'); // use SI units
+f2(100) // -> '100'
+f2(0.1*3) // -> '300m'
+f2(1.23e3) // -> '1.23k'
+```
 
 <a name="dl_format_auto_linear" href="Formatting#dl_format_auto_linear">#</a>
-dl.format.auto.<b>linear</b>(domain, tickCount[, <i>format</i>])
+dl.format.auto.<b>linear</b>(<i>domain</i>, [<i>tickCount</i>, <i>specifier</i>])
 
-Automatically format a linear range of numbers using shared units.
+Automatically format a linear range of numbers using shared units. Returns a formatting function useful for printing numbers in a consistent format along a linear chart axis. The _domain_ argument is an array that should contain the minimum and maximum values of the linear range at the first and last array indices. The optional _tickCount_ argument indicates the desired number of labels (tick marks) along the range (default 10). Finally, the optional _specifier_ argument can be used to refine the formatting type and style.
 
 <a name="dl_format_auto_time" href="Formatting#dl_format_auto_time">#</a>
 dl.format.auto.<b>time</b>()
 
-Automatically format local datetime values.
+Automatically format local datetime values in manner useful for labeling timelines or chart axes. Returns a formatting function that automatically adjusts the format based on the time units. Datetime values falling on a specific time unit boundary (year, month, day, etc) will print the value of the corresponding time unit.
+
+```javascript
+var f = dl.format.auto.time();
+f(new Date(2000, 0, 1) -> '2000'
+f(new Date(2000, 1, 1) -> 'February'
+f(new Date(2000, 1, 2) -> 'Wed 02'
+```
 
 <a name="dl_format_auto_utc" href="Formatting#dl_format_auto_utc">#</a>
 dl.format.auto.<b>utc</b>()
 
-Automatically format [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) datetime values.
+Automatically format [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) datetime values. This method is identical to **dl.format.auto.time**, except that it uses UTC time values.
 
 <a name="Format_Tables"></a>
 ### Format Tables
