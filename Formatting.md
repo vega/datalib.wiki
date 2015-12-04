@@ -39,6 +39,8 @@ t({name: "Avery", stamp: new Date(2015, 4, 1)}); // Hi Avery, the day is Friday.
 <a name="Format_Values"></a>
 ### Format Values
 
+Datalib provides a variety of methods for formatting numerical and datetime values. Under the hood, datalib uses the excellent [d3-format](https://github.com/d3/d3-format) and [d3-time-format](https://github.com/d3/d3-time-format) modules.
+
 <a name="dl_format_number" href="Formatting#dl_format_number">#</a>
 dl.format.<b>number</b>(<i>format</i>)
 
@@ -129,17 +131,24 @@ console.log(dl.format.summary(data));
 <a name="Locales"></a>
 ### Locales
 
+Datalib supports changing the formatting options to match conventions in various parts of the world. The default locale for both number and datetime formatting is American English ('en-US'). The locale methods allow one to change this to other languages and regions.
+
 <a name="dl_format_locale" href="Formatting#dl_locale">#</a>
 dl.format.<b>locale</b>(<i>locale</i>)
 
-Set the locale for number and date formatting.
+Set the locale for number and date formatting. The _locale_ format input is a (case-insensitive) locale string of the form "en-US", "de-DE", "zh-CN", etc. For a list of supported locales, see either the [d3-format](https://github.com/d3/d3-format#locale) or [d3-time-format](https://github.com/d3/d3-time-format#locale) locale documentation.
 
+```javascript
+dl.format.locale('de-DE'); // set to German locale formatting
+dl.format.number('$,.2f')(1200.37); // -> '1.200,37 €'
+dl.format.time('%b %Y')(new Date(2000,9)); // -> 'Okt 2000'
+```
 <a name="dl_format_numberLocale" href="Formatting#dl_numberLocale">#</a>
 dl.format.<b>numberLocale</b>(<i>locale</i>)
 
-Set the locale for number formatting.
+Set the locale for number formatting. The _locale_ format input can either be a (case-insensitive) locale string of the form "en-US", "de-DE", "zh-CN", etc, or a [d3-format locale object](https://github.com/d3/d3-format#locale). For a list of supported locales, see the [d3-format documentation](https://github.com/d3/d3-format#locale).
 
 <a name="dl_format_timeLocale" href="Formatting#dl_timeLocale">#</a>
 dl.format.<b>timeLocale</b>(<i>locale</i>)
 
-Set the locale for datetime formatting.
+Set the locale for datetime formatting. The _locale_ format input can either be a (case-insensitive) locale string of the form "en-US", "de-DE", "zh-CN", etc, or a [d3-time-format locale object](https://github.com/d3/d3-time-format#locale). For a list of supported locales, see the [d3-time-format documentation](https://github.com/d3/d3-time-format#locale).
