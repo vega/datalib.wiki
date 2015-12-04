@@ -42,24 +42,24 @@ t({name: "Avery", stamp: new Date(2015, 4, 1)}); // Hi Avery, the day is Friday.
 Datalib provides a variety of methods for formatting numerical and datetime values. Under the hood, datalib uses the excellent [d3-format](https://github.com/d3/d3-format) and [d3-time-format](https://github.com/d3/d3-time-format) modules.
 
 <a name="dl_format_number" href="Formatting#dl_format_number">#</a>
-dl.format.<b>number</b>(<i>format</i>)
+dl.format.<b>number</b>(<i>specifier</i>)
 
-Format numerical values.
+Format numerical values. Returns a new format function for the given string _specifier_. The returned function takes a number as the only argument, and returns a string representing the formatted number. The general form of a specifier is: `[​[fill]align][sign][symbol][0][width][,][.precision][type]`. For more details, see the documentation for d3-format's [locale.format](https://github.com/d3/d3-format#locale_format) method.
 
 <a name="dl_format_numberPrefix" href="Formatting#dl_format_numberPrefix">#</a>
-dl.format.<b>numberPrefix</b>(<i>format</i>, <i>value</i>)
+dl.format.<b>numberPrefix</b>(<i>specifier</i>, <i>value</i>)
 
-Format numerical values according to an [SI prefix](https://en.wikipedia.org/wiki/Metric_prefix#List_of_SI_prefixes).
+Format numerical values according to an [SI prefix](https://en.wikipedia.org/wiki/Metric_prefix#List_of_SI_prefixes). Similar to dl.format, except the returned function will convert values to the units of the appropriate SI prefix for the specified numeric reference _value_ before formatting in fixed point notation. For more details, see the documentation for d3-format's [locale.formatPrefix](https://github.com/d3/d3-format#locale_formatPrefix) method.
 
 <a name="dl_format_time" href="Formatting#dl_format_time">#</a>
 dl.format.<b>time</b>(<i>format</i>)
 
-Format datetime values in the local timezone.
+Format datetime values in the local timezone. Returns a new datetime [format function](https://github.com/d3/d3-time-format#_format) for the given string specifier. For more details, see the documentation for d3-time-format's [locale.format](https://github.com/d3/d3-time-format#locale_format) method.
 
 <a name="dl_format_utc" href="Formatting#dl_format_utc">#</a>
 dl.format.<b>utc</b>(<i>utc</i>)
 
-Format datetime values in [Coordinated Universal Time (UTC)](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).
+Format datetime values in [Coordinated Universal Time (UTC)](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).  Returns a new datetime [format function](https://github.com/d3/d3-time-format#_format) for the given string specifier. For more details, see the documentation for d3-time-format's [locale.utcFormat](https://github.com/d3/d3-time-format#locale_utcFormat) method.
 
 <a name="Auto_Format_Values"></a>
 ### Auto-Format Values
