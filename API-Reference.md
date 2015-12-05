@@ -49,6 +49,7 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [dl.zeros](Generators#dl_zeros) - Generate an array of zeros.
 * [dl.repeat](Generators#dl_repeat) - Generate an array of a repeated value.
 * [dl.range](Generators#dl_range) - Generate a range of numeric values.
+* [dl.random.bootstrap](Generators#dl_random_bootstrap) - Generate bootstrapped samples.
 * [dl.random.uniform](Generators#dl_random_uniform) - Model uniformly distributed numbers.
 * [dl.random.integer](Generators#dl_random_integer) - Model uniformly distributed integers.
 * [dl.random.normal](Generators#dl_random_normal) - Model normally (gaussian) distributed numbers.
@@ -88,6 +89,7 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 
 ### [Modeling](Statistics#Modeling)
 * [dl.linearRegression](Statistics#dl_linearRegression) - Fit a univariate linear regression model.
+* [dl.bootstrap.ci](Statistics#dl_bootstrap_ci) - Compute confidence intervals by bootstrapping.
 * [dl.z.ci](Statistics#dl_z_ci) - Compute confidence intervals assuming a normal distribution.
 * [dl.z.test](Statistics#dl_z_test) - Perform a z-test of means.
 
