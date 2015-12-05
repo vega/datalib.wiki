@@ -208,6 +208,6 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [dl.format.summary](Formatting#dl_print_summary) - Create a formatted print string for table summary data.
 
 ### [Locales](Formatting#Locales)
-* [dl.format.locale](Formatting#dl_format_locale) - Set the locale for number and date formatting.
+* [dl.format.locale](Formatting#dl_format_locale) - Set the locale for number and datetime formatting.
 * [dl.format.numberLocale](Formatting#dl_format_numberLocale) - Set the locale for number formatting.
 * [dl.format.timeLocale](Formatting#dl_format_timeLocale) - Set the locale for datetime formatting.
