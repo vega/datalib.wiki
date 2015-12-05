@@ -26,6 +26,19 @@ dl.<b>range</b>([<i>start</i>, ]<i>stop</i>[, <i>step</i>])
 
 Generates an array containing an arithmetic progression, similar to the Python built-in [range](http://docs.python.org/library/functions.html#range). This method is often used to iterate over a sequence of numeric or integer values, such as the indexes into an array. Unlike the Python version, the arguments are not required to be integers, though the results are more predictable if they are due to floating point precision. If _step_ is omitted, it defaults to 1. If _start_ is omitted, it defaults to 0. The _stop_ value is not included in the result. The full form returns an array of numbers [_start_, _start_ + _step_, _start_ + 2 \* _step_, …]. If _step_ is positive, the last element is the largest _start_ + _i_ \* _step_ less than _stop_; if _step_ is negative, the last element is the smallest _start_ + _i_ \* _step_ greater than _stop_. If the returned array would contain an infinite number of values, an error is thrown rather than causing an infinite loop.
 
+<a name="dl_random_bootstrap" href="Generators#dl_random_bootstrap">#</a>
+dl.random.<b>bootstrap</b>(<i>domain</i>[, <i>smooth</i>])
+
+Creates a bootstrap sampler, which uniformly pulls samples with replacement from the input _domain_ (an array of values). The optional _smooth_ parameter specifies the standard deviation of normally-distributed random noise to add to each bootstrapped sample (default 0). The return value is a zero-argument function that returns random numbers. In addition, the returned function has a **samples** functions available as a bound property:
+
+- bootstrap.<b>samples</b>(<i>length</i>) - accepts a single _length_ argument and returns an array of samples.
+
+```javascript
+var bs = dl.random.bootstrap([1,2,3]);
+bs(); // samples with replacement from the set {1, 2, 3}
+bs.samples(100); // returns an array of 100 bootstrapped samples
+```
+
 <a name="dl_random_uniform" href="Generators#dl_random_uniform">#</a>
 dl.random.<b>uniform</b>([<i>min</i>, <i>max</i>])
 
