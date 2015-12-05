@@ -29,7 +29,9 @@ Generates an array containing an arithmetic progression, similar to the Python b
 <a name="dl_random_bootstrap" href="Generators#dl_random_bootstrap">#</a>
 dl.random.<b>bootstrap</b>(<i>domain</i>[, <i>smooth</i>])
 
-Creates a bootstrap sampler, which uniformly pulls samples with replacement from the input _domain_ (an array of values). The optional _smooth_ parameter specifies the standard deviation of normally-distributed random noise to add to each bootstrapped sample (default 0). The return value is a zero-argument function that returns random numbers. In addition, the returned function has a **samples** functions available as a bound property:
+Creates a bootstrap sampler, which uniformly pulls samples with replacement from the input _domain_ (an array of values). The optional _smooth_ parameter specifies the standard deviation of normally-distributed random noise to add to each bootstrapped sample (default 0). The invalid values `null`, `undefined` and `NaN` will be removed from the domain prior to sampling.
+
+The return value is a zero-argument function that returns random samples. In addition, the returned function has a **samples** functions available as a bound property:
 
 - bootstrap.<b>samples</b>(<i>length</i>) - accepts a single _length_ argument and returns an array of samples.
 
