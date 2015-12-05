@@ -186,21 +186,23 @@ dl.<b>linearRegression</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>)
 Fit a univariate [linear regression](https://en.wikipedia.org/wiki/Linear_regression) model, regressing _y_ against the predictor _x_. The method accepts either two arrays of numbers (_x_ and _y_), or a _values_ array of objects and two corresponding accessors. This second option is equivalent to the first option after calling _values.map(dl.$(accessor))_ for each of the accessors. This method will ignore non-valid values so long as they are paired across input vectors. Returns a "fit" object with the properties _slope_, _intercept_, _rss_ (the sum-squared residual error), and _R_ (the square root of the [coefficient of determination](https://en.wikipedia.org/wiki/Coefficient_of_determination), equal to Pearson's correlation coefficient).
 
 <a name="dl_bootstrap_ci" href="Statistics#dl_bootstrap_ci">#</a>
-dl.bootstrap.<b>ci</b>(<i>values</i>[, <i>accessor</i>, <i>runs</i>, <i>alpha</i>, <i>smooth</i>])
+dl.bootstrap.<b>ci</b>(<i>values</i>[, <i>runs</i>, <i>alpha</i>, <i>smooth</i>]) <br/>&nbsp;&nbsp;
+dl.bootstrap.<b>ci</b>(<i>values</i>, <i>accessor</i>[, <i>runs</i>, <i>alpha</i>, <i>smooth</i>])
 
 Compute confidence intervals based on a bootstrap sample of the provided numerical _values_. Returns an array of the form _[min_extent, max_extent]_. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the extent. This method ignores the invalid values `null`, `undefined` and `NaN`. The _runs_ parameter indicates the number of bootstrapping runs to perform (default 1000). The _alpha_ parameter defaults to 0.05, indicating 95% confidence intervals. The _smooth_ parameter determines how much noise to add to each sampled value (see [dl.random.bootstrap](Generators#dl_random_bootstrap)).
 
 <a name="dl_z_ci" href="Statistics#dl_z_ci">#</a>
-dl.z.<b>ci</b>(<i>values</i>[, <i>accessor</i>, <i>alpha</i>])
+dl.z.<b>ci</b>(<i>values</i>[, <i>alpha</i>]) <br/>&nbsp;&nbsp;
+dl.z.<b>ci</b>(<i>values</i>, <i>accessor</i>[, <i>alpha</i>])
 
 Compute confidence intervals assuming a normal (gaussian) distribution using the specified _alpha_ level. Returns an array of the form _[min_extent, max_extent]_. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the extent. This method ignores the invalid values `null`, `undefined` and `NaN`. The _alpha_ parameter defaults to 0.05, indicating 95% confidence intervals.
 
 <a name="dl_z_test" href="Statistics#dl_z_test">#</a>
-dl.z.<b>test</b>(<i>values</i>[, <i>options</i>]) <br/>&nbsp;&nbsp;
+dl.z.<b>test</b>(<i>values</i>[, <i>accessor</i>, <i>options</i>]) <br/>&nbsp;&nbsp;
 dl.z.<b>test</b>(<i>x</i>, <i>y</i>[, <i>options</i>]) <br/>&nbsp;&nbsp;
 dl.z.<b>test</b>(<i>values</i>, <i>accessor_x</i>, <i>accessor_y</i>[, <i>options</i>])
 
-Perform a [z-test](http://en.wikipedia.org/wiki/Z-test) of means. Returns the p-value of the test. If a single array is provided, performs a one-sample location test. If two arrays or a table and two accessors are provided, performs a two-sample location test. A paired test is performed if specified by the options hash. This method ignores the invalid values `null`, `undefined` and `NaN`.
+Perform a [z-test](http://en.wikipedia.org/wiki/Z-test) of means. Returns the p-value of the test. If a single array (with optional _accessor_) is provided, performs a one-sample location test. If two arrays or a table and two accessors are provided, performs a two-sample location test. A paired test is performed if specified by the options hash. This method ignores the invalid values `null`, `undefined` and `NaN`.
 
 The supported _options_ properties are:
 - _paired_: A boolean flag indicating if a two-sample test is being conducted on paired samples.
