@@ -155,7 +155,7 @@ Datalib supports changing the formatting options to match conventions in various
 <a name="dl_format_locale" href="Formatting#dl_locale">#</a>
 dl.format.<b>locale</b>(<i>locale</i>)
 
-Set the locale for number and date formatting. The _locale_ format input is a (case-insensitive) locale string of the form "en-US", "de-DE", "zh-CN", etc. For a list of supported locales, see either the [d3-format](https://github.com/d3/d3-format#locale) or [d3-time-format](https://github.com/d3/d3-time-format#locale) locale documentation.
+Set the locale for number and datetime formatting. The _locale_ format input is a (case-insensitive) locale string of the form "en-US", "de-DE", "zh-CN", etc. For a list of supported locales, see either the [d3-format](https://github.com/d3/d3-format#locale) or [d3-time-format](https://github.com/d3/d3-time-format#locale) locale documentation.
 
 ```javascript
 dl.format.locale('de-DE'); // set to German locale formatting
