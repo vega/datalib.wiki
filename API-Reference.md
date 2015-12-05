@@ -31,7 +31,7 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 ## [Data Import](Import)
 
 * [dl.load](Import#dl_load) - Load data from a URL or file.
-* [dl.load.headers](Import#dl_load_headers) - Object of custom request headers to include with all HTTP requests.
+* [dl.load.headers](Import#dl_load_headers) - Custom request headers to include with all HTTP requests.
 * [dl.load.useXHR](Import#dl_load_useXHR) - Flag indicating if XMLHttpRequest should be used to load files.
 * [dl.load.sanitizeURL](Import#dl_load_sanitizeURL) - Checks URLs for validity prior to loading.
 * [dl.read](Import#dl_read) - Parse loaded data according to format types.
