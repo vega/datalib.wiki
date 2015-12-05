@@ -11,11 +11,12 @@ The _options_ hash may contain the following entries:
 - _url_: The url to load. On the server-side, local files can be specified using the `file://` protocol prefix.
 - _baseURL_: A base URL prefix to append to the provided url value. This is useful to include in applications that load multiple data sets from the same domain.
 - _domainWhiteList_: An array of allowed domains from which to load data. If provided, requests to any domains not included in the white list will be denied. This is useful for enforcing security restrictions.
+- _headers_: An object of key-values indicating custom request headers, used only when loading via HTTP. These headers will be combined with (and, in the case of shared keys, overwrite) the headers specified in [dl.load.headers](Import#dl_load_headers).
 - _file_: (server-side only) If _url_ is omitted, specifies a local file to load.
 
 If _callback_ is provided, loading will be done asynchronously. Results or errors will be returned by invoking the callback. If _callback_ is not provided, loading will be performed synchronously, and this method will directly return the loaded data.
 
-Synchronous execution is provided to support rapid exploration and experimentation. However, it should **not** be used in production deployments, as blocking the UI while waiting for a file to load can severely damage the user experience.
+Synchronous execution is provided to support rapid exploration and console experimentation. However, it should **not** be used in production deployments, as blocking the UI while waiting for a file to load can severely damage performance and the user experience.
 
 ```javascript
 // load synchronously
@@ -33,6 +34,15 @@ dl.load({url: 'data.json'}, function(err, data) {
 });
 ```
 
+<a name="dl_load_headers" href="Import#dl_load_headers">#</a>
+dl.load.<b>headers</b>
+
+An object containing custom request headers to include with all HTTP requests. Defaults to an empty object. One can either set properties on this object directly or replace it with another object.
+
+```javascript
+dl.load.headers['User-Agent'] = 'datalib'; // add header
+dl.load.headers = {'User-Agent': 'datalib'}; // replace headers
+```
 <a name="dl_load_useXHR" href="Import#dl_load_useXHR">#</a>
 dl.load.<b>useXHR</b>
 
