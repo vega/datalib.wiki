@@ -63,7 +63,7 @@ The _format_ hash contents may depend on the data format (see below). Common opt
 * _property_: For JSON types, specifies a property of the loaded JSON to reference. This is useful if a loaded JSON file contains multiple data sets and one would like to parse data under a specific property.
 * _parse_: When set to `'auto'` (the default), the method will perform type inference (using [dl.read.types](#dl_read_types)) to guess the data types of each variable. Alternatively, users can provide specific parsing rules through an input hash of variable name, data type pairs (for example: `{'timestamp': 'date', 'price': 'number'}`). The valid data type options are `'boolean'`, `'integer'`, `'number'`, `'date'`, and `'string'`.
 
-The date data type takes an optional format (`'date:fmt'`). It uses d3-time-format's time formatting utilities and accepts a valid D3 time format pattern. Note that the format string must be quoted (e.g., '%A').
+The date data type takes an optional format (`'date:fmt'`). It uses d3-time-format's time formatting utilities and accepts a valid D3 time format pattern. Note that the format string must be quoted (e.g., `'%A'`).
 
 ```javascript
 // read loaded csv data, automatically infer value types
