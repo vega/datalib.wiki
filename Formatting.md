@@ -115,8 +115,8 @@ The _options_ hash may contain the following entries:
 - _separator_: The string to use to separate adjacent fields in a record. The default is a single space `' '`.
 - _minwidth_: The minimum width (in characters) allocated to field names. The default is 8 characters. If the values in a field never result in a string longer than _minwidth_ characters, the field name will be truncated. If both the value strings and field name are less than _minwidth_ then the resulting printed column may be narrower than _minwidth_ characters.
 - _maxwidth_: The maximum width (in characters) allocated to a printed column. The default is 15 characters. If either the value strings or field name exceed this length, they will be truncated.
-_ _start_: The row index at which to start printing the table. The default is 0.
-_ _limit_: The number of rows to print, or -1 for all rows. The default is -1.
+- _start_: The row index at which to start printing the table. The default is 0.
+- _limit_: The number of rows to print, or -1 for all rows. The default is -1.
 
 ```javascript
 var data = dl.csv('data/stocks.csv'); // import csv file
