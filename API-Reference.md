@@ -71,6 +71,7 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [dl.mean](Statistics#dl_mean) - Compute the mean (average) of an array of numbers.
 * [dl.variance](Statistics#dl_variance) - Compute the sample variance of an array of numbers.
 * [dl.stdev](Statistics#dl_stdev) - Compute the sample standard deviation of an array of numbers.
+* [dl.geomean](Statistics#dl_geomean) - Compute the geometric mean of an array of positive numbers.
 * [dl.modeskew](Statistics#dl_modeskew) - Compute the Pearson mode skewness of an array of numbers.
 * [dl.min](Statistics#dl_min) - Find the minimum value of an array of values.
 * [dl.max](Statistics#dl_max) - Find the maximum value of an array of values.
