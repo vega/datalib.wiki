@@ -69,9 +69,10 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [dl.quantile](Statistics#dl_quantile) - Compute the quantile of a sorted array of numbers.
 * [dl.sum](Statistics#dl_sum) - Compute the sum of an array of numbers.
 * [dl.mean](Statistics#dl_mean) - Compute the mean (average) of an array of numbers.
+* [dl.mean.geometric](Statistics#dl_mean_geometric) - Compute the geometric mean of an array of positive numbers.
+* [dl.mean.harmonic](Statistics#dl_mean_harmonic) - Compute the harmonic mean of an array of numbers.
 * [dl.variance](Statistics#dl_variance) - Compute the sample variance of an array of numbers.
 * [dl.stdev](Statistics#dl_stdev) - Compute the sample standard deviation of an array of numbers.
-* [dl.geomean](Statistics#dl_geomean) - Compute the geometric mean of an array of positive numbers.
 * [dl.modeskew](Statistics#dl_modeskew) - Compute the Pearson mode skewness of an array of numbers.
 * [dl.min](Statistics#dl_min) - Find the minimum value of an array of values.
 * [dl.max](Statistics#dl_max) - Find the maximum value of an array of values.
