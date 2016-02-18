@@ -77,7 +77,17 @@ Compute the sum of an array of numbers. An optional _accessor_ function or prope
 <a name="dl_mean" href="Statistics#dl_mean">#</a>
 dl.<b>mean</b>(<i>values</i>[, <i>accessor</i>])
 
-Compute the average (arithmetic mean) of an array of numbers. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the mean. This method ignores the invalid values `null`, `undefined` and `NaN`.
+Compute the arithmetic mean (average) of an array of numbers. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the mean. This method ignores the invalid values `null`, `undefined` and `NaN`.
+
+<a name="dl_mean_geometric" href="Statistics#dl_mean_geometric">#</a>
+dl.mean.<b>geometric</b>(<i>values</i>[, <i>accessor</i>])
+
+Compute the [geometric mean](https://en.wikipedia.org/wiki/Geometric_mean) of an array of positive numbers. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the mean. This method ignores the invalid values `null`, `undefined` and `NaN`. This method will throw an error if negative or zero values are observed.
+
+<a name="dl_mean_harmonic" href="Statistics#dl_mean_harmonic">#</a>
+dl.mean.<b>harmonic</b>(<i>values</i>[, <i>accessor</i>])
+
+Compute the [harmonic mean](https://en.wikipedia.org/wiki/Harmonic_mean) of an array of numbers. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the mean. This method ignores the invalid values `null`, `undefined` and `NaN`.
 
 <a name="dl_variance" href="Statistics#dl_variance">#</a>
 dl.<b>variance</b>(<i>values</i>[, <i>accessor</i>])
@@ -88,11 +98,6 @@ Compute the sample variance of an array of numbers. Returns an [unbiased estimat
 dl.<b>stdev</b>(<i>values</i>[, <i>accessor</i>])
 
 Compute the sample standard deviation of an array of numbers. Returns the standard deviation, defined as the square root of the [bias-corrected variance](#dl_variance), of the given *values* array of numbers. If the array has fewer than two values, returns undefined. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the standard deviation. This method ignores the invalid values `null`, `undefined` and `NaN`.
-
-<a name="dl_geomean" href="Statistics#dl_geomean">#</a>
-dl.<b>geomean</b>(<i>values</i>[, <i>accessor</i>])
-
-Compute the [geometric mean](https://en.wikipedia.org/wiki/Geometric_mean) of an array of positive numbers. An optional _accessor_ function or property string may be specified, which is equivalent to calling _values.map(dl.$(accessor))_ before computing the mean. This method ignores the invalid values `null`, `undefined` and `NaN`. This method will throw an error if negative or zero values are observed.
 
 <a name="dl_modeskew" href="Statistics#dl_modeskew">#</a>
 dl.<b>modeskew</b>(<i>values</i>[, <i>accessor</i>])
