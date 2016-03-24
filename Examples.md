@@ -8,6 +8,8 @@ Some datalib usage examples:
 <a name="campaign-finance"></a>
 ## Wrangling Campaign Finance Data
 
+[Interactive notebook on nxsheet.com](https://nxsheet.com/sheets/56f42d2ec0588809361cb157)
+
 ```javascript
 // runnable in node.js (after `npm install datalib`, of course!)
 
