@@ -387,4 +387,25 @@ Compute profiles for all variables in a data set. An optional _fields_ array pro
 var data = [...];                // an array of data objects
 var summary = dl.summary(data);  // summarize all variables
 console.log(summary.toString()); // print summary statistics to the console
+/*
+[
+{
+  "field": ...,         // field name
+  "unique": {...},      // hash of all value:count pairs
+  "count": 1000,
+  "valid": 1000,
+  "missing": 0,
+  "distinct": 1000,
+  "min": -2.7983914656538427,
+  "max": 2.9931226872439436,
+  "mean": 0.024987537472992594,
+  "stdev": 0.965105294571081,
+  "median": 0.012544328964464974,
+  "q1": -0.6686040453830552, // 25th percentile
+  "q3": 0.7090708668163043   // 75th percentile
+  "modeskew": 0.01289310977623195,
+},
+...
+]
+*/
 ```
