@@ -176,6 +176,7 @@ Below is the list of all top-level datalib functions and properties, grouped by 
 * [dl.cmp](Utilities#dl_cmp) - Default comparison function across data types.
 * [dl.numcmp](Utilities#dl_numcp) - Default comparison function for numerical data.
 * [dl.stablesort](Utilities#dl_stablesort) - Sorting method with guaranteed stable ordering.
+* [dl.permute](Utilities#dl_permute) - Fisher-Yates permutation of an array.
 
 ### [Strings](Utilities#Strings)
 * [dl.keystr](Utilities#dl_keystr) - Map an array of values to a string to use as a hash key.
