@@ -346,6 +346,10 @@ dl.<b>stablesort</b>(<i>array</i>, <i>sortby</i>, <i>key</i>)
 
 An alternative sorting method with guaranteed stable ordering. Sorts the input _array_ using the comparator function _sortby_. In the case of ties, elements are compared using their original index in the array. The required _key_ function argument should return a unique key value for each object.
 
+<a name="dl_permute" href="Utilities#dl_permute">#</a>
+dl.<b>permute</b>(<i>array<i>)
+
+Performs an in-place [Fisher-Yates](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle) permutation of an array.
 
 <a name="Strings"></a>
 ### Strings
