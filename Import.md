@@ -104,9 +104,9 @@ var types = dl.type.all(table); // {a: 'boolean', b: 'number', c: 'string'}
 ```
 
 <a name="dl_type_infer" href="Import#dl_type_infer">#</a>
-dl.type.<b>infer</b>(<i>values</i>[, <i>accessor</i>])
+dl.type.<b>infer</b>(<i>values</i>[, <i>accessor</i>, <i>ignore</i>])
 
-Perform type inference for a set of input _values_, recognizing both primitive JavaScript data types and string-encoded data. An optional _accessor_ function may be specified, which is equivalent to calling _values.map(accessor)_ before performing type inference. Returns a string-valued type name of (in precedence order) `'boolean'`, `'integer'`, `'number'`, `'date'`, or `'string'`. Type inference is performed by testing the type of each value, ignoring null, undefined or NaN values. The most specific type that passes all type checks is then returned. The integer type assumes 32-bit integers, larger integer values will be treated as more general numbers. String values of numbers that include decimal points (`'3.0'`) will parse as integers if the numerals after the decimal point are always zero. The date type applies to date-formatted strings; this method will consider UNIX timestamps to be number-typed values.
+Perform type inference for a set of input _values_, recognizing both primitive JavaScript data types and string-encoded data. An optional _accessor_ function may be specified, which is equivalent to calling _values.map(accessor)_ before performing type inference. The optional _ignore_ argument takes a `RegExp` or object with a `test` method: if `test` returns `true` for a value, that value will be ignored by the inference procedure. Returns a string-valued type name of (in precedence order) `'boolean'`, `'integer'`, `'number'`, `'date'`, or `'string'`. Type inference is performed by testing the type of each value, ignoring null, undefined or NaN values. The most specific type that passes all type checks is then returned. The integer type assumes 32-bit integers, larger integer values will be treated as more general numbers. String values of numbers that include decimal points (`'3.0'`) will parse as integers if the numerals after the decimal point are always zero. The date type applies to date-formatted strings; this method will consider UNIX timestamps to be number-typed values.
 
 ```javascript
 dl.type.infer([1, 2, 3]); // 'integer'
@@ -119,9 +119,9 @@ dl.type.infer([12, true, 'hello world']); // 'string'
 ```
 
 <a name="dl_type_inferAll" href="Import#dl_type_inferAll">#</a>
-dl.type.<b>inferAll</b>(<i>data</i>[, <i>fields</i>])
+dl.type.<b>inferAll</b>(<i>data</i>[, <i>fields</i>, <i>ignore</i>])
 
-Perform type inference for an input _data_ table. Returns an object whose keys are property names and whose values are the inferred types. An optional _fields_ array may be specified, indicating which properties should be subject to type inference; if unspecified, type inference will be performed for all property names found on the first object in the input _data_ array. Internally, this method calls [dl.type.infer](#dl_type_infer) for each field.
+Perform type inference for an input _data_ table. Returns an object whose keys are property names and whose values are the inferred types. An optional _fields_ array may be specified, indicating which properties should be subject to type inference; if unspecified, type inference will be performed for all property names found on the first object in the input _data_ array. The optional _ignore_ argument takes a `RegExp` or object with a `test` method: if `test` returns `true` for a value, that value will be ignored by the inference procedure. Internally, this method calls [dl.type.infer](#dl_type_infer) for each field.
 
 ```javascript
 var table = [{a:1, b:1.2, c:"x"}, {a:4, b:3.7, c:"y"}];
