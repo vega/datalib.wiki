@@ -65,7 +65,7 @@ Specify summary _aggregates_ to compute for each group. This method supports two
 
 The short format uses a single object hash that maps from field names to one or more aggregation functions: `{'foo': 'valid', 'bar': ['sum', 'median']}`. The aggregation function can be either a single string or an array of strings, each a valid aggregation function name.
 
-The long format uses an array of per-field aggregate specification objects. The previous short format example translates to the long format argument `[{name: 'foo', ops: ['valid']}, {name: 'bar', ops: ['sum, median']}]`.
+The long format uses an array of per-field aggregate specification objects. The previous short format example translates to the long format argument `[{name: 'foo', ops: ['valid']}, {name: 'bar', ops: ['sum', 'median']}]`.
 
 **Aggregate specifications** support the following properties:
 - _name_: The name of the field to aggregate (**required**). This name will be used to generate output field names. It will also be used to generate an accessor for input data if the _get_ property is not specified.
